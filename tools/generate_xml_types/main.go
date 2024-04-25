@@ -79,7 +79,14 @@ func write(configPath string, config map[string]*element) {
 	writeLine(f, "")
 	writeLine(f, "import (")
 	writeLine(f, "\t\"encoding/xml\"")
+	writeLine(f, "\t\"io\"")
 	writeLine(f, ")")
+
+	for k, v := range config {
+		writeLine(f, "")
+		writeStructs(f, k, v)
+	}
+
 	writeLine(f, "")
 	writeLine(f, "const (")
 	for k, v := range config {
@@ -87,11 +94,6 @@ func write(configPath string, config map[string]*element) {
 	}
 
 	writeLine(f, ")")
-	for k, v := range config {
-		writeLine(f, "")
-		writeStructs(f, k, v)
-	}
-
 	for k, v := range config {
 		writeLine(f, "")
 		writeMethods(f, k, v)
@@ -103,20 +105,6 @@ func write(configPath string, config map[string]*element) {
 
 	if err := os.Chmod(filePath, 0755); err != nil {
 		panic(err)
-	}
-}
-
-func writeConstants(w io.StringWriter, k string, v *element) {
-	writeLine(w, fmt.Sprintf("\t%sTagName = \"%s\"", k, v.Tag))
-	for _, attr := range v.Attributes {
-		writeLine(w, fmt.Sprintf("\t%s%sAttrName = \"%s\"", k, attr.Field, attr.Name))
-		for _, value := range attr.Values {
-			writeLine(w, fmt.Sprintf("\t%s%s%s = \"%s\"", k, attr.Field, value.Field, value.Value))
-		}
-	}
-
-	for _, child := range v.Children {
-		writeConstants(w, fmt.Sprintf("%s%s", k, child.Field), child)
 	}
 }
 
@@ -155,6 +143,20 @@ func writeStructs(w io.StringWriter, k string, v *element) {
 	}
 }
 
+func writeConstants(w io.StringWriter, k string, v *element) {
+	writeLine(w, fmt.Sprintf("\t%sTagName = \"%s\"", k, v.Tag))
+	for _, attr := range v.Attributes {
+		writeLine(w, fmt.Sprintf("\t%s%sAttrName = \"%s\"", k, attr.Field, attr.Name))
+		for _, value := range attr.Values {
+			writeLine(w, fmt.Sprintf("\t%s%s%s = \"%s\"", k, attr.Field, value.Field, value.Value))
+		}
+	}
+
+	for _, child := range v.Children {
+		writeConstants(w, fmt.Sprintf("%s%s", k, child.Field), child)
+	}
+}
+
 func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, fmt.Sprintf("func New%s(nameSpace string, setXMLNSAttr bool) *%s {", k, k))
 	writeLine(w, fmt.Sprintf("\tobj := &%s{XMLName: xml.Name{Space: nameSpace, Local: %sTagName}}", k, k))
@@ -164,6 +166,11 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "\t}")
 	writeLine(w, "")
 	writeLine(w, "\treturn obj")
+	writeLine(w, "}")
+
+	writeLine(w, "")
+	writeLine(w, fmt.Sprintf("func (obj *%s) Decode(r io.Reader) error {", k))
+	writeLine(w, "\treturn xml.NewDecoder(r).Decode(obj)")
 	writeLine(w, "}")
 
 	writeLine(w, "")

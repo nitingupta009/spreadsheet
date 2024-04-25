@@ -2,17 +2,7 @@ package types
 
 import (
 	"encoding/xml"
-)
-
-const (
-	RelationshipsTagName                        = "Relationships"
-	RelationshipsRelationshipTagName            = "Relationship"
-	RelationshipsRelationshipIdAttrName         = "Id"
-	RelationshipsRelationshipTypeAttrName       = "Type"
-	RelationshipsRelationshipTargetAttrName     = "Target"
-	RelationshipsRelationshipTargetModeAttrName = "TargetMode"
-	RelationshipsRelationshipTargetModeInternal = "Internal"
-	RelationshipsRelationshipTargetModeExternal = "External"
+	"io"
 )
 
 type Relationships struct {
@@ -26,6 +16,17 @@ type RelationshipsRelationship struct {
 	Attrs   []*xml.Attr `xml:",any,attr"`
 }
 
+const (
+	RelationshipsTagName                        = "Relationships"
+	RelationshipsRelationshipTagName            = "Relationship"
+	RelationshipsRelationshipIdAttrName         = "Id"
+	RelationshipsRelationshipTypeAttrName       = "Type"
+	RelationshipsRelationshipTargetAttrName     = "Target"
+	RelationshipsRelationshipTargetModeAttrName = "TargetMode"
+	RelationshipsRelationshipTargetModeInternal = "Internal"
+	RelationshipsRelationshipTargetModeExternal = "External"
+)
+
 func NewRelationships(nameSpace string, setXMLNSAttr bool) *Relationships {
 	obj := &Relationships{XMLName: xml.Name{Space: nameSpace, Local: RelationshipsTagName}}
 	if setXMLNSAttr {
@@ -34,6 +35,10 @@ func NewRelationships(nameSpace string, setXMLNSAttr bool) *Relationships {
 	}
 
 	return obj
+}
+
+func (obj *Relationships) Decode(r io.Reader) error {
+	return xml.NewDecoder(r).Decode(obj)
 }
 
 func (obj *Relationships) Name() xml.Name {
@@ -98,6 +103,10 @@ func NewRelationshipsRelationship(nameSpace string, setXMLNSAttr bool) *Relation
 	}
 
 	return obj
+}
+
+func (obj *RelationshipsRelationship) Decode(r io.Reader) error {
+	return xml.NewDecoder(r).Decode(obj)
 }
 
 func (obj *RelationshipsRelationship) Name() xml.Name {

@@ -2,16 +2,17 @@ package types
 
 import (
 	"encoding/xml"
-)
-
-const (
-	WorkbookTagName = "workbook"
+	"io"
 )
 
 type Workbook struct {
 	XMLName xml.Name    `xml:"workbook"`
 	Attrs   []*xml.Attr `xml:",any,attr"`
 }
+
+const (
+	WorkbookTagName = "workbook"
+)
 
 func NewWorkbook(nameSpace string, setXMLNSAttr bool) *Workbook {
 	obj := &Workbook{XMLName: xml.Name{Space: nameSpace, Local: WorkbookTagName}}
@@ -21,6 +22,10 @@ func NewWorkbook(nameSpace string, setXMLNSAttr bool) *Workbook {
 	}
 
 	return obj
+}
+
+func (obj *Workbook) Decode(r io.Reader) error {
+	return xml.NewDecoder(r).Decode(obj)
 }
 
 func (obj *Workbook) Name() xml.Name {

@@ -2,16 +2,7 @@ package types
 
 import (
 	"encoding/xml"
-)
-
-const (
-	ContentTypesTagName                     = "Types"
-	ContentTypesDefaultTagName              = "Default"
-	ContentTypesDefaultExtensionAttrName    = "Extension"
-	ContentTypesDefaultContentTypeAttrName  = "ContentType"
-	ContentTypesOverrideTagName             = "Override"
-	ContentTypesOverridePartNameAttrName    = "PartName"
-	ContentTypesOverrideContentTypeAttrName = "ContentType"
+	"io"
 )
 
 type ContentTypes struct {
@@ -31,6 +22,16 @@ type ContentTypesOverride struct {
 	Attrs   []*xml.Attr `xml:",any,attr"`
 }
 
+const (
+	ContentTypesTagName                     = "Types"
+	ContentTypesDefaultTagName              = "Default"
+	ContentTypesDefaultExtensionAttrName    = "Extension"
+	ContentTypesDefaultContentTypeAttrName  = "ContentType"
+	ContentTypesOverrideTagName             = "Override"
+	ContentTypesOverridePartNameAttrName    = "PartName"
+	ContentTypesOverrideContentTypeAttrName = "ContentType"
+)
+
 func NewContentTypes(nameSpace string, setXMLNSAttr bool) *ContentTypes {
 	obj := &ContentTypes{XMLName: xml.Name{Space: nameSpace, Local: ContentTypesTagName}}
 	if setXMLNSAttr {
@@ -39,6 +40,10 @@ func NewContentTypes(nameSpace string, setXMLNSAttr bool) *ContentTypes {
 	}
 
 	return obj
+}
+
+func (obj *ContentTypes) Decode(r io.Reader) error {
+	return xml.NewDecoder(r).Decode(obj)
 }
 
 func (obj *ContentTypes) Name() xml.Name {
@@ -107,6 +112,10 @@ func NewContentTypesDefault(nameSpace string, setXMLNSAttr bool) *ContentTypesDe
 	}
 
 	return obj
+}
+
+func (obj *ContentTypesDefault) Decode(r io.Reader) error {
+	return xml.NewDecoder(r).Decode(obj)
 }
 
 func (obj *ContentTypesDefault) Name() xml.Name {
@@ -195,6 +204,10 @@ func NewContentTypesOverride(nameSpace string, setXMLNSAttr bool) *ContentTypesO
 	}
 
 	return obj
+}
+
+func (obj *ContentTypesOverride) Decode(r io.Reader) error {
+	return xml.NewDecoder(r).Decode(obj)
 }
 
 func (obj *ContentTypesOverride) Name() xml.Name {

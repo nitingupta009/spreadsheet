@@ -11,7 +11,7 @@ type Spreadsheet struct {
 	zr          *zip.ReadCloser
 	partFiles   []*partFile
 	partFileMap map[string]*partFile
-	types       *contentTypes
+	cTypes      *contentTypes
 	rels        *relationships
 	wb          *workbook
 }
@@ -78,14 +78,6 @@ func (spr *Spreadsheet) getPartFile(filePath string) *partFile {
 	return spr.partFileMap[filePath]
 }
 
-func (spr *Spreadsheet) Close() error {
-	if spr.zr != nil {
-		return spr.zr.Close()
-	}
-
-	return nil
-}
-
 func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 	if len(spr.partFiles) == 0 {
 		return fmt.Errorf("data not found")
@@ -99,4 +91,12 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 	}
 
 	return zw.Close()
+}
+
+func (spr *Spreadsheet) Close() error {
+	if spr.zr != nil {
+		return spr.zr.Close()
+	}
+
+	return nil
 }

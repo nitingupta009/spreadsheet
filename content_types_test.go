@@ -1,56 +1,87 @@
 package spreadsheet
 
 import (
+	"bytes"
 	"strings"
 	"testing"
+
+	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
-func TestContentTypesDecode(t *testing.T) {
-	r := strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`)
-
-	types := &contentTypes{}
-	if err := types.decode(r); err != nil {
+func TestContentTypesNew(t *testing.T) {
+	spr := &Spreadsheet{partFileMap: map[string]*partFile{}}
+	if err := spr.newContentTypes(); err != nil {
 		t.Fatal(err)
 	}
 
-	if l := len(types.Defaults); l != 2 {
-		t.Fatalf("len(types.Defaults) = %d, expected: 2", l)
+	cTypes := spr.cTypes
+	buf := &bytes.Buffer{}
+	if err := cTypes.writeTo(buf); err != nil {
+		t.Fatal(err)
 	}
 
-	if ext := types.Defaults[0].Extension; ext != "rels" {
-		t.Errorf("types.Defaults[0].Extension = %s, expected: rels", ext)
+	expected := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/></Types>`
+	if got := buf.String(); got != expected {
+		t.Errorf("expected: `%s`\ngot: `%s`", expected, got)
 	}
 
-	if cType := types.Defaults[0].ContentType; cType != "application/vnd.openxmlformats-package.relationships+xml" {
-		t.Errorf("types.Defaults[0].ContentType = %s, expected: application/vnd.openxmlformats-package.relationships+xml", cType)
+	if err := cTypes.addDefault(".rels", "relationships+xml"); err != nil {
+		t.Error(err)
 	}
 
-	if ext := types.Defaults[1].Extension; ext != "xml" {
-		t.Errorf("types.Defaults[1].Extension = %s, expected: xml", ext)
+	if err := cTypes.addOverride("xl/workbook.xml", "workbook+xml"); err != nil {
+		t.Error(err)
 	}
 
-	if cType := types.Defaults[1].ContentType; cType != "application/xml" {
-		t.Errorf("types.Defaults[1].ContentType = %s, expected: application/xml", cType)
+	buf.Reset()
+	if err := cTypes.writeTo(buf); err != nil {
+		t.Fatal(err)
 	}
 
-	if l := len(types.Overrides); l != 2 {
-		t.Fatalf("len(types.Overrides) = %d, expected: 2", l)
+	expected = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/><Default Extension="rels" ContentType="relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="workbook+xml"/></Types>`
+	if got := buf.String(); got != expected {
+		t.Errorf("expected: `%s`\ngot: `%s`", expected, got)
+	}
+}
+
+func TestContentTypesRead(t *testing.T) {
+	str := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`
+	r := strings.NewReader(str)
+
+	cTypes := &contentTypes{xo: &types.ContentTypes{}}
+	if err := cTypes.decode(r); err != nil {
+		t.Fatal(err)
 	}
 
-	if partName := types.Overrides[0].PartName; partName != "/xl/workbook.xml" {
-		t.Errorf("types.Overrides[0].PartName = %s, expected: /xl/workbook.xml", partName)
+	buf := &bytes.Buffer{}
+	if err := cTypes.writeTo(buf); err != nil {
+		t.Fatal(err)
 	}
 
-	if cType := types.Overrides[0].ContentType; cType != "application/vnd.openxmlformats-officedocument.spreadsheetml.main+xml" {
-		t.Errorf("types.Overrides[0].ContentType = %s, expected: application/vnd.openxmlformats-officedocument.spreadsheetml.main+xml", cType)
+	if got := buf.String(); got != str {
+		t.Errorf("expected: `%s`\ngot: `%s`", str, got)
 	}
 
-	if partName := types.Overrides[1].PartName; partName != "/xl/worksheets/sheet1.xml" {
-		t.Errorf("types.Overrides[1].Extension = %s, expected: /xl/worksheets/sheet1.xml", partName)
+	if err := cTypes.addDefault(".png", "image/png"); err != nil {
+		t.Error(err)
 	}
 
-	if cType := types.Overrides[1].ContentType; cType != "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml" {
-		t.Errorf("types.Overrides[1].ContentType = %s, expected: application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml", cType)
+	if err := cTypes.addOverride("xl/worksheets/sheet2.xml", "worksheet+xml"); err != nil {
+		t.Error(err)
+	}
+
+	buf.Reset()
+	if err := cTypes.writeTo(buf); err != nil {
+		t.Fatal(err)
+	}
+
+	expected := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="worksheet+xml"/></Types>`
+
+	if got := buf.String(); got != expected {
+		t.Errorf("expected: `%s`\ngot: `%s`", expected, got)
 	}
 }

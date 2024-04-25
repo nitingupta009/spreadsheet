@@ -2,47 +2,38 @@ package spreadsheet
 
 import (
 	"archive/zip"
-	"encoding/xml"
 	"fmt"
 	"io"
+	"path"
+
+	"github.com/nitingupta009/spreadsheet/internal/xml"
+	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
 type contentTypes struct {
-	Defaults  []*contentTypesDefault  `xml:"Default"`
-	Overrides []*contentTypesOverride `xml:"Override"`
-}
-
-type contentTypesDefault struct {
-	Extension   string `xml:",attr"`
-	ContentType string `xml:",attr"`
-}
-
-type contentTypesOverride struct {
-	PartName    string `xml:",attr"`
-	ContentType string `xml:",attr"`
+	xo *types.ContentTypes
 }
 
 const (
-	typesPath                = "[Content_Types].xml"
-	pieceExt                 = ".piece"
-	typesNameSpace           = "http://schemas.openxmlformats.org/package/2006/content-types"
-	typesRootElemName        = "Types"
-	typesDefaultElemName     = "Default"
-	typesOverrideElemName    = "Override"
-	typesExtensionAttrName   = "Extension"
-	typesPartNameAttrName    = "PartName"
-	typesContentTypeAttrName = "ContentType"
+	cTypesPath      = "[Content_Types].xml"
+	cTypesNameSpace = "http://schemas.openxmlformats.org/package/2006/content-types"
+	pieceExt        = ".piece"
 )
 
 func (spr *Spreadsheet) newContentTypes() error {
-	spr.types = &contentTypes{}
-	return spr.addPartFile(typesPath, spr.types)
+	cTypes := &contentTypes{xo: types.NewContentTypes(cTypesNameSpace, true)}
+	if err := cTypes.addDefault(xml.Ext, xml.ContentType); err != nil {
+		return err
+	}
+
+	spr.cTypes = cTypes
+	return spr.addPartFile(cTypesPath, cTypes)
 }
 
 func (spr *Spreadsheet) readContentTypes() error {
-	pf := spr.getPartFile(typesPath)
+	pf := spr.getPartFile(cTypesPath)
 	if pf == nil {
-		return fmt.Errorf("'%s' not found", typesPath)
+		return fmt.Errorf("'%s' not found", cTypesPath)
 	}
 
 	if pf.zf == nil {
@@ -56,149 +47,80 @@ func (spr *Spreadsheet) readContentTypes() error {
 
 	defer zfr.Close()
 
-	types := &contentTypes{}
-	if err := types.decode(zfr); err != nil {
+	cTypes := &contentTypes{xo: &types.ContentTypes{}}
+	if err := cTypes.decode(zfr); err != nil {
 		return err
 	}
 
-	spr.types = types
-	pf.w = types
+	spr.cTypes = cTypes
+	pf.w = cTypes
 	return nil
 }
 
-func (types *contentTypes) decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(types)
+func (cTypes *contentTypes) decode(r io.Reader) error {
+	return cTypes.xo.Decode(r)
 }
 
-func (types *contentTypes) addDefault(extension, contentType string) error {
-	if extension == pieceExt {
+func (cTypes *contentTypes) addDefault(extension, contentType string) error {
+	if extension[:1] == "." {
+		extension = extension[1:]
+	}
+
+	if extension == pieceExt[1:] {
 		return fmt.Errorf("unsupported extension '%s' for content types", pieceExt)
 	}
 
-	for _, dflt := range types.Defaults {
-		if extension[1:] == dflt.Extension {
-			return fmt.Errorf("extension '%s' already exists", extension)
+	for _, dflt := range cTypes.xo.Defaults {
+		if dflt.GetExtension() == extension {
+			return fmt.Errorf("extension '%s' already exists in content types", extension)
 		}
 	}
 
-	types.Defaults = append(types.Defaults, &contentTypesDefault{extension[1:], contentType})
+	dflt := types.NewContentTypesDefault(cTypes.xo.Name().Space, false)
+	dflt.SetExtension(extension)
+	dflt.SetContentType(contentType)
+
+	cTypes.xo.Defaults = append(cTypes.xo.Defaults, dflt)
 	return nil
 }
 
-func (types *contentTypes) WriteTo(zw *zip.Writer) error {
-	w, err := zw.Create(typesPath)
+func (cTypes *contentTypes) addOverride(partName, contentType string) error {
+	if !path.IsAbs(partName) {
+		partName = path.Join("/", partName)
+	}
+
+	if path.Ext(partName) == pieceExt {
+		return fmt.Errorf("unsupported partName '%s' with extension '%s' for content types", partName, pieceExt)
+	}
+
+	for _, override := range cTypes.xo.Overrides {
+		if override.GetPartName() == partName {
+			return fmt.Errorf("partName '%s' already exists in content types", partName)
+		}
+	}
+
+	override := types.NewContentTypesOverride(cTypes.xo.Name().Space, false)
+	override.SetPartName(partName)
+	override.SetContentType(contentType)
+
+	cTypes.xo.Overrides = append(cTypes.xo.Overrides, override)
+	return nil
+}
+
+func (cTypes *contentTypes) WriteTo(zw *zip.Writer) error {
+	w, err := zw.Create(cTypesPath)
 	if err != nil {
 		return err
 	}
 
-	xw := newXMLWriter(w)
+	return cTypes.writeTo(w)
+}
+
+func (cTypes *contentTypes) writeTo(w io.Writer) error {
+	xw := xml.NewWriter(w)
 	if err := xw.WriteProcInst(); err != nil {
 		return err
 	}
 
-	return xw.WriteElem(types)
-}
-
-func (types *contentTypes) NameSpace() string {
-	return typesNameSpace
-}
-
-func (types *contentTypes) Name() string {
-	return typesRootElemName
-}
-
-func (types *contentTypes) Attributes() []*xmlAttribute {
-	return []*xmlAttribute{newXMLNSAttribute(typesNameSpace)}
-}
-
-func (types *contentTypes) HasChardata() bool {
-	return false
-}
-
-func (types *contentTypes) Chardata() string {
-	return ""
-}
-
-func (types *contentTypes) HasChildren() bool {
-	return true
-}
-
-func (types *contentTypes) StreamChildren() <-chan xmlElement {
-	ch := make(chan xmlElement)
-	go types.sendChild(ch)
-	return ch
-}
-
-func (types *contentTypes) sendChild(ch chan<- xmlElement) {
-	for _, dflt := range types.Defaults {
-		ch <- dflt
-	}
-
-	for _, override := range types.Overrides {
-		ch <- override
-	}
-
-	close(ch)
-}
-
-func (dflt *contentTypesDefault) NameSpace() string {
-	return typesNameSpace
-}
-
-func (dflt *contentTypesDefault) Name() string {
-	return typesDefaultElemName
-}
-
-func (dflt *contentTypesDefault) Attributes() []*xmlAttribute {
-	return []*xmlAttribute{
-		newXMLAttribute("", typesExtensionAttrName, dflt.Extension),
-		newXMLAttribute("", typesContentTypeAttrName, dflt.ContentType),
-	}
-}
-
-func (dflt *contentTypesDefault) HasChardata() bool {
-	return false
-}
-
-func (dflt *contentTypesDefault) Chardata() string {
-	return ""
-}
-
-func (dflt *contentTypesDefault) HasChildren() bool {
-	return false
-}
-
-func (dflt *contentTypesDefault) StreamChildren() <-chan xmlElement {
-	return nil
-}
-
-func (override *contentTypesOverride) NameSpace() string {
-	return typesNameSpace
-}
-
-func (override *contentTypesOverride) Name() string {
-	return typesOverrideElemName
-}
-
-func (override *contentTypesOverride) Attributes() []*xmlAttribute {
-	return []*xmlAttribute{
-		newXMLAttribute("", typesPartNameAttrName, override.PartName),
-		newXMLAttribute("", typesContentTypeAttrName, override.ContentType),
-	}
-}
-
-func (override *contentTypesOverride) HasChardata() bool {
-	return false
-}
-
-func (override *contentTypesOverride) Chardata() string {
-	return ""
-}
-
-func (override *contentTypesOverride) HasChildren() bool {
-	return false
-}
-
-func (override *contentTypesOverride) StreamChildren() <-chan xmlElement {
-	return nil
+	return xw.WriteElem(cTypes.xo)
 }

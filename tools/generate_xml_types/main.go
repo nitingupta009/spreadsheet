@@ -31,9 +31,9 @@ type value struct {
 }
 
 const (
-	configPath   = "tools/generate_xmltypes/config"
-	internalPath = "internal"
-	packageName  = "xmltypes"
+	configPath  = "tools/generate_xml_types/config"
+	packagePath = "internal/xml/types"
+	packageName = "types"
 )
 
 func main() {
@@ -69,7 +69,7 @@ func readConfig(filePath string) map[string]*element {
 
 func write(configPath string, config map[string]*element) {
 	fileName := strings.Replace(filepath.Base(configPath), ".yml", ".go", 1)
-	filePath := filepath.Join(internalPath, packageName, fileName)
+	filePath := filepath.Join(packagePath, fileName)
 	f, err := os.Create(filePath)
 	if err != nil {
 		panic(err)
@@ -265,7 +265,7 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 }
 
 func writeCommonTypes() {
-	filePath := filepath.Join(internalPath, packageName, "xml.go")
+	filePath := filepath.Join(packagePath, fmt.Sprintf("%s.go", packageName))
 	f, err := os.Create(filePath)
 	if err != nil {
 		panic(err)

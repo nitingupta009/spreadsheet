@@ -1,4 +1,4 @@
-package xmltypes
+package types
 
 import (
 	"encoding/xml"

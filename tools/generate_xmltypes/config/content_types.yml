@@ -1,0 +1,19 @@
+ContentTypes:
+  tag: "Types"
+  children:
+    - tag: "Default"
+      field: "Default"
+      multiple: true
+      attributes:
+        - name: "Extension"
+          field: "Extension"
+        - name: "ContentType"
+          field: "ContentType"
+    - tag: "Override"
+      field: "Override"
+      multiple: true
+      attributes:
+        - name: "PartName"
+          field: "PartName"
+        - name: "ContentType"
+          field: "ContentType"

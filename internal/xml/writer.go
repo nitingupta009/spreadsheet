@@ -106,6 +106,10 @@ func (xw *Writer) encodeName(name xml.Name) (string, error) {
 		return name.Local, nil
 	}
 
+	if name.Space == types.XMLNSAttrName {
+		return fmt.Sprintf("%s:%s", name.Space, name.Local), nil
+	}
+
 	if idx := len(xw.nsGroups) - 1; idx >= 0 {
 		nsGroup := xw.nsGroups[idx]
 		if name.Space == nsGroup.defaultNS {

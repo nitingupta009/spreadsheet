@@ -77,7 +77,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 	defer zfr.Close()
 
 	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
-	if err := wb.xo.Decode(zfr); err != nil {
+	if err := wb.decode(zfr); err != nil {
 		return err
 	}
 
@@ -90,6 +90,10 @@ func (spr *Spreadsheet) readWorkbook() error {
 	spr.wb = wb
 	pf.w = wb
 	return nil
+}
+
+func (wb *workbook) decode(r io.Reader) error {
+	return wb.xo.Decode(r)
 }
 
 func (wb *workbook) WriteTo(zw *zip.Writer) error {

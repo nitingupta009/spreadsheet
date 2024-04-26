@@ -6,13 +6,15 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"gopkg.in/yaml.v3"
 )
 
 type element struct {
 	Tag        string
-	Field      string
+	Shared     bool
 	Attributes []*attribute
 	Multiple   bool
 	Chardata   bool
@@ -21,13 +23,7 @@ type element struct {
 
 type attribute struct {
 	Name   string
-	Field  string
-	Values []*value
-}
-
-type value struct {
-	Value string
-	Field string
+	Values []string
 }
 
 const (
@@ -52,6 +48,7 @@ func main() {
 }
 
 func readConfig(filePath string) map[string]*element {
+	fmt.Println("Reading: ", filePath)
 	f, err := os.Open(filePath)
 	if err != nil {
 		panic(err)
@@ -70,6 +67,8 @@ func readConfig(filePath string) map[string]*element {
 func write(configPath string, config map[string]*element) {
 	fileName := strings.Replace(filepath.Base(configPath), ".yml", ".go", 1)
 	filePath := filepath.Join(packagePath, fileName)
+	fmt.Println("Writing: ", filePath)
+
 	f, err := os.Create(filePath)
 	if err != nil {
 		panic(err)
@@ -83,6 +82,10 @@ func write(configPath string, config map[string]*element) {
 	writeLine(f, ")")
 
 	for k, v := range config {
+		if v.Shared {
+			panic(fmt.Sprintf("root element(%s) cannot be a shared element", k))
+		}
+
 		writeLine(f, "")
 		writeStructs(f, k, v)
 	}
@@ -110,50 +113,54 @@ func write(configPath string, config map[string]*element) {
 
 func writeStructs(w io.StringWriter, k string, v *element) {
 	writeLine(w, fmt.Sprintf("type %s struct {", k))
-	if v.Tag == "" {
-		writeLine(w, "\tXMLName xml.Name")
-	} else {
-		writeLine(w, fmt.Sprintf("\tXMLName xml.Name `xml:\"%s\"`", v.Tag))
-	}
-
+	writeLine(w, fmt.Sprintf("\tXMLName xml.Name `xml:\"%s\"`", v.Tag))
 	writeLine(w, "\tAttrs []*xml.Attr `xml:\",any,attr\"`")
 	if v.Chardata {
 		writeLine(w, "\tChardata string `xml:\",chardata\"`")
 	}
 
 	for _, child := range v.Children {
-		fieldName := child.Field
-		typeName := fmt.Sprintf("*%s%s", k, child.Field)
+		fieldName := capitalize(child.Tag)
+		typeName := fmt.Sprintf("*%s%s", k, fieldName)
+		if child.Shared {
+			typeName = fmt.Sprintf("*%s", fieldName)
+		}
+
 		if child.Multiple {
 			fieldName = fmt.Sprintf("%ss", fieldName)
 			typeName = fmt.Sprintf("[]%s", typeName)
 		}
 
-		if child.Tag == "" {
-			writeLine(w, fmt.Sprintf("\t%s %s", fieldName, typeName))
-		} else {
-			writeLine(w, fmt.Sprintf("\t%s %s `xml:\"%s\"`", fieldName, typeName, child.Tag))
-		}
+		writeLine(w, fmt.Sprintf("\t%s %s `xml:\"%s\"`", fieldName, typeName, child.Tag))
 	}
 
 	writeLine(w, "}")
 	for _, child := range v.Children {
+		if child.Shared {
+			continue
+		}
+
 		writeLine(w, "")
-		writeStructs(w, fmt.Sprintf("%s%s", k, child.Field), child)
+		writeStructs(w, fmt.Sprintf("%s%s", k, capitalize(child.Tag)), child)
 	}
 }
 
 func writeConstants(w io.StringWriter, k string, v *element) {
 	writeLine(w, fmt.Sprintf("\t%sTagName = \"%s\"", k, v.Tag))
 	for _, attr := range v.Attributes {
-		writeLine(w, fmt.Sprintf("\t%s%sAttrName = \"%s\"", k, attr.Field, attr.Name))
+		fieldName := capitalize(attr.Name)
+		writeLine(w, fmt.Sprintf("\t%s%sAttrName = \"%s\"", k, fieldName, attr.Name))
 		for _, value := range attr.Values {
-			writeLine(w, fmt.Sprintf("\t%s%s%s = \"%s\"", k, attr.Field, value.Field, value.Value))
+			writeLine(w, fmt.Sprintf("\t%s%s%s = \"%s\"", k, fieldName, capitalize(value), value))
 		}
 	}
 
 	for _, child := range v.Children {
-		writeConstants(w, fmt.Sprintf("%s%s", k, child.Field), child)
+		if child.Shared {
+			continue
+		}
+
+		writeConstants(w, fmt.Sprintf("%s%s", k, capitalize(child.Tag)), child)
 	}
 }
 
@@ -207,9 +214,11 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "}")
 
 	for _, attr := range v.Attributes {
+		fieldName := capitalize(attr.Name)
+
 		writeLine(w, "")
-		writeLine(w, fmt.Sprintf("func (obj *%s) Get%s() string {", k, attr.Field))
-		writeLine(w, fmt.Sprintf("\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, attr.Field))
+		writeLine(w, fmt.Sprintf("func (obj *%s) Get%s() string {", k, fieldName))
+		writeLine(w, fmt.Sprintf("\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, fieldName))
 		writeLine(w, "\tif value, ok := obj.GetAttribute(name); ok {")
 		writeLine(w, "\t\treturn value")
 		writeLine(w, "\t}")
@@ -218,8 +227,8 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 		writeLine(w, "}")
 
 		writeLine(w, "")
-		writeLine(w, fmt.Sprintf("func (obj *%s) Set%s(value string) {", k, attr.Field))
-		writeLine(w, fmt.Sprintf("\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, attr.Field))
+		writeLine(w, fmt.Sprintf("func (obj *%s) Set%s(value string) {", k, fieldName))
+		writeLine(w, fmt.Sprintf("\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, fieldName))
 		writeLine(w, "\tobj.SetAttribute(name, value)")
 		writeLine(w, "}")
 	}
@@ -249,13 +258,16 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "\tch := make(chan Element)")
 	writeLine(w, "\tgo func() {")
 	for _, child := range v.Children {
+		fieldName := capitalize(child.Tag)
 		if child.Multiple {
-			writeLine(w, fmt.Sprintf("\t\tfor _, cObj := range obj.%ss {", child.Field))
+			writeLine(w, fmt.Sprintf("\t\tfor _, cObj := range obj.%ss {", fieldName))
 			writeLine(w, "\t\t\tch <- cObj")
 			writeLine(w, "\t\t}")
 			writeLine(w, "")
 		} else {
-			writeLine(w, fmt.Sprintf("\t\tch <- obj.%s", child.Field))
+			writeLine(w, fmt.Sprintf("\t\tif obj.%s != nil {", fieldName))
+			writeLine(w, fmt.Sprintf("\t\t\tch <- obj.%s", fieldName))
+			writeLine(w, "\t\t}")
 		}
 	}
 
@@ -266,8 +278,12 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "}")
 
 	for _, child := range v.Children {
+		if child.Shared {
+			continue
+		}
+
 		writeLine(w, "")
-		writeMethods(w, fmt.Sprintf("%s%s", k, child.Field), child)
+		writeMethods(w, fmt.Sprintf("%s%s", k, capitalize(child.Tag)), child)
 	}
 }
 
@@ -310,4 +326,13 @@ func writeLine(w io.StringWriter, s string) {
 	if _, err := w.WriteString(fmt.Sprintf("%s\n", s)); err != nil {
 		panic(err)
 	}
+}
+
+func capitalize(str string) string {
+	r, size := utf8.DecodeRuneInString(str)
+	if r == utf8.RuneError {
+		panic("decoding rune failed")
+	}
+
+	return fmt.Sprintf("%c%s", unicode.ToUpper(r), str[size:])
 }

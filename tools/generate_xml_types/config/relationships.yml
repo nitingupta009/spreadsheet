@@ -2,19 +2,10 @@ Relationships:
   tag: "Relationships"
   children:
     - tag: "Relationship"
-      field: "Relationship"
       multiple: true
       attributes:
         - name: "Id"
-          field: "Id"
         - name: "Type"
-          field: "Type"
         - name: "Target"
-          field: "Target"
         - name: "TargetMode"
-          field: "TargetMode"
-          values:
-            - value: "Internal"
-              field: "Internal"
-            - value: "External"
-              field: "External"
+          values: ["Internal", "External"]

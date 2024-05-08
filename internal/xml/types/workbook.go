@@ -107,16 +107,23 @@ func (obj *Workbook) SetAttribute(name xml.Name, value string) {
 	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *Workbook) HasChardata() bool {
+func (obj *Workbook) HasCharData() bool {
 	return false
 }
 
-func (obj *Workbook) Chardata() string {
+func (obj *Workbook) CharData() string {
 	return ""
 }
 
 func (obj *Workbook) HasChildren() bool {
 	return true
+}
+
+func (obj *Workbook) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: obj.XMLName.Space, Local: WorkbookSheetsTagName},
+		xml.Name{Space: obj.XMLName.Space, Local: WorkbookDefinedNamesTagName},
+	}
 }
 
 func (obj *Workbook) StreamChildren() <-chan Element {
@@ -130,6 +137,36 @@ func (obj *Workbook) StreamChildren() <-chan Element {
 		}
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *Workbook) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	case WorkbookSheetsTagName:
+		go func() {
+			if obj.Sheets != nil {
+				ch <- obj.Sheets
+			}
+
+			close(ch)
+		}()
+
+	case WorkbookDefinedNamesTagName:
+		go func() {
+			if obj.DefinedNames != nil {
+				ch <- obj.DefinedNames
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -177,16 +214,22 @@ func (obj *WorkbookSheets) SetAttribute(name xml.Name, value string) {
 	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *WorkbookSheets) HasChardata() bool {
+func (obj *WorkbookSheets) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookSheets) Chardata() string {
+func (obj *WorkbookSheets) CharData() string {
 	return ""
 }
 
 func (obj *WorkbookSheets) HasChildren() bool {
 	return true
+}
+
+func (obj *WorkbookSheets) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: obj.XMLName.Space, Local: WorkbookSheetsSheetTagName},
+	}
 }
 
 func (obj *WorkbookSheets) StreamChildren() <-chan Element {
@@ -198,6 +241,27 @@ func (obj *WorkbookSheets) StreamChildren() <-chan Element {
 
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *WorkbookSheets) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	case WorkbookSheetsSheetTagName:
+		go func() {
+			for _, cObj := range obj.Sheets {
+				ch <- cObj
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -301,11 +365,11 @@ func (obj *WorkbookSheetsSheet) SetId(value string) {
 	obj.SetAttribute(name, value)
 }
 
-func (obj *WorkbookSheetsSheet) HasChardata() bool {
+func (obj *WorkbookSheetsSheet) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookSheetsSheet) Chardata() string {
+func (obj *WorkbookSheetsSheet) CharData() string {
 	return ""
 }
 
@@ -313,11 +377,27 @@ func (obj *WorkbookSheetsSheet) HasChildren() bool {
 	return false
 }
 
+func (obj *WorkbookSheetsSheet) ChildrenNames() []xml.Name {
+	return []xml.Name{}
+}
+
 func (obj *WorkbookSheetsSheet) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *WorkbookSheetsSheet) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -365,16 +445,22 @@ func (obj *WorkbookDefinedNames) SetAttribute(name xml.Name, value string) {
 	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *WorkbookDefinedNames) HasChardata() bool {
+func (obj *WorkbookDefinedNames) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookDefinedNames) Chardata() string {
+func (obj *WorkbookDefinedNames) CharData() string {
 	return ""
 }
 
 func (obj *WorkbookDefinedNames) HasChildren() bool {
 	return true
+}
+
+func (obj *WorkbookDefinedNames) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: obj.XMLName.Space, Local: WorkbookDefinedNamesDefinedNameTagName},
+	}
 }
 
 func (obj *WorkbookDefinedNames) StreamChildren() <-chan Element {
@@ -386,6 +472,27 @@ func (obj *WorkbookDefinedNames) StreamChildren() <-chan Element {
 
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *WorkbookDefinedNames) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	case WorkbookDefinedNamesDefinedNameTagName:
+		go func() {
+			for _, cObj := range obj.DefinedNames {
+				ch <- cObj
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -643,11 +750,11 @@ func (obj *WorkbookDefinedNamesDefinedName) SetWorkbookParameter(value string) {
 	obj.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) HasChardata() bool {
+func (obj *WorkbookDefinedNamesDefinedName) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) Chardata() string {
+func (obj *WorkbookDefinedNamesDefinedName) CharData() string {
 	return ""
 }
 
@@ -655,11 +762,27 @@ func (obj *WorkbookDefinedNamesDefinedName) HasChildren() bool {
 	return false
 }
 
+func (obj *WorkbookDefinedNamesDefinedName) ChildrenNames() []xml.Name {
+	return []xml.Name{}
+}
+
 func (obj *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *WorkbookDefinedNamesDefinedName) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }

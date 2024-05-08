@@ -74,7 +74,7 @@ func write(configPath string, config map[string]*element) {
 		panic(err)
 	}
 
-	writeLine(f, fmt.Sprintf("package %s", packageName))
+	writeLine(f, "package %s", packageName)
 	writeLine(f, "")
 	writeLine(f, "import (")
 	writeLine(f, "\t\"encoding/xml\"")
@@ -111,12 +111,12 @@ func write(configPath string, config map[string]*element) {
 	}
 }
 
-func writeStructs(w io.StringWriter, k string, v *element) {
-	writeLine(w, fmt.Sprintf("type %s struct {", k))
-	writeLine(w, fmt.Sprintf("\tXMLName xml.Name `xml:\"%s\"`", v.Tag))
+func writeStructs(w io.Writer, k string, v *element) {
+	writeLine(w, "type %s struct {", k)
+	writeLine(w, "\tXMLName xml.Name `xml:\"%s\"`", v.Tag)
 	writeLine(w, "\tAttrs []*xml.Attr `xml:\",any,attr\"`")
 	if v.Chardata {
-		writeLine(w, "\tChardata string `xml:\",chardata\"`")
+		writeLine(w, "\tCharData string `xml:\",chardata\"`")
 	}
 
 	for _, child := range v.Children {
@@ -131,7 +131,7 @@ func writeStructs(w io.StringWriter, k string, v *element) {
 			typeName = fmt.Sprintf("[]%s", typeName)
 		}
 
-		writeLine(w, fmt.Sprintf("\t%s %s `xml:\"%s\"`", fieldName, typeName, child.Tag))
+		writeLine(w, "\t%s %s `xml:\"%s\"`", fieldName, typeName, child.Tag)
 	}
 
 	writeLine(w, "}")
@@ -145,13 +145,13 @@ func writeStructs(w io.StringWriter, k string, v *element) {
 	}
 }
 
-func writeConstants(w io.StringWriter, k string, v *element) {
-	writeLine(w, fmt.Sprintf("\t%sTagName = \"%s\"", k, v.Tag))
+func writeConstants(w io.Writer, k string, v *element) {
+	writeLine(w, "\t%sTagName = \"%s\"", k, v.Tag)
 	for _, attr := range v.Attributes {
 		fieldName := capitalize(attr.Name)
-		writeLine(w, fmt.Sprintf("\t%s%sAttrName = \"%s\"", k, fieldName, attr.Name))
+		writeLine(w, "\t%s%sAttrName = \"%s\"", k, fieldName, attr.Name)
 		for _, value := range attr.Values {
-			writeLine(w, fmt.Sprintf("\t%s%s%s = \"%s\"", k, fieldName, capitalize(value), value))
+			writeLine(w, "\t%s%s%s = \"%s\"", k, fieldName, capitalize(value), value)
 		}
 	}
 
@@ -164,9 +164,9 @@ func writeConstants(w io.StringWriter, k string, v *element) {
 	}
 }
 
-func writeMethods(w io.StringWriter, k string, v *element) {
-	writeLine(w, fmt.Sprintf("func New%s(nameSpace string, setXMLNSAttr bool) *%s {", k, k))
-	writeLine(w, fmt.Sprintf("\tobj := &%s{XMLName: xml.Name{Space: nameSpace, Local: %sTagName}}", k, k))
+func writeMethods(w io.Writer, k string, v *element) {
+	writeLine(w, "func New%s(nameSpace string, setXMLNSAttr bool) *%s {", k, k)
+	writeLine(w, "\tobj := &%s{XMLName: xml.Name{Space: nameSpace, Local: %sTagName}}", k, k)
 	writeLine(w, "\tif setXMLNSAttr {")
 	writeLine(w, "\t\tnsAttr := &xml.Attr{Name: xml.Name{Space: \"\", Local: XMLNSAttrName}, Value: nameSpace}")
 	writeLine(w, "\t\tobj.Attrs = []*xml.Attr{nsAttr}")
@@ -176,22 +176,22 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) Decode(r io.Reader) error {", k))
+	writeLine(w, "func (obj *%s) Decode(r io.Reader) error {", k)
 	writeLine(w, "\treturn xml.NewDecoder(r).Decode(obj)")
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) Name() xml.Name {", k))
+	writeLine(w, "func (obj *%s) Name() xml.Name {", k)
 	writeLine(w, "\treturn obj.XMLName")
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) Attributes() []*xml.Attr {", k))
+	writeLine(w, "func (obj *%s) Attributes() []*xml.Attr {", k)
 	writeLine(w, "\treturn obj.Attrs")
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) GetAttribute(name xml.Name) (string, bool) {", k))
+	writeLine(w, "func (obj *%s) GetAttribute(name xml.Name) (string, bool) {", k)
 	writeLine(w, "\tfor _, attr := range obj.Attrs {")
 	writeLine(w, "\t\tif attr.Name == name {")
 	writeLine(w, "\t\t\treturn attr.Value, true")
@@ -202,7 +202,7 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) SetAttribute(name xml.Name, value string) {", k))
+	writeLine(w, "func (obj *%s) SetAttribute(name xml.Name, value string) {", k)
 	writeLine(w, "\tfor _, attr := range obj.Attrs {")
 	writeLine(w, "\t\tif attr.Name == name {")
 	writeLine(w, "\t\t\tattr.Value = value")
@@ -217,8 +217,8 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 		fieldName := capitalize(attr.Name)
 
 		writeLine(w, "")
-		writeLine(w, fmt.Sprintf("func (obj *%s) Get%s() string {", k, fieldName))
-		writeLine(w, fmt.Sprintf("\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, fieldName))
+		writeLine(w, "func (obj *%s) Get%s() string {", k, fieldName)
+		writeLine(w, "\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, fieldName)
 		writeLine(w, "\tif value, ok := obj.GetAttribute(name); ok {")
 		writeLine(w, "\t\treturn value")
 		writeLine(w, "\t}")
@@ -227,21 +227,21 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 		writeLine(w, "}")
 
 		writeLine(w, "")
-		writeLine(w, fmt.Sprintf("func (obj *%s) Set%s(value string) {", k, fieldName))
-		writeLine(w, fmt.Sprintf("\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, fieldName))
+		writeLine(w, "func (obj *%s) Set%s(value string) {", k, fieldName)
+		writeLine(w, "\tname := xml.Name{Space: \"\", Local: %s%sAttrName}", k, fieldName)
 		writeLine(w, "\tobj.SetAttribute(name, value)")
 		writeLine(w, "}")
 	}
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) HasChardata() bool {", k))
-	writeLine(w, fmt.Sprintf("\treturn %t", v.Chardata))
+	writeLine(w, "func (obj *%s) HasCharData() bool {", k)
+	writeLine(w, "\treturn %t", v.Chardata)
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) Chardata() string {", k))
+	writeLine(w, "func (obj *%s) CharData() string {", k)
 	if v.Chardata {
-		writeLine(w, "\treturn obj.Chardata")
+		writeLine(w, "\treturn obj.CharData")
 	} else {
 		writeLine(w, "\treturn \"\"")
 	}
@@ -249,30 +249,74 @@ func writeMethods(w io.StringWriter, k string, v *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) HasChildren() bool {", k))
-	writeLine(w, fmt.Sprintf("\treturn %t", len(v.Children) > 0))
+	writeLine(w, "func (obj *%s) HasChildren() bool {", k)
+	writeLine(w, "\treturn %t", len(v.Children) > 0)
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, fmt.Sprintf("func (obj *%s) StreamChildren() <-chan Element {", k))
+	writeLine(w, "func (obj *%s) ChildrenNames() []xml.Name {", k)
+	writeLine(w, "\treturn []xml.Name{")
+	for _, child := range v.Children {
+		writeLine(w, "\t\txml.Name{Space: obj.XMLName.Space, Local: %s%sTagName},", k, capitalize(child.Tag))
+	}
+
+	writeLine(w, "\t}")
+	writeLine(w, "}")
+
+	writeLine(w, "")
+	writeLine(w, "func (obj *%s) StreamChildren() <-chan Element {", k)
 	writeLine(w, "\tch := make(chan Element)")
 	writeLine(w, "\tgo func() {")
 	for _, child := range v.Children {
 		fieldName := capitalize(child.Tag)
 		if child.Multiple {
-			writeLine(w, fmt.Sprintf("\t\tfor _, cObj := range obj.%ss {", fieldName))
+			writeLine(w, "\t\tfor _, cObj := range obj.%ss {", fieldName)
 			writeLine(w, "\t\t\tch <- cObj")
 			writeLine(w, "\t\t}")
 			writeLine(w, "")
 		} else {
-			writeLine(w, fmt.Sprintf("\t\tif obj.%s != nil {", fieldName))
-			writeLine(w, fmt.Sprintf("\t\t\tch <- obj.%s", fieldName))
+			writeLine(w, "\t\tif obj.%s != nil {", fieldName)
+			writeLine(w, "\t\t\tch <- obj.%s", fieldName)
 			writeLine(w, "\t\t}")
 		}
 	}
 
 	writeLine(w, "\t\tclose(ch)")
 	writeLine(w, "\t}()")
+	writeLine(w, "")
+	writeLine(w, "\treturn ch")
+	writeLine(w, "}")
+
+	writeLine(w, "")
+	writeLine(w, "func (obj *%s) StreamChildrenWithName(name xml.Name) <-chan Element {", k)
+	writeLine(w, "\tch := make(chan Element)")
+	writeLine(w, "\tswitch name.Local {")
+	for _, child := range v.Children {
+		fieldName := capitalize(child.Tag)
+		writeLine(w, "\tcase %s%sTagName:", k, fieldName)
+		writeLine(w, "\t\tgo func() {")
+		if child.Multiple {
+			writeLine(w, "\t\t\tfor _, cObj := range obj.%ss {", fieldName)
+			writeLine(w, "\t\t\t\tch <- cObj")
+			writeLine(w, "\t\t\t}")
+		} else {
+			writeLine(w, "\t\t\tif obj.%s != nil {", fieldName)
+			writeLine(w, "\t\t\t\tch <- obj.%s", fieldName)
+			writeLine(w, "\t\t\t}")
+		}
+
+		writeLine(w, "")
+		writeLine(w, "\t\t\tclose(ch)")
+		writeLine(w, "\t\t}()")
+		writeLine(w, "")
+	}
+
+	writeLine(w, "\tdefault:")
+	writeLine(w, "\t\tgo func() {")
+	writeLine(w, "\t\t\tclose(ch)")
+	writeLine(w, "\t\t}()")
+	writeLine(w, "\t}")
+
 	writeLine(w, "")
 	writeLine(w, "\treturn ch")
 	writeLine(w, "}")
@@ -294,7 +338,7 @@ func writeCommonTypes() {
 		panic(err)
 	}
 
-	writeLine(f, fmt.Sprintf("package %s", packageName))
+	writeLine(f, "package %s", packageName)
 	writeLine(f, "")
 	writeLine(f, "import (")
 	writeLine(f, "\t\"encoding/xml\"")
@@ -303,10 +347,12 @@ func writeCommonTypes() {
 	writeLine(f, "type Element interface {")
 	writeLine(f, "\tName() xml.Name")
 	writeLine(f, "\tAttributes() []*xml.Attr")
-	writeLine(f, "\tHasChardata() bool")
-	writeLine(f, "\tChardata() string")
+	writeLine(f, "\tHasCharData() bool")
+	writeLine(f, "\tCharData() string")
 	writeLine(f, "\tHasChildren() bool")
+	writeLine(f, "\tChildrenNames() []xml.Name")
 	writeLine(f, "\tStreamChildren() <-chan Element")
+	writeLine(f, "\tStreamChildrenWithName(xml.Name) <-chan Element")
 	writeLine(f, "}")
 	writeLine(f, "")
 	writeLine(f, "const (")
@@ -322,8 +368,9 @@ func writeCommonTypes() {
 	}
 }
 
-func writeLine(w io.StringWriter, s string) {
-	if _, err := w.WriteString(fmt.Sprintf("%s\n", s)); err != nil {
+func writeLine(w io.Writer, format string, args ...any) {
+	format = fmt.Sprintln(format)
+	if _, err := fmt.Fprintf(w, format, args...); err != nil {
 		panic(err)
 	}
 }

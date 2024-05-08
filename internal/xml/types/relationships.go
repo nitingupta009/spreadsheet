@@ -70,16 +70,22 @@ func (obj *Relationships) SetAttribute(name xml.Name, value string) {
 	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *Relationships) HasChardata() bool {
+func (obj *Relationships) HasCharData() bool {
 	return false
 }
 
-func (obj *Relationships) Chardata() string {
+func (obj *Relationships) CharData() string {
 	return ""
 }
 
 func (obj *Relationships) HasChildren() bool {
 	return true
+}
+
+func (obj *Relationships) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: obj.XMLName.Space, Local: RelationshipsRelationshipTagName},
+	}
 }
 
 func (obj *Relationships) StreamChildren() <-chan Element {
@@ -91,6 +97,27 @@ func (obj *Relationships) StreamChildren() <-chan Element {
 
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *Relationships) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	case RelationshipsRelationshipTagName:
+		go func() {
+			for _, cObj := range obj.Relationships {
+				ch <- cObj
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -194,11 +221,11 @@ func (obj *RelationshipsRelationship) SetTargetMode(value string) {
 	obj.SetAttribute(name, value)
 }
 
-func (obj *RelationshipsRelationship) HasChardata() bool {
+func (obj *RelationshipsRelationship) HasCharData() bool {
 	return false
 }
 
-func (obj *RelationshipsRelationship) Chardata() string {
+func (obj *RelationshipsRelationship) CharData() string {
 	return ""
 }
 
@@ -206,11 +233,27 @@ func (obj *RelationshipsRelationship) HasChildren() bool {
 	return false
 }
 
+func (obj *RelationshipsRelationship) ChildrenNames() []xml.Name {
+	return []xml.Name{}
+}
+
 func (obj *RelationshipsRelationship) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *RelationshipsRelationship) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }

@@ -7,10 +7,12 @@ import (
 type Element interface {
 	Name() xml.Name
 	Attributes() []*xml.Attr
-	HasChardata() bool
-	Chardata() string
+	HasCharData() bool
+	CharData() string
 	HasChildren() bool
+	ChildrenNames() []xml.Name
 	StreamChildren() <-chan Element
+	StreamChildrenWithName(xml.Name) <-chan Element
 }
 
 const (

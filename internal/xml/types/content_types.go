@@ -75,16 +75,23 @@ func (obj *ContentTypes) SetAttribute(name xml.Name, value string) {
 	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *ContentTypes) HasChardata() bool {
+func (obj *ContentTypes) HasCharData() bool {
 	return false
 }
 
-func (obj *ContentTypes) Chardata() string {
+func (obj *ContentTypes) CharData() string {
 	return ""
 }
 
 func (obj *ContentTypes) HasChildren() bool {
 	return true
+}
+
+func (obj *ContentTypes) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: obj.XMLName.Space, Local: ContentTypesDefaultTagName},
+		xml.Name{Space: obj.XMLName.Space, Local: ContentTypesOverrideTagName},
+	}
 }
 
 func (obj *ContentTypes) StreamChildren() <-chan Element {
@@ -100,6 +107,36 @@ func (obj *ContentTypes) StreamChildren() <-chan Element {
 
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *ContentTypes) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	case ContentTypesDefaultTagName:
+		go func() {
+			for _, cObj := range obj.Defaults {
+				ch <- cObj
+			}
+
+			close(ch)
+		}()
+
+	case ContentTypesOverrideTagName:
+		go func() {
+			for _, cObj := range obj.Overrides {
+				ch <- cObj
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -175,11 +212,11 @@ func (obj *ContentTypesDefault) SetContentType(value string) {
 	obj.SetAttribute(name, value)
 }
 
-func (obj *ContentTypesDefault) HasChardata() bool {
+func (obj *ContentTypesDefault) HasCharData() bool {
 	return false
 }
 
-func (obj *ContentTypesDefault) Chardata() string {
+func (obj *ContentTypesDefault) CharData() string {
 	return ""
 }
 
@@ -187,11 +224,27 @@ func (obj *ContentTypesDefault) HasChildren() bool {
 	return false
 }
 
+func (obj *ContentTypesDefault) ChildrenNames() []xml.Name {
+	return []xml.Name{}
+}
+
 func (obj *ContentTypesDefault) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *ContentTypesDefault) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }
@@ -267,11 +320,11 @@ func (obj *ContentTypesOverride) SetContentType(value string) {
 	obj.SetAttribute(name, value)
 }
 
-func (obj *ContentTypesOverride) HasChardata() bool {
+func (obj *ContentTypesOverride) HasCharData() bool {
 	return false
 }
 
-func (obj *ContentTypesOverride) Chardata() string {
+func (obj *ContentTypesOverride) CharData() string {
 	return ""
 }
 
@@ -279,11 +332,27 @@ func (obj *ContentTypesOverride) HasChildren() bool {
 	return false
 }
 
+func (obj *ContentTypesOverride) ChildrenNames() []xml.Name {
+	return []xml.Name{}
+}
+
 func (obj *ContentTypesOverride) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
 	}()
+
+	return ch
+}
+
+func (obj *ContentTypesOverride) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name.Local {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
 
 	return ch
 }

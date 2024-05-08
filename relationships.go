@@ -1,12 +1,10 @@
 package spreadsheet
 
 import (
-	"archive/zip"
 	"fmt"
 	"io"
 	"path"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -90,7 +88,7 @@ func (spr *Spreadsheet) readRelsFile(relsPath string) (*relationships, error) {
 		return nil, err
 	}
 
-	pf.w = rels
+	pf.writable = rels
 	return rels, nil
 }
 
@@ -147,22 +145,12 @@ func (rels *relationships) nextId() string {
 	return fmt.Sprintf(relsIdFormat, rels.maxId)
 }
 
-func (rels *relationships) WriteTo(zw *zip.Writer) error {
-	w, err := zw.Create(rels.writePath)
-	if err != nil {
-		return err
-	}
-
-	return rels.writeTo(w)
+func (rels *relationships) outPath() string {
+	return rels.writePath
 }
 
-func (rels *relationships) writeTo(w io.Writer) error {
-	xw := xml.NewWriter(w)
-	if err := xw.WriteProcInst(); err != nil {
-		return err
-	}
-
-	return xw.WriteElem(rels.xo)
+func (rels *relationships) xmlObject() types.Element {
+	return rels.xo
 }
 
 func buildRelsPath(filePath string) string {

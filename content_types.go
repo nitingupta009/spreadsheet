@@ -1,7 +1,6 @@
 package spreadsheet
 
 import (
-	"archive/zip"
 	"fmt"
 	"io"
 	"path"
@@ -53,7 +52,7 @@ func (spr *Spreadsheet) readContentTypes() error {
 	}
 
 	spr.cTypes = cTypes
-	pf.w = cTypes
+	pf.writable = cTypes
 	return nil
 }
 
@@ -107,20 +106,10 @@ func (cTypes *contentTypes) addOverride(partName, contentType string) error {
 	return nil
 }
 
-func (cTypes *contentTypes) WriteTo(zw *zip.Writer) error {
-	w, err := zw.Create(cTypesPath)
-	if err != nil {
-		return err
-	}
-
-	return cTypes.writeTo(w)
+func (cTypes *contentTypes) outPath() string {
+	return cTypesPath
 }
 
-func (cTypes *contentTypes) writeTo(w io.Writer) error {
-	xw := xml.NewWriter(w)
-	if err := xw.WriteProcInst(); err != nil {
-		return err
-	}
-
-	return xw.WriteElem(cTypes.xo)
+func (cTypes *contentTypes) xmlObject() types.Element {
+	return cTypes.xo
 }

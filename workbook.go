@@ -1,11 +1,9 @@
 package spreadsheet
 
 import (
-	"archive/zip"
 	"fmt"
 	"io"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -88,7 +86,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	wb.rels = rels
 	spr.wb = wb
-	pf.w = wb
+	pf.writable = wb
 	return nil
 }
 
@@ -96,20 +94,10 @@ func (wb *workbook) decode(r io.Reader) error {
 	return wb.xo.Decode(r)
 }
 
-func (wb *workbook) WriteTo(zw *zip.Writer) error {
-	w, err := zw.Create(wb.writePath)
-	if err != nil {
-		return err
-	}
-
-	return wb.writeTo(w)
+func (wb *workbook) outPath() string {
+	return wb.writePath
 }
 
-func (wb *workbook) writeTo(w io.Writer) error {
-	xw := xml.NewWriter(w)
-	if err := xw.WriteProcInst(); err != nil {
-		return err
-	}
-
-	return xw.WriteElem(wb.xo)
+func (wb *workbook) xmlObject() types.Element {
+	return wb.xo
 }

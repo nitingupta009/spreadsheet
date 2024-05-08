@@ -20,12 +20,15 @@ func NewWriter(w io.Writer) *Writer {
 	return &Writer{w: w, nsGroups: &NameSpaceGroups{}}
 }
 
-func (xw *Writer) WriteProcInst() error {
-	_, err := fmt.Fprintln(xw.w, ProcInst)
-	return err
+func (xw *Writer) Write(elem types.Element) error {
+	if _, err := fmt.Fprintln(xw.w, ProcInst); err != nil {
+		return err
+	}
+
+	return xw.writeElem(elem)
 }
 
-func (xw *Writer) WriteElem(elem types.Element) error {
+func (xw *Writer) writeElem(elem types.Element) error {
 	attrs := elem.Attributes()
 	if HasNSAttr(attrs) {
 		xw.nsGroups.Push(attrs)
@@ -57,7 +60,7 @@ func (xw *Writer) WriteElem(elem types.Element) error {
 
 		if ch := elem.StreamChildren(); ch != nil {
 			for childElem := range ch {
-				if err := xw.WriteElem(childElem); err != nil {
+				if err := xw.writeElem(childElem); err != nil {
 					return err
 				}
 			}

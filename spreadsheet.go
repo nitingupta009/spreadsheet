@@ -63,12 +63,12 @@ func Open(filePath string) (*Spreadsheet, error) {
 	return spr, nil
 }
 
-func (spr *Spreadsheet) addPartFile(filePath string, w partFileWriter) error {
+func (spr *Spreadsheet) addPartFile(filePath string, writable partFileWritable) error {
 	if _, ok := spr.partFileMap[filePath]; ok {
 		return fmt.Errorf("path '%s' already exists", filePath)
 	}
 
-	pf := &partFile{w: w}
+	pf := &partFile{writable: writable, status: addedFile}
 	spr.partFiles = append(spr.partFiles, pf)
 	spr.partFileMap[filePath] = pf
 	return nil

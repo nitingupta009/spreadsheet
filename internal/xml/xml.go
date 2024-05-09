@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"encoding/xml"
 	"fmt"
+	"io"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
+	"golang.org/x/net/html/charset"
 )
 
 type NameSpaceGroups struct {
@@ -22,7 +24,13 @@ const (
 	ContentType = "application/xml"
 )
 
-func HasNSAttr(attrs []*xml.Attr) bool {
+func NewDecoder(r io.Reader) *xml.Decoder {
+	dec := xml.NewDecoder(r)
+	dec.CharsetReader = charset.NewReaderLabel
+	return dec
+}
+
+func HasNSAttr(attrs []xml.Attr) bool {
 	for _, attr := range attrs {
 		if (attr.Name.Space == "" && attr.Name.Local == types.XMLNSAttrName) || attr.Name.Space == types.XMLNSAttrName {
 			return true
@@ -32,7 +40,7 @@ func HasNSAttr(attrs []*xml.Attr) bool {
 	return false
 }
 
-func (nsGroups *NameSpaceGroups) Push(attrs []*xml.Attr) {
+func (nsGroups *NameSpaceGroups) Push(attrs []xml.Attr) {
 	nsGroup := &NameSpaceGroup{nsPrefixMap: map[string]string{}}
 	if idx := len(nsGroups.groups) - 1; idx >= 0 {
 		lastGroup := nsGroups.groups[idx]
@@ -59,7 +67,7 @@ func (nsGroups *NameSpaceGroups) Pop() {
 	}
 }
 
-func (nsGroups *NameSpaceGroups) EncodeAttributes(attrs []*xml.Attr) (string, error) {
+func (nsGroups *NameSpaceGroups) EncodeAttributes(attrs []xml.Attr) (string, error) {
 	buf := &bytes.Buffer{}
 	for _, attr := range attrs {
 		prefixedName, err := nsGroups.EncodeName(attr.Name)

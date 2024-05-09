@@ -10,17 +10,35 @@ import (
 )
 
 type Editor struct {
-	xd       *Decoder
-	buf      *bytes.Buffer
-	w        io.Writer
-	nsGroups *NameSpaceGroups
+	dec        *xml.Decoder
+	nextResult *decodeResult
+	buf        *bytes.Buffer
+	w          io.Writer
+	nsGroups   *NameSpaceGroups
+}
+
+type decodeResult struct {
+	token xml.Token
+	err   error
 }
 
 func NewEditor(r io.Reader, w io.Writer) *Editor {
-	return &Editor{xd: NewDecoder(r), buf: &bytes.Buffer{}, w: w, nsGroups: &NameSpaceGroups{}}
+	dec := NewDecoder(r)
+	token, err := dec.Token()
+	return &Editor{
+		dec:        dec,
+		nextResult: &decodeResult{token, err},
+		buf:        &bytes.Buffer{},
+		w:          w,
+		nsGroups:   &NameSpaceGroups{},
+	}
 }
 
 func (xe *Editor) Edit(elem types.Element) error {
+	if xe.dec == nil {
+		return fmt.Errorf("malformed editor")
+	}
+
 	edited := false
 	for {
 		startElem, err := xe.next()
@@ -36,7 +54,7 @@ func (xe *Editor) Edit(elem types.Element) error {
 			return err
 		}
 
-		if startElem.Name == elem.Name() {
+		if startElem.Name.Space == elem.NameSpace() && startElem.Name.Local == elem.Name() {
 			if err := xe.editElem(elem); err != nil {
 				return err
 			}
@@ -52,13 +70,14 @@ func (xe *Editor) Edit(elem types.Element) error {
 }
 
 func (xe *Editor) editElem(elem types.Element) error {
+	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	attrs := elem.Attributes()
 	if HasNSAttr(attrs) {
 		xe.nsGroups.Push(attrs)
 		defer xe.nsGroups.Pop()
 	}
 
-	prefixedName, err := xe.nsGroups.EncodeName(elem.Name())
+	prefixedName, err := xe.nsGroups.EncodeName(name)
 	if err != nil {
 		return err
 	}
@@ -98,7 +117,7 @@ func (xe *Editor) editElem(elem types.Element) error {
 		_, err := fmt.Fprintf(xe.w, "</%s>", prefixedName)
 		return err
 
-	case xe.xd.IsNextEndElement():
+	case xe.isNextEndElement():
 		startElem, err := xe.next()
 		if err == nil {
 			return fmt.Errorf("unexpected start tag '%s'", startElem.Name.Local)
@@ -190,13 +209,14 @@ func (xe *Editor) addElems(parent types.Element, names []xml.Name, editedMap map
 }
 
 func (xe *Editor) addElem(elem types.Element) error {
+	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	attrs := elem.Attributes()
 	if HasNSAttr(attrs) {
 		xe.nsGroups.Push(attrs)
 		defer xe.nsGroups.Pop()
 	}
 
-	prefixedName, err := xe.nsGroups.EncodeName(elem.Name())
+	prefixedName, err := xe.nsGroups.EncodeName(name)
 	if err != nil {
 		return err
 	}
@@ -235,14 +255,8 @@ func (xe *Editor) addElem(elem types.Element) error {
 }
 
 func (xe *Editor) keepElem(elem *xml.StartElement) error {
-	attrs := make([]*xml.Attr, len(elem.Attr))
-	for i, attr := range elem.Attr {
-		attrCopy := attr
-		attrs[i] = &attrCopy
-	}
-
-	if HasNSAttr(attrs) {
-		xe.nsGroups.Push(attrs)
+	if HasNSAttr(elem.Attr) {
+		xe.nsGroups.Push(elem.Attr)
 		defer xe.nsGroups.Pop()
 	}
 
@@ -251,12 +265,12 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 		return err
 	}
 
-	attrStr, err := xe.nsGroups.EncodeAttributes(attrs)
+	attrStr, err := xe.nsGroups.EncodeAttributes(elem.Attr)
 	if err != nil {
 		return err
 	}
 
-	if xe.xd.IsNextEndElement() {
+	if xe.isNextEndElement() {
 		startElem, err := xe.next()
 		if err == nil {
 			return fmt.Errorf("unexpected start tag '%s'", startElem.Name.Local)
@@ -295,7 +309,8 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 
 func (xe *Editor) next() (*xml.StartElement, error) {
 	for {
-		token, err := xe.xd.Next()
+		token, err := xe.nextResult.token, xe.nextResult.err
+		xe.nextResult.token, xe.nextResult.err = xe.dec.Token()
 		if err != nil {
 			return nil, err
 		}
@@ -327,6 +342,14 @@ func (xe *Editor) next() (*xml.StartElement, error) {
 			}
 		}
 	}
+}
+
+func (xe *Editor) isNextEndElement() bool {
+	if _, ok := xe.nextResult.token.(xml.EndElement); ok {
+		return true
+	}
+
+	return false
 }
 
 func (xe *Editor) flush() error {

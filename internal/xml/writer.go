@@ -1,6 +1,7 @@
 package xml
 
 import (
+	"encoding/xml"
 	"fmt"
 	"io"
 
@@ -21,6 +22,10 @@ func NewWriter(w io.Writer) *Writer {
 }
 
 func (xw *Writer) Write(elem types.Element) error {
+	if xw.w == nil {
+		return fmt.Errorf("malformed writer")
+	}
+
 	if _, err := fmt.Fprintln(xw.w, ProcInst); err != nil {
 		return err
 	}
@@ -29,13 +34,14 @@ func (xw *Writer) Write(elem types.Element) error {
 }
 
 func (xw *Writer) writeElem(elem types.Element) error {
+	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	attrs := elem.Attributes()
 	if HasNSAttr(attrs) {
 		xw.nsGroups.Push(attrs)
 		defer xw.nsGroups.Pop()
 	}
 
-	prefixedName, err := xw.nsGroups.EncodeName(elem.Name())
+	prefixedName, err := xw.nsGroups.EncodeName(name)
 	if err != nil {
 		return err
 	}

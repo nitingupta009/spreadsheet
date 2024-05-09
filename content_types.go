@@ -2,7 +2,6 @@ package spreadsheet
 
 import (
 	"fmt"
-	"io"
 	"path"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
@@ -20,7 +19,9 @@ const (
 )
 
 func (spr *Spreadsheet) newContentTypes() error {
-	cTypes := &contentTypes{xo: types.NewContentTypes(cTypesNameSpace, true)}
+	cTypes := &contentTypes{xo: &types.ContentTypes{}}
+	cTypes.xo.SetNameSpace(cTypesNameSpace)
+	cTypes.xo.SetNameSpaceAttribute(cTypesNameSpace)
 	if err := cTypes.addDefault(xml.Ext, xml.ContentType); err != nil {
 		return err
 	}
@@ -47,17 +48,13 @@ func (spr *Spreadsheet) readContentTypes() error {
 	defer zfr.Close()
 
 	cTypes := &contentTypes{xo: &types.ContentTypes{}}
-	if err := cTypes.decode(zfr); err != nil {
+	if err := xml.NewReader(zfr).Read(cTypes.xo); err != nil {
 		return err
 	}
 
 	spr.cTypes = cTypes
 	pf.writable = cTypes
 	return nil
-}
-
-func (cTypes *contentTypes) decode(r io.Reader) error {
-	return cTypes.xo.Decode(r)
 }
 
 func (cTypes *contentTypes) addDefault(extension, contentType string) error {
@@ -69,17 +66,17 @@ func (cTypes *contentTypes) addDefault(extension, contentType string) error {
 		return fmt.Errorf("unsupported extension '%s' for content types", pieceExt)
 	}
 
-	for _, dflt := range cTypes.xo.Defaults {
+	for _, dflt := range cTypes.xo.Defaults() {
 		if dflt.GetExtension() == extension {
 			return fmt.Errorf("extension '%s' already exists in content types", extension)
 		}
 	}
 
-	dflt := types.NewContentTypesDefault(cTypes.xo.Name().Space, false)
+	dflt := &types.ContentTypesDefault{}
 	dflt.SetExtension(extension)
 	dflt.SetContentType(contentType)
 
-	cTypes.xo.Defaults = append(cTypes.xo.Defaults, dflt)
+	cTypes.xo.AddDefault(dflt)
 	return nil
 }
 
@@ -92,17 +89,17 @@ func (cTypes *contentTypes) addOverride(partName, contentType string) error {
 		return fmt.Errorf("unsupported partName '%s' with extension '%s' for content types", partName, pieceExt)
 	}
 
-	for _, override := range cTypes.xo.Overrides {
+	for _, override := range cTypes.xo.Overrides() {
 		if override.GetPartName() == partName {
 			return fmt.Errorf("partName '%s' already exists in content types", partName)
 		}
 	}
 
-	override := types.NewContentTypesOverride(cTypes.xo.Name().Space, false)
+	override := &types.ContentTypesOverride{}
 	override.SetPartName(partName)
 	override.SetContentType(contentType)
 
-	cTypes.xo.Overrides = append(cTypes.xo.Overrides, override)
+	cTypes.xo.AddOverride(override)
 	return nil
 }
 

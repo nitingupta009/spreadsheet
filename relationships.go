@@ -2,9 +2,9 @@ package spreadsheet
 
 import (
 	"fmt"
-	"io"
 	"path"
 
+	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -25,11 +25,9 @@ const (
 )
 
 func (spr *Spreadsheet) newPkgRels() error {
-	rels := &relationships{
-		xo:        types.NewRelationships(relsNameSpace, true),
-		writePath: pkgRelsPath,
-	}
-
+	rels := &relationships{xo: &types.Relationships{}, writePath: pkgRelsPath}
+	rels.xo.SetNameSpace(relsNameSpace)
+	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
 	if err := spr.cTypes.addDefault(relsExt, relsContentType); err != nil {
 		return err
@@ -39,11 +37,9 @@ func (spr *Spreadsheet) newPkgRels() error {
 }
 
 func (spr *Spreadsheet) newRels(filePath string) (*relationships, error) {
-	rels := &relationships{
-		xo:        types.NewRelationships(spr.rels.xo.Name().Space, true),
-		writePath: buildRelsPath(filePath),
-	}
-
+	rels := &relationships{xo: &types.Relationships{}, writePath: buildRelsPath(filePath)}
+	rels.xo.SetNameSpace(spr.rels.xo.NameSpace())
+	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
 	if err := spr.addPartFile(rels.writePath, rels); err != nil {
 		return nil, err
 	}
@@ -84,20 +80,17 @@ func (spr *Spreadsheet) readRelsFile(relsPath string) (*relationships, error) {
 	defer zfr.Close()
 
 	rels := &relationships{xo: &types.Relationships{}, writePath: relsPath}
-	if err := rels.decode(zfr); err != nil {
+	if err := xml.NewReader(zfr).Read(rels.xo); err != nil {
 		return nil, err
 	}
 
+	rels.setMaxId()
 	pf.writable = rels
 	return rels, nil
 }
 
-func (rels *relationships) decode(r io.Reader) error {
-	if err := rels.xo.Decode(r); err != nil {
-		return err
-	}
-
-	for _, rel := range rels.xo.Relationships {
+func (rels *relationships) setMaxId() {
+	for _, rel := range rels.xo.Relationships() {
 		var id int
 		if n, err := fmt.Sscanf(rel.GetId(), relsIdFormat, &id); n == 1 && err == nil {
 			if rels.maxId < id {
@@ -105,18 +98,17 @@ func (rels *relationships) decode(r io.Reader) error {
 			}
 		}
 	}
-
-	return nil
 }
 
 func (rels *relationships) add(rType, target string, targetMode bool) (string, error) {
-	for _, rel := range rels.xo.Relationships {
+	for _, rel := range rels.xo.Relationships() {
 		if rel.GetTarget() == target {
 			return "", fmt.Errorf("relationship item '%s' already exists", target)
 		}
 	}
 
-	rel := types.NewRelationshipsRelationship(rels.xo.Name().Space, false)
+	rel := &types.RelationshipsRelationship{}
+	rel.SetNameSpace(rels.xo.NameSpace())
 	id := rels.nextId()
 	rel.SetId(id)
 	rel.SetType(rType)
@@ -125,13 +117,13 @@ func (rels *relationships) add(rType, target string, targetMode bool) (string, e
 		rel.SetTargetMode(types.RelationshipsRelationshipTargetModeExternal)
 	}
 
-	rels.xo.Relationships = append(rels.xo.Relationships, rel)
+	rels.xo.AddRelationship(rel)
 	return id, nil
 }
 
 func (rels *relationships) getTargetsForType(rType string) []string {
 	var targets []string
-	for _, rel := range rels.xo.Relationships {
+	for _, rel := range rels.xo.Relationships() {
 		if rel.GetType() == rType {
 			targets = append(targets, rel.GetTarget())
 		}

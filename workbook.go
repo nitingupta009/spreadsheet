@@ -2,8 +2,8 @@ package spreadsheet
 
 import (
 	"fmt"
-	"io"
 
+	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -21,11 +21,9 @@ const (
 )
 
 func (spr *Spreadsheet) newWorkbook() error {
-	wb := &workbook{
-		xo:        types.NewWorkbook(wbNameSpace, true),
-		writePath: wbPath,
-	}
-
+	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
+	wb.xo.SetNameSpace(wbNameSpace)
+	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	spr.wb = wb
 	if _, err := spr.rels.add(wbRelType, wbPath, false); err != nil {
 		return err
@@ -75,7 +73,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 	defer zfr.Close()
 
 	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
-	if err := wb.decode(zfr); err != nil {
+	if err := xml.NewReader(zfr).Read(wb.xo); err != nil {
 		return err
 	}
 
@@ -88,10 +86,6 @@ func (spr *Spreadsheet) readWorkbook() error {
 	spr.wb = wb
 	pf.writable = wb
 	return nil
-}
-
-func (wb *workbook) decode(r io.Reader) error {
-	return wb.xo.Decode(r)
 }
 
 func (wb *workbook) outPath() string {

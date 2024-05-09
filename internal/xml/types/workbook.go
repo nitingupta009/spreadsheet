@@ -2,36 +2,35 @@ package types
 
 import (
 	"encoding/xml"
-	"io"
 )
 
 type Workbook struct {
-	XMLName      xml.Name              `xml:"workbook"`
-	Attrs        []*xml.Attr           `xml:",any,attr"`
-	Sheets       *WorkbookSheets       `xml:"sheets"`
-	DefinedNames *WorkbookDefinedNames `xml:"definedNames"`
+	nameSpace    string
+	attrs        []*xml.Attr
+	sheets       *WorkbookSheets
+	definedNames *WorkbookDefinedNames
 }
 
 type WorkbookSheets struct {
-	XMLName xml.Name               `xml:"sheets"`
-	Attrs   []*xml.Attr            `xml:",any,attr"`
-	Sheets  []*WorkbookSheetsSheet `xml:"sheet"`
+	nameSpace string
+	attrs     []*xml.Attr
+	sheets    []*WorkbookSheetsSheet
 }
 
 type WorkbookSheetsSheet struct {
-	XMLName xml.Name    `xml:"sheet"`
-	Attrs   []*xml.Attr `xml:",any,attr"`
+	nameSpace string
+	attrs     []*xml.Attr
 }
 
 type WorkbookDefinedNames struct {
-	XMLName      xml.Name                           `xml:"definedNames"`
-	Attrs        []*xml.Attr                        `xml:",any,attr"`
-	DefinedNames []*WorkbookDefinedNamesDefinedName `xml:"definedName"`
+	nameSpace    string
+	attrs        []*xml.Attr
+	definedNames []*WorkbookDefinedNamesDefinedName
 }
 
 type WorkbookDefinedNamesDefinedName struct {
-	XMLName xml.Name    `xml:"definedName"`
-	Attrs   []*xml.Attr `xml:",any,attr"`
+	nameSpace string
+	attrs     []*xml.Attr
 }
 
 const (
@@ -64,99 +63,107 @@ const (
 	WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName = "workbookParameter"
 )
 
-func NewWorkbook(nameSpace string, setXMLNSAttr bool) *Workbook {
-	obj := &Workbook{XMLName: xml.Name{Space: nameSpace, Local: WorkbookTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *Workbook) Name() string {
+	return WorkbookTagName
+}
+
+func (xo *Workbook) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Workbook) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Workbook) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *Workbook) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *Workbook) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *Workbook) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *Workbook) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *Workbook) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *Workbook) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *Workbook) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *Workbook) HasCharData() bool {
+func (xo *Workbook) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Workbook) HasCharData() bool {
 	return false
 }
 
-func (obj *Workbook) CharData() string {
+func (xo *Workbook) CharData() string {
 	return ""
 }
 
-func (obj *Workbook) HasChildren() bool {
+func (xo *Workbook) SetCharData(charData string) {
+}
+
+func (xo *Workbook) HasChildren() bool {
 	return true
 }
 
-func (obj *Workbook) ChildrenNames() []xml.Name {
+func (xo *Workbook) ChildrenNames() []xml.Name {
 	return []xml.Name{
-		xml.Name{Space: obj.XMLName.Space, Local: WorkbookSheetsTagName},
-		xml.Name{Space: obj.XMLName.Space, Local: WorkbookDefinedNamesTagName},
+		xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName},
+		xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName},
 	}
 }
 
-func (obj *Workbook) StreamChildren() <-chan Element {
+func (xo *Workbook) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
-		if obj.Sheets != nil {
-			ch <- obj.Sheets
+		if xo.sheets != nil {
+			ch <- xo.sheets
 		}
-		if obj.DefinedNames != nil {
-			ch <- obj.DefinedNames
+
+		if xo.definedNames != nil {
+			ch <- xo.definedNames
 		}
+
 		close(ch)
 	}()
 
 	return ch
 }
 
-func (obj *Workbook) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *Workbook) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
-	case WorkbookSheetsTagName:
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}:
 		go func() {
-			if obj.Sheets != nil {
-				ch <- obj.Sheets
+			if xo.sheets != nil {
+				ch <- xo.sheets
 			}
 
 			close(ch)
 		}()
 
-	case WorkbookDefinedNamesTagName:
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}:
 		go func() {
-			if obj.DefinedNames != nil {
-				ch <- obj.DefinedNames
+			if xo.definedNames != nil {
+				ch <- xo.definedNames
 			}
 
 			close(ch)
@@ -171,72 +178,109 @@ func (obj *Workbook) StreamChildrenWithName(name xml.Name) <-chan Element {
 	return ch
 }
 
-func NewWorkbookSheets(nameSpace string, setXMLNSAttr bool) *WorkbookSheets {
-	obj := &WorkbookSheets{XMLName: xml.Name{Space: nameSpace, Local: WorkbookSheetsTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *Workbook) NewChild(name xml.Name) Element {
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}:
+		cxo := &WorkbookSheets{}
+		xo.sheets = cxo
+		return cxo
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}:
+		cxo := &WorkbookDefinedNames{}
+		xo.definedNames = cxo
+		return cxo
+	default:
+		return nil
+	}
+}
+
+func (xo *Workbook) Sheets() *WorkbookSheets {
+	return xo.sheets
+}
+
+func (xo *Workbook) SetSheets(cxo *WorkbookSheets) {
+	xo.sheets = cxo
+}
+
+func (xo *Workbook) DefinedNames() *WorkbookDefinedNames {
+	return xo.definedNames
+}
+
+func (xo *Workbook) SetDefinedNames(cxo *WorkbookDefinedNames) {
+	xo.definedNames = cxo
+}
+
+func (xo *WorkbookSheets) Name() string {
+	return WorkbookSheetsTagName
+}
+
+func (xo *WorkbookSheets) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *WorkbookSheets) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *WorkbookSheets) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *WorkbookSheets) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *WorkbookSheets) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *WorkbookSheets) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *WorkbookSheets) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookSheets) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *WorkbookSheets) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookSheets) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *WorkbookSheets) HasCharData() bool {
+func (xo *WorkbookSheets) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *WorkbookSheets) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookSheets) CharData() string {
+func (xo *WorkbookSheets) CharData() string {
 	return ""
 }
 
-func (obj *WorkbookSheets) HasChildren() bool {
+func (xo *WorkbookSheets) SetCharData(charData string) {
+}
+
+func (xo *WorkbookSheets) HasChildren() bool {
 	return true
 }
 
-func (obj *WorkbookSheets) ChildrenNames() []xml.Name {
+func (xo *WorkbookSheets) ChildrenNames() []xml.Name {
 	return []xml.Name{
-		xml.Name{Space: obj.XMLName.Space, Local: WorkbookSheetsSheetTagName},
+		xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName},
 	}
 }
 
-func (obj *WorkbookSheets) StreamChildren() <-chan Element {
+func (xo *WorkbookSheets) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
-		for _, cObj := range obj.Sheets {
-			ch <- cObj
+		for _, cxo := range xo.sheets {
+			ch <- cxo
 		}
 
 		close(ch)
@@ -245,13 +289,13 @@ func (obj *WorkbookSheets) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *WorkbookSheets) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *WorkbookSheets) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
-	case WorkbookSheetsSheetTagName:
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}:
 		go func() {
-			for _, cObj := range obj.Sheets {
-				ch <- cObj
+			for _, cxo := range xo.sheets {
+				ch <- cxo
 			}
 
 			close(ch)
@@ -266,122 +310,131 @@ func (obj *WorkbookSheets) StreamChildrenWithName(name xml.Name) <-chan Element 
 	return ch
 }
 
-func NewWorkbookSheetsSheet(nameSpace string, setXMLNSAttr bool) *WorkbookSheetsSheet {
-	obj := &WorkbookSheetsSheet{XMLName: xml.Name{Space: nameSpace, Local: WorkbookSheetsSheetTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *WorkbookSheets) NewChild(name xml.Name) Element {
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}:
+		cxo := &WorkbookSheetsSheet{}
+		xo.sheets = append(xo.sheets, cxo)
+		return cxo
+	default:
+		return nil
+	}
+}
+
+func (xo *WorkbookSheets) Sheets() []*WorkbookSheetsSheet {
+	return xo.sheets
+}
+
+func (xo *WorkbookSheets) AddSheet(cxo *WorkbookSheetsSheet) {
+	xo.sheets = append(xo.sheets, cxo)
+}
+
+func (xo *WorkbookSheetsSheet) Name() string {
+	return WorkbookSheetsSheetTagName
+}
+
+func (xo *WorkbookSheetsSheet) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *WorkbookSheetsSheet) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *WorkbookSheetsSheet) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *WorkbookSheetsSheet) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *WorkbookSheetsSheet) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *WorkbookSheetsSheet) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *WorkbookSheetsSheet) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookSheetsSheet) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *WorkbookSheetsSheet) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookSheetsSheet) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *WorkbookSheetsSheet) GetName() string {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetNameAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookSheetsSheet) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (obj *WorkbookSheetsSheet) SetName(value string) {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetNameAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookSheetsSheet) GetName() string {
+	name := xml.Name{Local: WorkbookSheetsSheetNameAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookSheetsSheet) GetSheetId() string {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetSheetIdAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookSheetsSheet) SetName(value string) {
+	name := xml.Name{Local: WorkbookSheetsSheetNameAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookSheetsSheet) SetSheetId(value string) {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetSheetIdAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookSheetsSheet) GetSheetId() string {
+	name := xml.Name{Local: WorkbookSheetsSheetSheetIdAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookSheetsSheet) GetState() string {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetStateAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookSheetsSheet) SetSheetId(value string) {
+	name := xml.Name{Local: WorkbookSheetsSheetSheetIdAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookSheetsSheet) SetState(value string) {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetStateAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookSheetsSheet) GetState() string {
+	name := xml.Name{Local: WorkbookSheetsSheetStateAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookSheetsSheet) GetId() string {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetIdAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookSheetsSheet) SetState(value string) {
+	name := xml.Name{Local: WorkbookSheetsSheetStateAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookSheetsSheet) SetId(value string) {
-	name := xml.Name{Space: "", Local: WorkbookSheetsSheetIdAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookSheetsSheet) GetId(nameSpace string) string {
+	name := xml.Name{Space: nameSpace, Local: WorkbookSheetsSheetIdAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookSheetsSheet) HasCharData() bool {
+func (xo *WorkbookSheetsSheet) SetId(nameSpace, value string) {
+	name := xml.Name{Space: nameSpace, Local: WorkbookSheetsSheetIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookSheetsSheet) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookSheetsSheet) CharData() string {
+func (xo *WorkbookSheetsSheet) CharData() string {
 	return ""
 }
 
-func (obj *WorkbookSheetsSheet) HasChildren() bool {
+func (xo *WorkbookSheetsSheet) SetCharData(charData string) {
+}
+
+func (xo *WorkbookSheetsSheet) HasChildren() bool {
 	return false
 }
 
-func (obj *WorkbookSheetsSheet) ChildrenNames() []xml.Name {
-	return []xml.Name{}
+func (xo *WorkbookSheetsSheet) ChildrenNames() []xml.Name {
+	return nil
 }
 
-func (obj *WorkbookSheetsSheet) StreamChildren() <-chan Element {
+func (xo *WorkbookSheetsSheet) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
@@ -390,9 +443,9 @@ func (obj *WorkbookSheetsSheet) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *WorkbookSheetsSheet) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *WorkbookSheetsSheet) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
+	switch name {
 	default:
 		go func() {
 			close(ch)
@@ -402,72 +455,85 @@ func (obj *WorkbookSheetsSheet) StreamChildrenWithName(name xml.Name) <-chan Ele
 	return ch
 }
 
-func NewWorkbookDefinedNames(nameSpace string, setXMLNSAttr bool) *WorkbookDefinedNames {
-	obj := &WorkbookDefinedNames{XMLName: xml.Name{Space: nameSpace, Local: WorkbookDefinedNamesTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *WorkbookSheetsSheet) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
+}
+
+func (xo *WorkbookDefinedNames) Name() string {
+	return WorkbookDefinedNamesTagName
+}
+
+func (xo *WorkbookDefinedNames) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *WorkbookDefinedNames) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *WorkbookDefinedNames) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *WorkbookDefinedNames) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *WorkbookDefinedNames) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *WorkbookDefinedNames) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *WorkbookDefinedNames) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookDefinedNames) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *WorkbookDefinedNames) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookDefinedNames) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *WorkbookDefinedNames) HasCharData() bool {
+func (xo *WorkbookDefinedNames) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *WorkbookDefinedNames) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookDefinedNames) CharData() string {
+func (xo *WorkbookDefinedNames) CharData() string {
 	return ""
 }
 
-func (obj *WorkbookDefinedNames) HasChildren() bool {
+func (xo *WorkbookDefinedNames) SetCharData(charData string) {
+}
+
+func (xo *WorkbookDefinedNames) HasChildren() bool {
 	return true
 }
 
-func (obj *WorkbookDefinedNames) ChildrenNames() []xml.Name {
+func (xo *WorkbookDefinedNames) ChildrenNames() []xml.Name {
 	return []xml.Name{
-		xml.Name{Space: obj.XMLName.Space, Local: WorkbookDefinedNamesDefinedNameTagName},
+		xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName},
 	}
 }
 
-func (obj *WorkbookDefinedNames) StreamChildren() <-chan Element {
+func (xo *WorkbookDefinedNames) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
-		for _, cObj := range obj.DefinedNames {
-			ch <- cObj
+		for _, cxo := range xo.definedNames {
+			ch <- cxo
 		}
 
 		close(ch)
@@ -476,13 +542,13 @@ func (obj *WorkbookDefinedNames) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *WorkbookDefinedNames) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *WorkbookDefinedNames) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
-	case WorkbookDefinedNamesDefinedNameTagName:
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}:
 		go func() {
-			for _, cObj := range obj.DefinedNames {
-				ch <- cObj
+			for _, cxo := range xo.definedNames {
+				ch <- cxo
 			}
 
 			close(ch)
@@ -497,276 +563,241 @@ func (obj *WorkbookDefinedNames) StreamChildrenWithName(name xml.Name) <-chan El
 	return ch
 }
 
-func NewWorkbookDefinedNamesDefinedName(nameSpace string, setXMLNSAttr bool) *WorkbookDefinedNamesDefinedName {
-	obj := &WorkbookDefinedNamesDefinedName{XMLName: xml.Name{Space: nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *WorkbookDefinedNames) NewChild(name xml.Name) Element {
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}:
+		cxo := &WorkbookDefinedNamesDefinedName{}
+		xo.definedNames = append(xo.definedNames, cxo)
+		return cxo
+	default:
+		return nil
+	}
+}
+
+func (xo *WorkbookDefinedNames) DefinedNames() []*WorkbookDefinedNamesDefinedName {
+	return xo.definedNames
+}
+
+func (xo *WorkbookDefinedNames) AddDefinedName(cxo *WorkbookDefinedNamesDefinedName) {
+	xo.definedNames = append(xo.definedNames, cxo)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) Name() string {
+	return WorkbookDefinedNamesDefinedNameTagName
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *WorkbookDefinedNamesDefinedName) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *WorkbookDefinedNamesDefinedName) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *WorkbookDefinedNamesDefinedName) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookDefinedNamesDefinedName) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *WorkbookDefinedNamesDefinedName) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetName() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameNameAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetName(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameNameAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetName() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameNameAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetComment() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetName(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameNameAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetComment(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetComment() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetCustomMenu() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameCustomMenuAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetComment(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetCustomMenu(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameCustomMenuAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetCustomMenu() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCustomMenuAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetDescription() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetCustomMenu(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCustomMenuAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetDescription(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetDescription() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetHelp() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameHelpAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetDescription(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetHelp(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameHelpAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetHelp() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHelpAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetStatusBar() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetHelp(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHelpAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetStatusBar(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetStatusBar() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetLocalSheetId() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameLocalSheetIdAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetStatusBar(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetLocalSheetId(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameLocalSheetIdAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetLocalSheetId() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameLocalSheetIdAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetHidden() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetLocalSheetId(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameLocalSheetIdAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetHidden(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetHidden() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetFunction() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameFunctionAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetHidden(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetFunction(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameFunctionAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetFunction() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetVbProcedure() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetFunction(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetVbProcedure(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetVbProcedure() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetXlm() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameXlmAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetVbProcedure(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetXlm(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameXlmAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetXlm() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameXlmAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetFunctionGroupId() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetXlm(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameXlmAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetFunctionGroupId(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetFunctionGroupId() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetShortcutKey() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameShortcutKeyAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetFunctionGroupId(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetShortcutKey(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameShortcutKeyAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetShortcutKey() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameShortcutKeyAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetPublishToServer() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNamePublishToServerAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetShortcutKey(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameShortcutKeyAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetPublishToServer(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNamePublishToServerAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetPublishToServer() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNamePublishToServerAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) GetWorkbookParameter() string {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *WorkbookDefinedNamesDefinedName) SetPublishToServer(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNamePublishToServerAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) SetWorkbookParameter(value string) {
-	name := xml.Name{Space: "", Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
-	obj.SetAttribute(name, value)
+func (xo *WorkbookDefinedNamesDefinedName) GetWorkbookParameter() string {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) HasCharData() bool {
+func (xo *WorkbookDefinedNamesDefinedName) SetWorkbookParameter(value string) {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) HasCharData() bool {
 	return false
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) CharData() string {
+func (xo *WorkbookDefinedNamesDefinedName) CharData() string {
 	return ""
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) HasChildren() bool {
+func (xo *WorkbookDefinedNamesDefinedName) SetCharData(charData string) {
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) HasChildren() bool {
 	return false
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) ChildrenNames() []xml.Name {
-	return []xml.Name{}
+func (xo *WorkbookDefinedNamesDefinedName) ChildrenNames() []xml.Name {
+	return nil
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
+func (xo *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
@@ -775,9 +806,9 @@ func (obj *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *WorkbookDefinedNamesDefinedName) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *WorkbookDefinedNamesDefinedName) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
+	switch name {
 	default:
 		go func() {
 			close(ch)
@@ -785,4 +816,11 @@ func (obj *WorkbookDefinedNamesDefinedName) StreamChildrenWithName(name xml.Name
 	}
 
 	return ch
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
 }

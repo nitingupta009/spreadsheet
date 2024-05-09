@@ -11,6 +11,7 @@ Workbook:
             - name: "state"
               values: ["visible", "hidden", "veryHidden"]
             - name: "id"
+              namespace: true
     - tag: "definedNames"
       children:
         - tag: "definedName"

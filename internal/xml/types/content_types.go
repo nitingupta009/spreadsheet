@@ -2,24 +2,23 @@ package types
 
 import (
 	"encoding/xml"
-	"io"
 )
 
 type ContentTypes struct {
-	XMLName   xml.Name                `xml:"Types"`
-	Attrs     []*xml.Attr             `xml:",any,attr"`
-	Defaults  []*ContentTypesDefault  `xml:"Default"`
-	Overrides []*ContentTypesOverride `xml:"Override"`
+	nameSpace string
+	attrs     []*xml.Attr
+	defaults  []*ContentTypesDefault
+	overrides []*ContentTypesOverride
 }
 
 type ContentTypesDefault struct {
-	XMLName xml.Name    `xml:"Default"`
-	Attrs   []*xml.Attr `xml:",any,attr"`
+	nameSpace string
+	attrs     []*xml.Attr
 }
 
 type ContentTypesOverride struct {
-	XMLName xml.Name    `xml:"Override"`
-	Attrs   []*xml.Attr `xml:",any,attr"`
+	nameSpace string
+	attrs     []*xml.Attr
 }
 
 const (
@@ -32,77 +31,83 @@ const (
 	ContentTypesOverrideContentTypeAttrName = "ContentType"
 )
 
-func NewContentTypes(nameSpace string, setXMLNSAttr bool) *ContentTypes {
-	obj := &ContentTypes{XMLName: xml.Name{Space: nameSpace, Local: ContentTypesTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *ContentTypes) Name() string {
+	return ContentTypesTagName
+}
+
+func (xo *ContentTypes) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *ContentTypes) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *ContentTypes) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *ContentTypes) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *ContentTypes) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *ContentTypes) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *ContentTypes) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *ContentTypes) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *ContentTypes) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *ContentTypes) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *ContentTypes) HasCharData() bool {
+func (xo *ContentTypes) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *ContentTypes) HasCharData() bool {
 	return false
 }
 
-func (obj *ContentTypes) CharData() string {
+func (xo *ContentTypes) CharData() string {
 	return ""
 }
 
-func (obj *ContentTypes) HasChildren() bool {
+func (xo *ContentTypes) SetCharData(charData string) {
+}
+
+func (xo *ContentTypes) HasChildren() bool {
 	return true
 }
 
-func (obj *ContentTypes) ChildrenNames() []xml.Name {
+func (xo *ContentTypes) ChildrenNames() []xml.Name {
 	return []xml.Name{
-		xml.Name{Space: obj.XMLName.Space, Local: ContentTypesDefaultTagName},
-		xml.Name{Space: obj.XMLName.Space, Local: ContentTypesOverrideTagName},
+		xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName},
+		xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName},
 	}
 }
 
-func (obj *ContentTypes) StreamChildren() <-chan Element {
+func (xo *ContentTypes) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
-		for _, cObj := range obj.Defaults {
-			ch <- cObj
+		for _, cxo := range xo.defaults {
+			ch <- cxo
 		}
 
-		for _, cObj := range obj.Overrides {
-			ch <- cObj
+		for _, cxo := range xo.overrides {
+			ch <- cxo
 		}
 
 		close(ch)
@@ -111,22 +116,22 @@ func (obj *ContentTypes) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *ContentTypes) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *ContentTypes) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
-	case ContentTypesDefaultTagName:
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName}:
 		go func() {
-			for _, cObj := range obj.Defaults {
-				ch <- cObj
+			for _, cxo := range xo.defaults {
+				ch <- cxo
 			}
 
 			close(ch)
 		}()
 
-	case ContentTypesOverrideTagName:
+	case xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName}:
 		go func() {
-			for _, cObj := range obj.Overrides {
-				ch <- cObj
+			for _, cxo := range xo.overrides {
+				ch <- cxo
 			}
 
 			close(ch)
@@ -141,94 +146,123 @@ func (obj *ContentTypes) StreamChildrenWithName(name xml.Name) <-chan Element {
 	return ch
 }
 
-func NewContentTypesDefault(nameSpace string, setXMLNSAttr bool) *ContentTypesDefault {
-	obj := &ContentTypesDefault{XMLName: xml.Name{Space: nameSpace, Local: ContentTypesDefaultTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *ContentTypes) NewChild(name xml.Name) Element {
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName}:
+		cxo := &ContentTypesDefault{}
+		xo.defaults = append(xo.defaults, cxo)
+		return cxo
+	case xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName}:
+		cxo := &ContentTypesOverride{}
+		xo.overrides = append(xo.overrides, cxo)
+		return cxo
+	default:
+		return nil
+	}
+}
+
+func (xo *ContentTypes) Defaults() []*ContentTypesDefault {
+	return xo.defaults
+}
+
+func (xo *ContentTypes) AddDefault(cxo *ContentTypesDefault) {
+	xo.defaults = append(xo.defaults, cxo)
+}
+
+func (xo *ContentTypes) Overrides() []*ContentTypesOverride {
+	return xo.overrides
+}
+
+func (xo *ContentTypes) AddOverride(cxo *ContentTypesOverride) {
+	xo.overrides = append(xo.overrides, cxo)
+}
+
+func (xo *ContentTypesDefault) Name() string {
+	return ContentTypesDefaultTagName
+}
+
+func (xo *ContentTypesDefault) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *ContentTypesDefault) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *ContentTypesDefault) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *ContentTypesDefault) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *ContentTypesDefault) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *ContentTypesDefault) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *ContentTypesDefault) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *ContentTypesDefault) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *ContentTypesDefault) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *ContentTypesDefault) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *ContentTypesDefault) GetExtension() string {
-	name := xml.Name{Space: "", Local: ContentTypesDefaultExtensionAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *ContentTypesDefault) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (obj *ContentTypesDefault) SetExtension(value string) {
-	name := xml.Name{Space: "", Local: ContentTypesDefaultExtensionAttrName}
-	obj.SetAttribute(name, value)
+func (xo *ContentTypesDefault) GetExtension() string {
+	name := xml.Name{Local: ContentTypesDefaultExtensionAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *ContentTypesDefault) GetContentType() string {
-	name := xml.Name{Space: "", Local: ContentTypesDefaultContentTypeAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *ContentTypesDefault) SetExtension(value string) {
+	name := xml.Name{Local: ContentTypesDefaultExtensionAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *ContentTypesDefault) SetContentType(value string) {
-	name := xml.Name{Space: "", Local: ContentTypesDefaultContentTypeAttrName}
-	obj.SetAttribute(name, value)
+func (xo *ContentTypesDefault) GetContentType() string {
+	name := xml.Name{Local: ContentTypesDefaultContentTypeAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *ContentTypesDefault) HasCharData() bool {
+func (xo *ContentTypesDefault) SetContentType(value string) {
+	name := xml.Name{Local: ContentTypesDefaultContentTypeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *ContentTypesDefault) HasCharData() bool {
 	return false
 }
 
-func (obj *ContentTypesDefault) CharData() string {
+func (xo *ContentTypesDefault) CharData() string {
 	return ""
 }
 
-func (obj *ContentTypesDefault) HasChildren() bool {
+func (xo *ContentTypesDefault) SetCharData(charData string) {
+}
+
+func (xo *ContentTypesDefault) HasChildren() bool {
 	return false
 }
 
-func (obj *ContentTypesDefault) ChildrenNames() []xml.Name {
-	return []xml.Name{}
+func (xo *ContentTypesDefault) ChildrenNames() []xml.Name {
+	return nil
 }
 
-func (obj *ContentTypesDefault) StreamChildren() <-chan Element {
+func (xo *ContentTypesDefault) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
@@ -237,9 +271,9 @@ func (obj *ContentTypesDefault) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *ContentTypesDefault) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *ContentTypesDefault) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
+	switch name {
 	default:
 		go func() {
 			close(ch)
@@ -249,94 +283,99 @@ func (obj *ContentTypesDefault) StreamChildrenWithName(name xml.Name) <-chan Ele
 	return ch
 }
 
-func NewContentTypesOverride(nameSpace string, setXMLNSAttr bool) *ContentTypesOverride {
-	obj := &ContentTypesOverride{XMLName: xml.Name{Space: nameSpace, Local: ContentTypesOverrideTagName}}
-	if setXMLNSAttr {
-		nsAttr := &xml.Attr{Name: xml.Name{Space: "", Local: XMLNSAttrName}, Value: nameSpace}
-		obj.Attrs = []*xml.Attr{nsAttr}
+func (xo *ContentTypesDefault) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
+}
+
+func (xo *ContentTypesOverride) Name() string {
+	return ContentTypesOverrideTagName
+}
+
+func (xo *ContentTypesOverride) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *ContentTypesOverride) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *ContentTypesOverride) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
 	}
 
-	return obj
+	return attrs
 }
 
-func (obj *ContentTypesOverride) Decode(r io.Reader) error {
-	return xml.NewDecoder(r).Decode(obj)
-}
-
-func (obj *ContentTypesOverride) Name() xml.Name {
-	return obj.XMLName
-}
-
-func (obj *ContentTypesOverride) Attributes() []*xml.Attr {
-	return obj.Attrs
-}
-
-func (obj *ContentTypesOverride) GetAttribute(name xml.Name) (string, bool) {
-	for _, attr := range obj.Attrs {
+func (xo *ContentTypesOverride) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
-			return attr.Value, true
+			return attr.Value
 		}
 	}
 
-	return "", false
+	return ""
 }
 
-func (obj *ContentTypesOverride) SetAttribute(name xml.Name, value string) {
-	for _, attr := range obj.Attrs {
+func (xo *ContentTypesOverride) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
 			return
 		}
 	}
 
-	obj.Attrs = append(obj.Attrs, &xml.Attr{Name: name, Value: value})
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (obj *ContentTypesOverride) GetPartName() string {
-	name := xml.Name{Space: "", Local: ContentTypesOverridePartNameAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *ContentTypesOverride) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (obj *ContentTypesOverride) SetPartName(value string) {
-	name := xml.Name{Space: "", Local: ContentTypesOverridePartNameAttrName}
-	obj.SetAttribute(name, value)
+func (xo *ContentTypesOverride) GetPartName() string {
+	name := xml.Name{Local: ContentTypesOverridePartNameAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *ContentTypesOverride) GetContentType() string {
-	name := xml.Name{Space: "", Local: ContentTypesOverrideContentTypeAttrName}
-	if value, ok := obj.GetAttribute(name); ok {
-		return value
-	}
-
-	return ""
+func (xo *ContentTypesOverride) SetPartName(value string) {
+	name := xml.Name{Local: ContentTypesOverridePartNameAttrName}
+	xo.SetAttribute(name, value)
 }
 
-func (obj *ContentTypesOverride) SetContentType(value string) {
-	name := xml.Name{Space: "", Local: ContentTypesOverrideContentTypeAttrName}
-	obj.SetAttribute(name, value)
+func (xo *ContentTypesOverride) GetContentType() string {
+	name := xml.Name{Local: ContentTypesOverrideContentTypeAttrName}
+	return xo.GetAttribute(name)
 }
 
-func (obj *ContentTypesOverride) HasCharData() bool {
+func (xo *ContentTypesOverride) SetContentType(value string) {
+	name := xml.Name{Local: ContentTypesOverrideContentTypeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *ContentTypesOverride) HasCharData() bool {
 	return false
 }
 
-func (obj *ContentTypesOverride) CharData() string {
+func (xo *ContentTypesOverride) CharData() string {
 	return ""
 }
 
-func (obj *ContentTypesOverride) HasChildren() bool {
+func (xo *ContentTypesOverride) SetCharData(charData string) {
+}
+
+func (xo *ContentTypesOverride) HasChildren() bool {
 	return false
 }
 
-func (obj *ContentTypesOverride) ChildrenNames() []xml.Name {
-	return []xml.Name{}
+func (xo *ContentTypesOverride) ChildrenNames() []xml.Name {
+	return nil
 }
 
-func (obj *ContentTypesOverride) StreamChildren() <-chan Element {
+func (xo *ContentTypesOverride) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
 		close(ch)
@@ -345,9 +384,9 @@ func (obj *ContentTypesOverride) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (obj *ContentTypesOverride) StreamChildrenWithName(name xml.Name) <-chan Element {
+func (xo *ContentTypesOverride) StreamChildrenWithName(name xml.Name) <-chan Element {
 	ch := make(chan Element)
-	switch name.Local {
+	switch name {
 	default:
 		go func() {
 			close(ch)
@@ -355,4 +394,11 @@ func (obj *ContentTypesOverride) StreamChildrenWithName(name xml.Name) <-chan El
 	}
 
 	return ch
+}
+
+func (xo *ContentTypesOverride) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
 }

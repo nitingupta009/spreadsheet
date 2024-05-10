@@ -58,11 +58,15 @@ func readConfig(filePath string) map[string]*element {
 	defer f.Close()
 
 	config := map[string]*element{}
-	if err := yaml.NewDecoder(f).Decode(config); err != nil {
+	if err := decodeConfig(f, config); err != nil {
 		panic(err)
 	}
 
 	return config
+}
+
+func decodeConfig(r io.Reader, config map[string]*element) error {
+	return yaml.NewDecoder(r).Decode(config)
 }
 
 func write(configPath string, config map[string]*element) {
@@ -75,39 +79,42 @@ func write(configPath string, config map[string]*element) {
 		panic(err)
 	}
 
-	writeLine(f, "package %s", packageName)
-	writeLine(f, "")
-	writeLine(f, "import (")
-	writeLine(f, "\t\"encoding/xml\"")
-	writeLine(f, ")")
-
-	for k, v := range config {
-		if v.Shared {
-			panic(fmt.Sprintf("root element(%s) cannot be a shared element", k))
-		}
-
-		writeLine(f, "")
-		writeStructs(f, k, v)
-	}
-
-	writeLine(f, "")
-	writeLine(f, "const (")
-	for k, v := range config {
-		writeConstants(f, k, v)
-	}
-
-	writeLine(f, ")")
-	for k, v := range config {
-		writeLine(f, "")
-		writeMethods(f, k, v)
-	}
-
+	writeContent(f, config)
 	if err := f.Close(); err != nil {
 		panic(err)
 	}
 
 	if err := os.Chmod(filePath, 0755); err != nil {
 		panic(err)
+	}
+}
+
+func writeContent(w io.Writer, config map[string]*element) {
+	writeLine(w, "package %s", packageName)
+	writeLine(w, "")
+	writeLine(w, "import (")
+	writeLine(w, "\t\"encoding/xml\"")
+	writeLine(w, ")")
+
+	for k, v := range config {
+		if v.Shared {
+			panic(fmt.Sprintf("root element(%s) cannot be a shared element", k))
+		}
+
+		writeLine(w, "")
+		writeStructs(w, k, v)
+	}
+
+	writeLine(w, "")
+	writeLine(w, "const (")
+	for k, v := range config {
+		writeConstants(w, k, v)
+	}
+
+	writeLine(w, ")")
+	for k, v := range config {
+		writeLine(w, "")
+		writeMethods(w, k, v)
 	}
 }
 
@@ -252,7 +259,7 @@ func writeMethods(w io.Writer, k string, v *element) {
 	writeLine(w, "")
 	writeLine(w, "func (xo *%s) CharData() string {", k)
 	if v.Chardata {
-		writeLine(w, "\treturn xo.CharData")
+		writeLine(w, "\treturn xo.charData")
 	} else {
 		writeLine(w, "\treturn \"\"")
 	}

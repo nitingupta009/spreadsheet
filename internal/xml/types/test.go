@@ -1,0 +1,547 @@
+package types
+
+import (
+	"encoding/xml"
+)
+
+type Test struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	item1     *TestItem1
+	item2     *TestItem2
+}
+
+type TestItem1 struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	subItems  []*TestItem1SubItem
+}
+
+type TestItem1SubItem struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	charData  string
+}
+
+type TestItem2 struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+const (
+	TestTagName             = "test"
+	TestItem1TagName        = "item1"
+	TestItem1Attr1AttrName  = "attr1"
+	TestItem1Attr2AttrName  = "attr2"
+	TestItem1Attr3AttrName  = "attr3"
+	TestItem1SubItemTagName = "subItem"
+	TestItem2TagName        = "item2"
+	TestItem2Attr4AttrName  = "attr4"
+	TestItem2Attr5AttrName  = "attr5"
+	TestItem2Attr5Value1    = "value1"
+	TestItem2Attr5Value2    = "value2"
+	TestItem2Attr5Value3    = "value3"
+)
+
+func (xo *Test) Name() string {
+	return TestTagName
+}
+
+func (xo *Test) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Test) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Test) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
+	}
+
+	return attrs
+}
+
+func (xo *Test) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Test) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Test) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Test) HasCharData() bool {
+	return false
+}
+
+func (xo *Test) CharData() string {
+	return ""
+}
+
+func (xo *Test) SetCharData(charData string) {
+}
+
+func (xo *Test) HasChildren() bool {
+	return true
+}
+
+func (xo *Test) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: xo.nameSpace, Local: TestItem1TagName},
+		xml.Name{Space: xo.nameSpace, Local: TestItem2TagName},
+	}
+}
+
+func (xo *Test) StreamChildren() <-chan Element {
+	ch := make(chan Element)
+	go func() {
+		if xo.item1 != nil {
+			ch <- xo.item1
+		}
+
+		if xo.item2 != nil {
+			ch <- xo.item2
+		}
+
+		close(ch)
+	}()
+
+	return ch
+}
+
+func (xo *Test) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: TestItem1TagName}:
+		go func() {
+			if xo.item1 != nil {
+				ch <- xo.item1
+			}
+
+			close(ch)
+		}()
+
+	case xml.Name{Space: xo.nameSpace, Local: TestItem2TagName}:
+		go func() {
+			if xo.item2 != nil {
+				ch <- xo.item2
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
+
+	return ch
+}
+
+func (xo *Test) NewChild(name xml.Name) Element {
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: TestItem1TagName}:
+		cxo := &TestItem1{}
+		xo.item1 = cxo
+		return cxo
+	case xml.Name{Space: xo.nameSpace, Local: TestItem2TagName}:
+		cxo := &TestItem2{}
+		xo.item2 = cxo
+		return cxo
+	default:
+		return nil
+	}
+}
+
+func (xo *Test) Item1() *TestItem1 {
+	return xo.item1
+}
+
+func (xo *Test) SetItem1(cxo *TestItem1) {
+	xo.item1 = cxo
+}
+
+func (xo *Test) Item2() *TestItem2 {
+	return xo.item2
+}
+
+func (xo *Test) SetItem2(cxo *TestItem2) {
+	xo.item2 = cxo
+}
+
+func (xo *TestItem1) Name() string {
+	return TestItem1TagName
+}
+
+func (xo *TestItem1) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *TestItem1) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *TestItem1) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
+	}
+
+	return attrs
+}
+
+func (xo *TestItem1) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *TestItem1) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *TestItem1) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *TestItem1) GetAttr1() string {
+	name := xml.Name{Local: TestItem1Attr1AttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *TestItem1) SetAttr1(value string) {
+	name := xml.Name{Local: TestItem1Attr1AttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem1) GetAttr2() string {
+	name := xml.Name{Local: TestItem1Attr2AttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *TestItem1) SetAttr2(value string) {
+	name := xml.Name{Local: TestItem1Attr2AttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem1) GetAttr3(nameSpace string) string {
+	name := xml.Name{Space: nameSpace, Local: TestItem1Attr3AttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *TestItem1) SetAttr3(nameSpace, value string) {
+	name := xml.Name{Space: nameSpace, Local: TestItem1Attr3AttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem1) HasCharData() bool {
+	return false
+}
+
+func (xo *TestItem1) CharData() string {
+	return ""
+}
+
+func (xo *TestItem1) SetCharData(charData string) {
+}
+
+func (xo *TestItem1) HasChildren() bool {
+	return true
+}
+
+func (xo *TestItem1) ChildrenNames() []xml.Name {
+	return []xml.Name{
+		xml.Name{Space: xo.nameSpace, Local: TestItem1SubItemTagName},
+	}
+}
+
+func (xo *TestItem1) StreamChildren() <-chan Element {
+	ch := make(chan Element)
+	go func() {
+		for _, cxo := range xo.subItems {
+			ch <- cxo
+		}
+
+		close(ch)
+	}()
+
+	return ch
+}
+
+func (xo *TestItem1) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: TestItem1SubItemTagName}:
+		go func() {
+			for _, cxo := range xo.subItems {
+				ch <- cxo
+			}
+
+			close(ch)
+		}()
+
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
+
+	return ch
+}
+
+func (xo *TestItem1) NewChild(name xml.Name) Element {
+	switch name {
+	case xml.Name{Space: xo.nameSpace, Local: TestItem1SubItemTagName}:
+		cxo := &TestItem1SubItem{}
+		xo.subItems = append(xo.subItems, cxo)
+		return cxo
+	default:
+		return nil
+	}
+}
+
+func (xo *TestItem1) SubItems() []*TestItem1SubItem {
+	return xo.subItems
+}
+
+func (xo *TestItem1) AddSubItem(cxo *TestItem1SubItem) {
+	xo.subItems = append(xo.subItems, cxo)
+}
+
+func (xo *TestItem1SubItem) Name() string {
+	return TestItem1SubItemTagName
+}
+
+func (xo *TestItem1SubItem) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *TestItem1SubItem) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *TestItem1SubItem) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
+	}
+
+	return attrs
+}
+
+func (xo *TestItem1SubItem) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *TestItem1SubItem) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *TestItem1SubItem) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *TestItem1SubItem) HasCharData() bool {
+	return true
+}
+
+func (xo *TestItem1SubItem) CharData() string {
+	return xo.charData
+}
+
+func (xo *TestItem1SubItem) SetCharData(charData string) {
+	xo.charData = charData
+}
+
+func (xo *TestItem1SubItem) HasChildren() bool {
+	return false
+}
+
+func (xo *TestItem1SubItem) ChildrenNames() []xml.Name {
+	return nil
+}
+
+func (xo *TestItem1SubItem) StreamChildren() <-chan Element {
+	ch := make(chan Element)
+	go func() {
+		close(ch)
+	}()
+
+	return ch
+}
+
+func (xo *TestItem1SubItem) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
+
+	return ch
+}
+
+func (xo *TestItem1SubItem) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
+}
+
+func (xo *TestItem2) Name() string {
+	return TestItem2TagName
+}
+
+func (xo *TestItem2) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *TestItem2) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *TestItem2) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
+	}
+
+	return attrs
+}
+
+func (xo *TestItem2) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *TestItem2) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *TestItem2) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *TestItem2) GetAttr4() string {
+	name := xml.Name{Local: TestItem2Attr4AttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *TestItem2) SetAttr4(value string) {
+	name := xml.Name{Local: TestItem2Attr4AttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem2) GetAttr5() string {
+	name := xml.Name{Local: TestItem2Attr5AttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *TestItem2) SetAttr5(value string) {
+	name := xml.Name{Local: TestItem2Attr5AttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem2) HasCharData() bool {
+	return false
+}
+
+func (xo *TestItem2) CharData() string {
+	return ""
+}
+
+func (xo *TestItem2) SetCharData(charData string) {
+}
+
+func (xo *TestItem2) HasChildren() bool {
+	return false
+}
+
+func (xo *TestItem2) ChildrenNames() []xml.Name {
+	return nil
+}
+
+func (xo *TestItem2) StreamChildren() <-chan Element {
+	ch := make(chan Element)
+	go func() {
+		close(ch)
+	}()
+
+	return ch
+}
+
+func (xo *TestItem2) StreamChildrenWithName(name xml.Name) <-chan Element {
+	ch := make(chan Element)
+	switch name {
+	default:
+		go func() {
+			close(ch)
+		}()
+	}
+
+	return ch
+}
+
+func (xo *TestItem2) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
+}

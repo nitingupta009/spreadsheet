@@ -23,15 +23,16 @@ type decodeResult struct {
 }
 
 func NewEditor(r io.Reader, w io.Writer) *Editor {
-	dec := NewDecoder(r)
-	token, err := dec.Token()
-	return &Editor{
-		dec:        dec,
-		nextResult: &decodeResult{token, err},
+	xe := &Editor{
+		dec:        NewDecoder(r),
+		nextResult: &decodeResult{},
 		buf:        &bytes.Buffer{},
 		w:          w,
 		nsGroups:   &NameSpaceGroups{},
 	}
+
+	xe.updateNextResult()
+	return xe
 }
 
 func (xe *Editor) Edit(elem types.Element) error {
@@ -39,31 +40,74 @@ func (xe *Editor) Edit(elem types.Element) error {
 		return fmt.Errorf("malformed editor")
 	}
 
-	edited := false
+	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
+	ch := make(chan types.Element)
+	nameChMap := map[xml.Name]<-chan types.Element{name: ch}
+	go func() {
+		ch <- elem
+		close(ch)
+	}()
+
+	return xe.edit(nameChMap)
+}
+
+func (xe *Editor) edit(nameChMap map[xml.Name]<-chan types.Element) error {
+	var lastName xml.Name
 	for {
 		startElem, err := xe.next()
-		if err == io.EOF && edited {
-			return nil
-		}
-
 		if err == io.EOF {
-			return xe.addElem(elem)
+			if ch, ok := nameChMap[lastName]; ok {
+				for elem := range ch {
+					if err := xe.addElem(elem); err != nil {
+						return err
+					}
+				}
+			}
+
+			for _, ch := range nameChMap {
+				for elem := range ch {
+					if err := xe.addElem(elem); err != nil {
+						return err
+					}
+				}
+			}
+
+			return xe.flush()
 		}
 
 		if err != nil {
 			return err
 		}
 
-		if startElem.Name.Space == elem.NameSpace() && startElem.Name.Local == elem.Name() {
+		if startElem.Name != lastName {
+			if lastCh, ok := nameChMap[lastName]; ok {
+				for elem := range lastCh {
+					if err := xe.addElem(elem); err != nil {
+						return err
+					}
+				}
+			}
+		}
+
+		ch, ok := nameChMap[startElem.Name]
+		if !ok {
+			if err := xe.keepElem(startElem); err != nil {
+				return err
+			}
+
+			continue
+		}
+
+		if elem, ok := <-ch; ok {
 			if err := xe.editElem(elem); err != nil {
 				return err
 			}
 
-			edited = true
+			lastName = startElem.Name
 			continue
 		}
 
-		if err := xe.keepElem(startElem); err != nil {
+		if err := xe.skip(); err != nil {
 			return err
 		}
 	}
@@ -110,7 +154,13 @@ func (xe *Editor) editElem(elem types.Element) error {
 			return err
 		}
 
-		if err := xe.editChildren(elem); err != nil {
+		names := elem.ChildrenNames()
+		nameChMap := make(map[xml.Name]<-chan types.Element, len(names))
+		for _, name := range names {
+			nameChMap[name] = elem.StreamChildrenWithName(name)
+		}
+
+		if err := xe.edit(nameChMap); err != nil {
 			return err
 		}
 
@@ -151,61 +201,6 @@ func (xe *Editor) editElem(elem types.Element) error {
 
 		return err
 	}
-}
-
-func (xe *Editor) editChildren(parent types.Element) error {
-	names := parent.ChildrenNames()
-	nameMap := make(map[xml.Name]bool, len(names))
-	for _, name := range names {
-		nameMap[name] = true
-	}
-
-	editedMap := make(map[xml.Name]bool, len(names))
-	for {
-		startElem, err := xe.next()
-		if err == io.EOF {
-			return xe.addElems(parent, names, editedMap)
-		}
-
-		if err != nil {
-			return err
-		}
-
-		if nameMap[startElem.Name] {
-			for elem := range parent.StreamChildrenWithName(startElem.Name) {
-				if err := xe.editElem(elem); err != nil {
-					return err
-				}
-			}
-
-			editedMap[startElem.Name] = true
-			continue
-		}
-
-		if err := xe.keepElem(startElem); err != nil {
-			return err
-		}
-	}
-}
-
-func (xe *Editor) addElems(parent types.Element, names []xml.Name, editedMap map[xml.Name]bool) error {
-	if err := xe.flush(); err != nil {
-		return err
-	}
-
-	for _, name := range names {
-		if editedMap[name] {
-			continue
-		}
-
-		for elem := range parent.StreamChildrenWithName(name) {
-			if err := xe.addElem(elem); err != nil {
-				return err
-			}
-		}
-	}
-
-	return nil
 }
 
 func (xe *Editor) addElem(elem types.Element) error {
@@ -310,7 +305,7 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 func (xe *Editor) next() (*xml.StartElement, error) {
 	for {
 		token, err := xe.nextResult.token, xe.nextResult.err
-		xe.nextResult.token, xe.nextResult.err = xe.dec.Token()
+		xe.updateNextResult()
 		if err != nil {
 			return nil, err
 		}
@@ -342,6 +337,23 @@ func (xe *Editor) next() (*xml.StartElement, error) {
 			}
 		}
 	}
+}
+
+func (xe *Editor) skip() error {
+	if !xe.isNextEndElement() {
+		if err := xe.dec.Skip(); err != nil {
+			return err
+		}
+	}
+
+	xe.updateNextResult()
+	return nil
+}
+
+func (xe *Editor) updateNextResult() {
+	token, err := xe.dec.Token()
+	xe.nextResult.token = xml.CopyToken(token)
+	xe.nextResult.err = err
 }
 
 func (xe *Editor) isNextEndElement() bool {

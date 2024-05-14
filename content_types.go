@@ -18,16 +18,13 @@ const (
 	pieceExt        = ".piece"
 )
 
-func (spr *Spreadsheet) newContentTypes() error {
+func (spr *Spreadsheet) newContentTypes() {
 	cTypes := &contentTypes{xo: &types.ContentTypes{}}
 	cTypes.xo.SetNameSpace(cTypesNameSpace)
 	cTypes.xo.SetNameSpaceAttribute(cTypesNameSpace)
-	if err := cTypes.addDefault(xml.Ext, xml.ContentType); err != nil {
-		return err
-	}
-
+	cTypes.setDefault(xml.Ext, xml.ContentType, false)
 	spr.cTypes = cTypes
-	return spr.addPartFile(cTypesPath, cTypes)
+	spr.addPartFile(cTypesPath, cTypes)
 }
 
 func (spr *Spreadsheet) readContentTypes() error {
@@ -52,55 +49,80 @@ func (spr *Spreadsheet) readContentTypes() error {
 		return err
 	}
 
+	cTypes.setDefault(xml.Ext, xml.ContentType, false)
 	spr.cTypes = cTypes
 	pf.writable = cTypes
 	return nil
 }
 
-func (cTypes *contentTypes) addDefault(extension, contentType string) error {
+func (cTypes *contentTypes) getDefault(extension string) string {
 	if extension[:1] == "." {
 		extension = extension[1:]
 	}
 
-	if extension == pieceExt[1:] {
-		return fmt.Errorf("unsupported extension '%s' for content types", pieceExt)
+	for _dflt := range cTypes.xo.Defaults() {
+		if dflt.GetExtension() == extension {
+			return dflt.GetContentType()
+		}
+	}
+
+	return ""
+}
+
+func (cTypes *contentTypes) setDefault(extension, contentType string, force bool) {
+	if extension[:1] == "." {
+		extension = extension[1:]
 	}
 
 	for _, dflt := range cTypes.xo.Defaults() {
 		if dflt.GetExtension() == extension {
-			return fmt.Errorf("extension '%s' already exists in content types", extension)
+			if force {
+				dflt.SetContentType(contentType)
+			}
+
+			return
 		}
 	}
 
 	dflt := &types.ContentTypesDefault{}
 	dflt.SetExtension(extension)
 	dflt.SetContentType(contentType)
-
 	cTypes.xo.AddDefault(dflt)
-	return nil
 }
 
-func (cTypes *contentTypes) addOverride(partName, contentType string) error {
+func (cTypes *contentTypes) getOverride(partName string) string {
 	if !path.IsAbs(partName) {
 		partName = path.Join("/", partName)
 	}
 
-	if path.Ext(partName) == pieceExt {
-		return fmt.Errorf("unsupported partName '%s' with extension '%s' for content types", partName, pieceExt)
+	for _, override := range cTypes.xo.Overrides() {
+		if override.GetPartName() == partName {
+			return override.GetContentType()
+		}
+	}
+
+	return ""
+}
+
+func (cTypes *contentTypes) setOverride(partName, contentType string, force bool) {
+	if !path.IsAbs(partName) {
+		partName = path.Join("/", partName)
 	}
 
 	for _, override := range cTypes.xo.Overrides() {
 		if override.GetPartName() == partName {
-			return fmt.Errorf("partName '%s' already exists in content types", partName)
+			if force {
+				override.SetContentType(contentType)
+			}
+
+			return
 		}
 	}
 
 	override := &types.ContentTypesOverride{}
 	override.SetPartName(partName)
 	override.SetContentType(contentType)
-
 	cTypes.xo.AddOverride(override)
-	return nil
 }
 
 func (cTypes *contentTypes) outPath() string {

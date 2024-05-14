@@ -14,41 +14,27 @@ type workbook struct {
 }
 
 const (
-	wbPath        = "xl/workbook.xml"
-	wbContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"
-	wbRelType     = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
-	wbNameSpace   = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+	wbPath          = "xl/workbook.xml"
+	wbContentType   = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"
+	wbRelType       = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+	wbRelTypeSuffix = "/relationships/officeDocument"
+	wbNameSpace     = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 )
 
-func (spr *Spreadsheet) newWorkbook() error {
+func (spr *Spreadsheet) newWorkbook() {
 	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
 	wb.xo.SetNameSpace(wbNameSpace)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
+	wb.rels = spr.newRels(wbPath)
 	spr.wb = wb
-	if _, err := spr.rels.add(wbRelType, wbPath, false); err != nil {
-		return err
-	}
-
-	if err := spr.cTypes.addOverride(wbPath, wbContentType); err != nil {
-		return err
-	}
-
-	if err := spr.addPartFile(wbPath, wb); err != nil {
-		return err
-	}
-
-	wbRels, err := spr.newRels(wbPath)
-	if err != nil {
-		return err
-	}
-
-	wb.rels = wbRels
-	return nil
+	spr.rels.add(wbRelType, wbPath, false)
+	spr.cTypes.setOverride(wbPath, wbContentType, false)
+	spr.addPartFile(wbPath, wb)
 }
 
 func (spr *Spreadsheet) readWorkbook() error {
 	var wbPath string
-	if targets := spr.rels.getTargetsForType(wbRelType); len(targets) > 0 {
+	if targets := spr.rels.getTargetsForTypeSuffix(wbRelTypeSuffix); len(targets) > 0 {
 		wbPath = targets[0]
 	}
 
@@ -84,6 +70,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	wb.rels = rels
 	spr.wb = wb
+	spr.cTypes.setOverride(wbPath, wbContentType, false)
 	pf.writable = wb
 	return nil
 }

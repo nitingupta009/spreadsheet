@@ -3,6 +3,7 @@ package spreadsheet
 import (
 	"fmt"
 	"path"
+	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -11,6 +12,7 @@ import (
 type relationships struct {
 	xo        *types.Relationships
 	maxId     int
+	dirPath   string
 	writePath string
 }
 
@@ -24,45 +26,41 @@ const (
 	relsIdFormat           = "rId%d"
 )
 
-func (spr *Spreadsheet) newPkgRels() error {
+func (spr *Spreadsheet) newPkgRels() {
 	rels := &relationships{xo: &types.Relationships{}, writePath: pkgRelsPath}
 	rels.xo.SetNameSpace(relsNameSpace)
 	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
-	if err := spr.cTypes.addDefault(relsExt, relsContentType); err != nil {
-		return err
-	}
-
-	return spr.addPartFile(pkgRelsPath, rels)
+	spr.cTypes.setDefault(relsExt, relsContentType, false)
+	spr.addPartFile(pkgRelsPath, rels)
 }
 
-func (spr *Spreadsheet) newRels(filePath string) (*relationships, error) {
-	rels := &relationships{xo: &types.Relationships{}, writePath: buildRelsPath(filePath)}
+func (spr *Spreadsheet) newRels(filePath string) *relationships {
+	dirPath, relsPath := buildRelsPath(filePath)
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, writePath: relsPath}
 	rels.xo.SetNameSpace(spr.rels.xo.NameSpace())
 	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
-	if err := spr.addPartFile(rels.writePath, rels); err != nil {
-		return nil, err
-	}
-
-	return rels, nil
+	spr.addPartFile(rels.writePath, rels)
+	return rels
 }
 
 func (spr *Spreadsheet) readPkgRels() error {
-	rels, err := spr.readRelsFile(pkgRelsPath)
+	rels, err := spr.readRelsFile("", pkgRelsPath)
 	if err != nil {
 		return err
 	}
 
 	spr.rels = rels
+	spr.cTypes.setDefault(relsExt, relsContentType, false)
 	return nil
 }
 
 func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
-	relsPath := buildRelsPath(filePath)
-	return spr.readRelsFile(relsPath)
+	dirPath, relsPath := buildRelsPath(filePath)
+	return spr.readRelsFile(dirPath, relsPath)
 }
 
-func (spr *Spreadsheet) readRelsFile(relsPath string) (*relationships, error) {
+func (spr *Spreadsheet) readRelsFile(dirPath, relsPath string) (*relationships, error) {
 	pf := spr.getPartFile(relsPath)
 	if pf == nil {
 		return nil, fmt.Errorf("'%s' not found", relsPath)
@@ -79,7 +77,7 @@ func (spr *Spreadsheet) readRelsFile(relsPath string) (*relationships, error) {
 
 	defer zfr.Close()
 
-	rels := &relationships{xo: &types.Relationships{}, writePath: relsPath}
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, writePath: relsPath}
 	if err := xml.NewReader(zfr).Read(rels.xo); err != nil {
 		return nil, err
 	}
@@ -100,16 +98,12 @@ func (rels *relationships) setMaxId() {
 	}
 }
 
-func (rels *relationships) add(rType, target string, targetMode bool) (string, error) {
-	for _, rel := range rels.xo.Relationships() {
-		if rel.GetTarget() == target {
-			return "", fmt.Errorf("relationship item '%s' already exists", target)
-		}
-	}
+func (rels *relationships) add(rType, target string, targetMode bool) string {
+	id := rels.nextId()
+	target = rels.getRelativeTarget(target)
 
 	rel := &types.RelationshipsRelationship{}
 	rel.SetNameSpace(rels.xo.NameSpace())
-	id := rels.nextId()
 	rel.SetId(id)
 	rel.SetType(rType)
 	rel.SetTarget(target)
@@ -118,23 +112,50 @@ func (rels *relationships) add(rType, target string, targetMode bool) (string, e
 	}
 
 	rels.xo.AddRelationship(rel)
-	return id, nil
+	return id
 }
 
-func (rels *relationships) getTargetsForType(rType string) []string {
+func (rels *relationships) getTargetsForTypeSuffix(suffix string) []string {
 	var targets []string
 	for _, rel := range rels.xo.Relationships() {
-		if rel.GetType() == rType {
-			targets = append(targets, rel.GetTarget())
+		if strings.HasSuffix(rel.GetType(), suffix) {
+			targets = append(targets, rels.cleanTarget(rel.Target()))
 		}
 	}
 
 	return targets
 }
 
+func (rels *relationships) getTargetForId(id string) string {
+	for _, rel := range rels.xo.Relationships() {
+		if rel.GetId() == id {
+			return rels.cleanTarget(rel.Target())
+		}
+	}
+
+	return ""
+}
+
 func (rels *relationships) nextId() string {
 	rels.maxId = rels.maxId + 1
 	return fmt.Sprintf(relsIdFormat, rels.maxId)
+}
+
+func (rels *relationships) cleanTarget(target string) string {
+	target = path.Clean(target)
+	if path.IsAbs(target) {
+		return target[1:]
+	}
+
+	return path.Join(rels.dirPath, target)
+}
+
+func (rels *relationships) getRelativeTarget(target string) string {
+	if rels.dirPath != "" && strings.HasPrefix(target, rels.dirPath+"/") {
+		return target[len(rels.dirPath)+1]
+	}
+
+	return target
 }
 
 func (rels *relationships) outPath() string {
@@ -145,8 +166,8 @@ func (rels *relationships) xmlObject() types.Element {
 	return rels.xo
 }
 
-func buildRelsPath(filePath string) string {
+func buildRelsPath(filePath string) (string, string) {
 	dirPath := path.Dir(filePath)
 	relsName := path.Base(filePath) + relsExt
-	return path.Join(dirPath, relsDir, relsName)
+	return dirPath, path.Join(dirPath, relsDir, relsName)
 }

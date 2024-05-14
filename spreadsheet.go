@@ -18,18 +18,9 @@ type Spreadsheet struct {
 
 func New() (*Spreadsheet, error) {
 	spr := &Spreadsheet{partFileMap: map[string]*partFile{}}
-	if err := spr.newContentTypes(); err != nil {
-		return nil, fmt.Errorf("unexpected error: %v", err)
-	}
-
-	if err := spr.newPkgRels(); err != nil {
-		return nil, fmt.Errorf("unexpected error: %v", err)
-	}
-
-	if err := spr.newWorkbook(); err != nil {
-		return nil, fmt.Errorf("unexpected error: %v", err)
-	}
-
+	spr.newContentTypes()
+	spr.newPkgRels()
+	spr.newWorkbook()
 	return spr, nil
 }
 
@@ -63,15 +54,10 @@ func Open(filePath string) (*Spreadsheet, error) {
 	return spr, nil
 }
 
-func (spr *Spreadsheet) addPartFile(filePath string, writable partFileWritable) error {
-	if _, ok := spr.partFileMap[filePath]; ok {
-		return fmt.Errorf("path '%s' already exists", filePath)
-	}
-
+func (spr *Spreadsheet) addPartFile(filePath string, writable partFileWritable) {
 	pf := &partFile{writable: writable, status: addedFile}
 	spr.partFiles = append(spr.partFiles, pf)
 	spr.partFileMap[filePath] = pf
-	return nil
 }
 
 func (spr *Spreadsheet) getPartFile(filePath string) *partFile {

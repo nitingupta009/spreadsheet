@@ -1,0 +1,33 @@
+<Workbook tag="workbook">
+  <child tag="sheets">
+    <child tag="sheet" multiple="1">
+      <attribute name="name"/>
+      <attribute name="sheetId"/>
+      <attribute name="state">
+        <value>visible</value>
+        <value>hidden</value>
+        <value>veryHidden</value>
+      </attribute>
+      <attribute name="id" namespace="1"/>
+    </child>
+  </child>
+  <child tag="definedNames">
+    <child tag="definedName" multiple="1">
+      <attribute name="name"/>
+      <attribute name="comment"/>
+      <attribute name="customMenu"/>
+      <attribute name="description"/>
+      <attribute name="help"/>
+      <attribute name="statusBar"/>
+      <attribute name="localSheetId"/>
+      <attribute name="hidden"/>
+      <attribute name="function"/>
+      <attribute name="vbProcedure"/>
+      <attribute name="xlm"/>
+      <attribute name="functionGroupId"/>
+      <attribute name="shortcutKey"/>
+      <attribute name="publishToServer"/>
+      <attribute name="workbookParameter"/>
+    </child>
+  </child>
+</Workbook>

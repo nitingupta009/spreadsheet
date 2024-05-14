@@ -9,9 +9,7 @@ import (
 
 func TestWriteContent(t *testing.T) {
 	buf := loadConfig()
-	config := map[string]*element{}
-	err := decodeConfig(buf, config)
-	assert.Nil(t, err)
+	config := decodeConfig(buf)
 
 	buf.Reset()
 	writeContent(buf, config)
@@ -19,26 +17,22 @@ func TestWriteContent(t *testing.T) {
 }
 
 func loadConfig() *bytes.Buffer {
-	return bytes.NewBufferString(`Test:
-  tag: "test"
-  attributes:
-    - name: "attr1"
-  children:
-    - tag: "item1"
-      multiple: true
-      attributes:
-      - name: "attr2"
-      - name: "attr3"
-        values: ["value1", "value2", "value3"]
-      - name: "attr4"
-        namespace: true
-    - tag: "item2"
-      shared: true
-    - tag: "item3"
-      children:
-        - tag: "subItem"
-          multiple: true
-          chardata: true
+	return bytes.NewBufferString(`<Test tag="test">
+  <attribute name="attr1"/>
+  <child tag="item1" multiple="1">
+    <attribute name="attr2"/>
+    <attribute name="attr3">
+      <value>value1</value>
+      <value>value2</value>
+      <value>value3</value>
+    </attribute>
+    <attribute name="attr4" namespace="1"/>
+  </child>
+  <child tag="item2" shared="1"/>
+  <child tag="item3">
+    <child tag="subItem" multiple="1" chardata="1"/>
+  </child>
+</Test>
 `)
 }
 

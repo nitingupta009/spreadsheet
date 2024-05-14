@@ -1,0 +1,16 @@
+<Test tag="test">
+  <child tag="item1">
+    <attribute name="attr1"/>
+    <attribute name="attr2"/>
+    <attribute name="attr3" namespace="1"/>
+    <child tag="subItem" multiple="1" chardata="1"/>
+  </child>
+  <child tag="item2">
+    <attribute name="attr4"/>
+    <attribute name="attr5">
+      <value>value1</value>
+      <value>value2</value>
+      <value>value3</value>
+    </attribute>
+  </child>
+</Test>

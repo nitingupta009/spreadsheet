@@ -11,10 +11,10 @@ import (
 )
 
 type relationships struct {
-	xo        *types.Relationships
-	maxId     int
-	dirPath   string
-	writePath string
+	xo      *types.Relationships
+	maxId   int
+	dirPath string
+	path    string
 }
 
 const (
@@ -28,7 +28,7 @@ const (
 )
 
 func (spr *Spreadsheet) newPkgRels() {
-	rels := &relationships{xo: &types.Relationships{}, writePath: pkgRelsPath}
+	rels := &relationships{xo: &types.Relationships{}, path: pkgRelsPath}
 	rels.xo.SetNameSpace(relsNameSpace)
 	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
@@ -38,10 +38,10 @@ func (spr *Spreadsheet) newPkgRels() {
 
 func (spr *Spreadsheet) newRels(filePath string) *relationships {
 	dirPath, relsPath := buildRelsPath(filePath)
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, writePath: relsPath}
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, path: relsPath}
 	rels.xo.SetNameSpace(spr.rels.xo.NameSpace())
 	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
-	spr.addPartFile(rels.writePath, rels)
+	spr.addPartFile(relsPath, rels)
 	return rels
 }
 
@@ -78,7 +78,7 @@ func (spr *Spreadsheet) readRelsFile(dirPath, relsPath string) (*relationships, 
 
 	defer zfr.Close()
 
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, writePath: relsPath}
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, path: relsPath}
 	if err := xml.NewReader(zfr).Read(rels.xo); err != nil {
 		return nil, err
 	}
@@ -168,8 +168,8 @@ func (rels *relationships) getRelativeTarget(target string) string {
 	return target
 }
 
-func (rels *relationships) outPath() string {
-	return rels.writePath
+func (rels *relationships) writePath() string {
+	return rels.path
 }
 
 func (rels *relationships) xmlObject() types.Element {

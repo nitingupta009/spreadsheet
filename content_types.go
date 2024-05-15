@@ -3,6 +3,7 @@ package spreadsheet
 import (
 	"fmt"
 	"path"
+	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -54,14 +55,16 @@ func (spr *Spreadsheet) readContentTypes() error {
 	return nil
 }
 
-func (cTypes *contentTypes) getDefault(extension string) string {
-	if extension[:1] == "." {
-		extension = extension[1:]
+func (cTypes *contentTypes) getContentTypeWithSuffix(suffix string) string {
+	for _, override := range cTypes.xo.Overrides() {
+		if cType := override.GetContentType(); strings.HasSuffix(cType, suffix) {
+			return cType
+		}
 	}
 
-	for _dflt := range cTypes.xo.Defaults() {
-		if dflt.GetExtension() == extension {
-			return dflt.GetContentType()
+	for _, dflt := range cTypes.xo.Defaults() {
+		if cType := dflt.GetContentType(); strings.HasSuffix(cType, suffix) {
+			return cType
 		}
 	}
 
@@ -89,20 +92,6 @@ func (cTypes *contentTypes) setDefault(extension, contentType string, force bool
 	cTypes.xo.AddDefault(dflt)
 }
 
-func (cTypes *contentTypes) getOverride(partName string) string {
-	if !path.IsAbs(partName) {
-		partName = path.Join("/", partName)
-	}
-
-	for _, override := range cTypes.xo.Overrides() {
-		if override.GetPartName() == partName {
-			return override.GetContentType()
-		}
-	}
-
-	return ""
-}
-
 func (cTypes *contentTypes) setOverride(partName, contentType string, force bool) {
 	if !path.IsAbs(partName) {
 		partName = path.Join("/", partName)
@@ -124,7 +113,7 @@ func (cTypes *contentTypes) setOverride(partName, contentType string, force bool
 	cTypes.xo.AddOverride(override)
 }
 
-func (cTypes *contentTypes) outPath() string {
+func (cTypes *contentTypes) writePath() string {
 	return cTypesPath
 }
 

@@ -69,6 +69,10 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 		return fmt.Errorf("data not found")
 	}
 
+	if len(spr.wb.wsMap) == 0 {
+		spr.wb.newWorksheet("Sheet1")
+	}
+
 	zw := zip.NewWriter(w)
 	for _, pf := range spr.partFiles {
 		if err := pf.WriteTo(zw); err != nil {

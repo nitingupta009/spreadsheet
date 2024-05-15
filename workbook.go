@@ -8,9 +8,13 @@ import (
 )
 
 type workbook struct {
-	xo        *types.Workbook
-	rels      *relationships
-	writePath string
+	spr               *Spreadsheet
+	xo                *types.Workbook
+	rels              *relationships
+	wsMap             map[string]*worksheet
+	maxSheetId        int
+	maxSheetPathIndex int
+	path              string
 }
 
 const (
@@ -22,7 +26,7 @@ const (
 )
 
 func (spr *Spreadsheet) newWorkbook() {
-	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
+	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}, path: wbPath}
 	wb.xo.SetNameSpace(wbNameSpace)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
@@ -60,7 +64,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	defer zfr.Close()
 
-	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
+	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}, path: wbPath}
 	if err := xml.NewReader(zfr).Read(wb.xo); err != nil {
 		return err
 	}
@@ -71,14 +75,63 @@ func (spr *Spreadsheet) readWorkbook() error {
 	}
 
 	wb.rels = rels
+	if err := wb.readWorksheets(); err != nil {
+		return err
+	}
+
 	spr.wb = wb
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
 	pf.writable = wb
 	return nil
 }
 
-func (wb *workbook) outPath() string {
-	return wb.writePath
+func (wb *workbook) readWorksheets() error {
+	sheets := wb.xo.Sheets()
+	if sheets == nil {
+		return nil
+	}
+
+	for i, sheet := range sheets.Sheets() {
+		rId := sheet.GetId(wb.rels.xo.NameSpace())
+		wsPath := wb.rels.getTargetForId(rId)
+		if wsPath == "" {
+			continue
+		}
+
+		if err := wb.readWorksheet(sheet.GetName(), wsPath, i); err != nil {
+			return err
+		}
+
+		var sheetId int
+		if n, err := fmt.Sscanf(sheet.GetSheetId(), "%d", &sheetId); n == 1 && err == nil {
+			if sheetId > wb.maxSheetId {
+				wb.maxSheetId = sheetId
+			}
+		}
+
+		var sheetPathIndex int
+		if n, err := fmt.Sscanf(wsPath, wsPathFormat, &sheetPathIndex); n == 1 && err == nil {
+			if sheetPathIndex > wb.maxSheetPathIndex {
+				wb.maxSheetPathIndex = sheetPathIndex
+			}
+		}
+	}
+
+	return nil
+}
+
+func (wb *workbook) nextSheetId() int {
+	wb.maxSheetId += 1
+	return wb.maxSheetId
+}
+
+func (wb *workbook) nextSheetPath() string {
+	wb.maxSheetPathIndex += 1
+	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
+}
+
+func (wb *workbook) writePath() string {
+	return wb.path
 }
 
 func (wb *workbook) xmlObject() types.Element {

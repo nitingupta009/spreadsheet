@@ -15,7 +15,7 @@ type partFile struct {
 }
 
 type partFileWritable interface {
-	outPath() string
+	writePath() string
 	xmlObject() types.Element
 }
 
@@ -56,7 +56,7 @@ func (pf *partFile) edit(zw *zip.Writer) error {
 
 	defer r.Close()
 
-	w, err := zw.Create(pf.writable.outPath())
+	w, err := zw.Create(pf.writable.writePath())
 	if err != nil {
 		return err
 	}
@@ -69,7 +69,7 @@ func (pf *partFile) write(zw *zip.Writer) error {
 		return fmt.Errorf("missing underlying writable for part file")
 	}
 
-	w, err := zw.Create(pf.writable.outPath())
+	w, err := zw.Create(pf.writable.writePath())
 	if err != nil {
 		return err
 	}

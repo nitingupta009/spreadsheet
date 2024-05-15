@@ -1,0 +1,11 @@
+<Worksheet tag="worksheet">
+  <child tag="dimension">
+    <attribute name="ref"/>
+  </child>
+  <child tag="tableParts">
+    <attribute name="count"/>
+    <child tag="tablePart" multiple="1">
+      <attribute name="id" namespace="1"/>
+    </child>
+  </child>
+</Worksheet>

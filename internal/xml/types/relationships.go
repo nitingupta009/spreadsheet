@@ -72,6 +72,10 @@ func (xo *Relationships) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *Relationships) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *Relationships) HasCharData() bool {
 	return false
 }
@@ -190,6 +194,10 @@ func (xo *RelationshipsRelationship) SetAttribute(name xml.Name, value string) {
 
 func (xo *RelationshipsRelationship) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *RelationshipsRelationship) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
 func (xo *RelationshipsRelationship) GetId() string {

@@ -77,6 +77,10 @@ func (xo *ContentTypes) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *ContentTypes) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *ContentTypes) HasCharData() bool {
 	return false
 }
@@ -223,6 +227,10 @@ func (xo *ContentTypesDefault) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *ContentTypesDefault) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *ContentTypesDefault) GetExtension() string {
 	name := xml.Name{Local: ContentTypesDefaultExtensionAttrName}
 	return xo.GetAttribute(name)
@@ -334,6 +342,10 @@ func (xo *ContentTypesOverride) SetAttribute(name xml.Name, value string) {
 
 func (xo *ContentTypesOverride) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *ContentTypesOverride) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
 func (xo *ContentTypesOverride) GetPartName() string {

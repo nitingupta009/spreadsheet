@@ -227,6 +227,11 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "\txo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)")
 	writeLine(w, "}")
 
+	writeLine(w, "")
+	writeLine(w, "func (xo *%s) SetNameSpacePrefixAttribute(prefix, value string) {", name)
+	writeLine(w, "\txo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)")
+	writeLine(w, "}")
+
 	for _, attr := range elem.Attributes {
 		titleName := capitalize(attr.Name)
 		writeLine(w, "")

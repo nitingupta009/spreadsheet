@@ -109,6 +109,10 @@ func (xo *Workbook) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *Workbook) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *Workbook) HasCharData() bool {
 	return false
 }
@@ -255,6 +259,10 @@ func (xo *WorkbookSheets) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *WorkbookSheets) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *WorkbookSheets) HasCharData() bool {
 	return false
 }
@@ -373,6 +381,10 @@ func (xo *WorkbookSheetsSheet) SetAttribute(name xml.Name, value string) {
 
 func (xo *WorkbookSheetsSheet) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *WorkbookSheetsSheet) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
 func (xo *WorkbookSheetsSheet) GetName() string {
@@ -508,6 +520,10 @@ func (xo *WorkbookDefinedNames) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *WorkbookDefinedNames) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *WorkbookDefinedNames) HasCharData() bool {
 	return false
 }
@@ -626,6 +642,10 @@ func (xo *WorkbookDefinedNamesDefinedName) SetAttribute(name xml.Name, value str
 
 func (xo *WorkbookDefinedNamesDefinedName) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetName() string {

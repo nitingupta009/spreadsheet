@@ -89,6 +89,10 @@ func (xo *Test) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *Test) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *Test) HasCharData() bool {
 	return false
 }
@@ -233,6 +237,10 @@ func (xo *TestItem1) SetAttribute(name xml.Name, value string) {
 
 func (xo *TestItem1) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *TestItem1) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
 func (xo *TestItem1) GetAttr1() string {
@@ -385,6 +393,10 @@ func (xo *TestItem1SubItem) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
+func (xo *TestItem1SubItem) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
 func (xo *TestItem1SubItem) HasCharData() bool {
 	return true
 }
@@ -477,6 +489,10 @@ func (xo *TestItem2) SetAttribute(name xml.Name, value string) {
 
 func (xo *TestItem2) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *TestItem2) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
 func (xo *TestItem2) GetAttr4() string {

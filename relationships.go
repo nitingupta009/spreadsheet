@@ -3,6 +3,7 @@ package spreadsheet
 import (
 	"fmt"
 	"path"
+	"path/filepath"
 	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
@@ -17,13 +18,13 @@ type relationships struct {
 }
 
 const (
-	pkgRelsPath            = "_rels/.rels"
-	relsDir                = "_rels"
-	relsExt                = ".rels"
-	relsContentType        = "application/vnd.openxmlformats-package.relationships+xml"
-	relsNameSpace          = "http://schemas.openxmlformats.org/package/2006/relationships"
-	relsTargetModeExternal = "External"
-	relsIdFormat           = "rId%d"
+	pkgRelsPath         = "_rels/.rels"
+	relsDir             = "_rels"
+	relsExt             = ".rels"
+	relsContentType     = "application/vnd.openxmlformats-package.relationships+xml"
+	relsNameSpace       = "http://schemas.openxmlformats.org/package/2006/relationships"
+	relsNameSpacePrefix = "r"
+	relsIdFormat        = "rId%d"
 )
 
 func (spr *Spreadsheet) newPkgRels() {
@@ -115,30 +116,39 @@ func (rels *relationships) add(rType, target string, targetMode bool) string {
 	return id
 }
 
-func (rels *relationships) getTargetsForTypeSuffix(suffix string) []string {
-	var targets []string
-	for _, rel := range rels.xo.Relationships() {
-		if strings.HasSuffix(rel.GetType(), suffix) {
-			targets = append(targets, rels.cleanTarget(rel.Target()))
-		}
-	}
-
-	return targets
+func (rels *relationships) nextId() string {
+	rels.maxId += 1
+	return fmt.Sprintf(relsIdFormat, rels.maxId)
 }
 
-func (rels *relationships) getTargetForId(id string) string {
+func (rels *relationships) getTypeWithSuffix(suffix string) string {
 	for _, rel := range rels.xo.Relationships() {
-		if rel.GetId() == id {
-			return rels.cleanTarget(rel.Target())
+		if rType := rel.GetType(); strings.HasSuffix(rType, suffix) {
+			return rType
 		}
 	}
 
 	return ""
 }
 
-func (rels *relationships) nextId() string {
-	rels.maxId = rels.maxId + 1
-	return fmt.Sprintf(relsIdFormat, rels.maxId)
+func (rels *relationships) getTargetForType(rType string) string {
+	for _, rel := range rels.xo.Relationships() {
+		if rel.GetType() == rType {
+			return rels.cleanTarget(rel.GetTarget())
+		}
+	}
+
+	return ""
+}
+
+func (rels *relationships) getTargetForId(id string) string {
+	for _, rel := range rels.xo.Relationships() {
+		if rel.GetId() == id {
+			return rels.cleanTarget(rel.GetTarget())
+		}
+	}
+
+	return ""
 }
 
 func (rels *relationships) cleanTarget(target string) string {
@@ -151,8 +161,8 @@ func (rels *relationships) cleanTarget(target string) string {
 }
 
 func (rels *relationships) getRelativeTarget(target string) string {
-	if rels.dirPath != "" && strings.HasPrefix(target, rels.dirPath+"/") {
-		return target[len(rels.dirPath)+1]
+	if relativeTarget, err := filepath.Rel(rels.dirPath, target); err == nil {
+		return filepath.ToSlash(relativeTarget)
 	}
 
 	return target

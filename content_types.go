@@ -15,7 +15,6 @@ type contentTypes struct {
 const (
 	cTypesPath      = "[Content_Types].xml"
 	cTypesNameSpace = "http://schemas.openxmlformats.org/package/2006/content-types"
-	pieceExt        = ".piece"
 )
 
 func (spr *Spreadsheet) newContentTypes() {

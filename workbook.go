@@ -25,6 +25,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	wb := &workbook{xo: &types.Workbook{}, writePath: wbPath}
 	wb.xo.SetNameSpace(wbNameSpace)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
+	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
 	wb.rels = spr.newRels(wbPath)
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)
@@ -33,11 +34,12 @@ func (spr *Spreadsheet) newWorkbook() {
 }
 
 func (spr *Spreadsheet) readWorkbook() error {
-	var wbPath string
-	if targets := spr.rels.getTargetsForTypeSuffix(wbRelTypeSuffix); len(targets) > 0 {
-		wbPath = targets[0]
+	relType := spr.rels.getTypeWithSuffix(wbRelTypeSuffix)
+	if relType == "" {
+		return fmt.Errorf("workbook type not found in package relationship")
 	}
 
+	wbPath := spr.rels.getTargetForType(relType)
 	if wbPath == "" {
 		return fmt.Errorf("workbook path not found in package relationship")
 	}

@@ -1,29 +1,26 @@
 package spreadsheet
 
 import (
-	"archive/zip"
-	"bytes"
+	"os"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestSpreadsheetNew(t *testing.T) {
 	spr, err := New()
-	if err != nil {
-		t.Fatal(spr, err)
-	}
+	assert.Nil(t, err)
 
-	buf := &bytes.Buffer{}
-	if err := spr.WriteTo(buf); err != nil {
-		t.Fatal(err)
-	}
+	f, err := os.CreateTemp("", "*")
+	assert.Nil(t, err)
 
-	r := bytes.NewReader(buf.Bytes())
-	zr, err := zip.NewReader(r, int64(r.Len()))
-	if err != nil {
-		t.Fatal(zr, err)
-	}
+	defer os.Remove(f.Name())
 
-	if len(zr.File) != 4 {
-		t.Fatalf("expected: 4\ngot: %d", len(zr.File))
-	}
+	assert.Nil(t, spr.WriteTo(f))
+	assert.Nil(t, f.Close())
+	assert.Nil(t, spr.Close())
+
+	spr, err = Open(f.Name())
+	assert.Nil(t, err)
+	assert.Nil(t, spr.Close())
 }

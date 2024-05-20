@@ -128,13 +128,6 @@ func (xo *Workbook) HasChildren() bool {
 	return true
 }
 
-func (xo *Workbook) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName},
-		xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName},
-	}
-}
-
 func (xo *Workbook) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -152,34 +145,31 @@ func (xo *Workbook) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *Workbook) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}:
-		go func() {
-			if xo.sheets != nil {
-				ch <- xo.sheets
-			}
+func (xo *Workbook) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}
+	ch0 := make(chan Element)
+	go func() {
+		if xo.sheets != nil {
+			ch0 <- xo.sheets
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}:
-		go func() {
-			if xo.definedNames != nil {
-				ch <- xo.definedNames
-			}
+	name1 := xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}
+	ch1 := make(chan Element)
+	go func() {
+		if xo.definedNames != nil {
+			ch1 <- xo.definedNames
+		}
 
-			close(ch)
-		}()
+		close(ch1)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
+		NamedChannel{Name: name1, Channel: ch1},
 	}
-
-	return ch
 }
 
 func (xo *Workbook) NewChild(name xml.Name) Element {
@@ -278,12 +268,6 @@ func (xo *WorkbookSheets) HasChildren() bool {
 	return true
 }
 
-func (xo *WorkbookSheets) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName},
-	}
-}
-
 func (xo *WorkbookSheets) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -297,25 +281,20 @@ func (xo *WorkbookSheets) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorkbookSheets) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}:
-		go func() {
-			for _, cxo := range xo.sheets {
-				ch <- cxo
-			}
+func (xo *WorkbookSheets) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.sheets {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
 	}
-
-	return ch
 }
 
 func (xo *WorkbookSheets) NewChild(name xml.Name) Element {
@@ -442,10 +421,6 @@ func (xo *WorkbookSheetsSheet) HasChildren() bool {
 	return false
 }
 
-func (xo *WorkbookSheetsSheet) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *WorkbookSheetsSheet) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -455,16 +430,8 @@ func (xo *WorkbookSheetsSheet) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorkbookSheetsSheet) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *WorkbookSheetsSheet) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *WorkbookSheetsSheet) NewChild(name xml.Name) Element {
@@ -539,12 +506,6 @@ func (xo *WorkbookDefinedNames) HasChildren() bool {
 	return true
 }
 
-func (xo *WorkbookDefinedNames) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName},
-	}
-}
-
 func (xo *WorkbookDefinedNames) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -558,25 +519,20 @@ func (xo *WorkbookDefinedNames) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorkbookDefinedNames) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}:
-		go func() {
-			for _, cxo := range xo.definedNames {
-				ch <- cxo
-			}
+func (xo *WorkbookDefinedNames) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.definedNames {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
 	}
-
-	return ch
 }
 
 func (xo *WorkbookDefinedNames) NewChild(name xml.Name) Element {
@@ -813,10 +769,6 @@ func (xo *WorkbookDefinedNamesDefinedName) HasChildren() bool {
 	return false
 }
 
-func (xo *WorkbookDefinedNamesDefinedName) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -826,16 +778,8 @@ func (xo *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorkbookDefinedNamesDefinedName) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *WorkbookDefinedNamesDefinedName) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) NewChild(name xml.Name) Element {

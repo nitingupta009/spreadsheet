@@ -91,12 +91,6 @@ func (xo *Relationships) HasChildren() bool {
 	return true
 }
 
-func (xo *Relationships) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: RelationshipsRelationshipTagName},
-	}
-}
-
 func (xo *Relationships) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -110,25 +104,20 @@ func (xo *Relationships) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *Relationships) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: RelationshipsRelationshipTagName}:
-		go func() {
-			for _, cxo := range xo.relationships {
-				ch <- cxo
-			}
+func (xo *Relationships) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: RelationshipsRelationshipTagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.relationships {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
 	}
-
-	return ch
 }
 
 func (xo *Relationships) NewChild(name xml.Name) Element {
@@ -255,10 +244,6 @@ func (xo *RelationshipsRelationship) HasChildren() bool {
 	return false
 }
 
-func (xo *RelationshipsRelationship) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *RelationshipsRelationship) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -268,16 +253,8 @@ func (xo *RelationshipsRelationship) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *RelationshipsRelationship) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *RelationshipsRelationship) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *RelationshipsRelationship) NewChild(name xml.Name) Element {

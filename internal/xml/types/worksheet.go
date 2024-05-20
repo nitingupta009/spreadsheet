@@ -102,13 +102,6 @@ func (xo *Worksheet) HasChildren() bool {
 	return true
 }
 
-func (xo *Worksheet) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: WorksheetDimensionTagName},
-		xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTagName},
-	}
-}
-
 func (xo *Worksheet) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -126,34 +119,31 @@ func (xo *Worksheet) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *Worksheet) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetDimensionTagName}:
-		go func() {
-			if xo.dimension != nil {
-				ch <- xo.dimension
-			}
+func (xo *Worksheet) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetDimensionTagName}
+	ch0 := make(chan Element)
+	go func() {
+		if xo.dimension != nil {
+			ch0 <- xo.dimension
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTagName}:
-		go func() {
-			if xo.tableParts != nil {
-				ch <- xo.tableParts
-			}
+	name1 := xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTagName}
+	ch1 := make(chan Element)
+	go func() {
+		if xo.tableParts != nil {
+			ch1 <- xo.tableParts
+		}
 
-			close(ch)
-		}()
+		close(ch1)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
+		NamedChannel{Name: name1, Channel: ch1},
 	}
-
-	return ch
 }
 
 func (xo *Worksheet) NewChild(name xml.Name) Element {
@@ -262,10 +252,6 @@ func (xo *WorksheetDimension) HasChildren() bool {
 	return false
 }
 
-func (xo *WorksheetDimension) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *WorksheetDimension) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -275,16 +261,8 @@ func (xo *WorksheetDimension) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorksheetDimension) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *WorksheetDimension) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *WorksheetDimension) NewChild(name xml.Name) Element {
@@ -369,12 +347,6 @@ func (xo *WorksheetTableParts) HasChildren() bool {
 	return true
 }
 
-func (xo *WorksheetTableParts) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTablePartTagName},
-	}
-}
-
 func (xo *WorksheetTableParts) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -388,25 +360,20 @@ func (xo *WorksheetTableParts) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorksheetTableParts) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTablePartTagName}:
-		go func() {
-			for _, cxo := range xo.tableParts {
-				ch <- cxo
-			}
+func (xo *WorksheetTableParts) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTablePartTagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.tableParts {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
 	}
-
-	return ch
 }
 
 func (xo *WorksheetTableParts) NewChild(name xml.Name) Element {
@@ -503,10 +470,6 @@ func (xo *WorksheetTablePartsTablePart) HasChildren() bool {
 	return false
 }
 
-func (xo *WorksheetTablePartsTablePart) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *WorksheetTablePartsTablePart) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -516,16 +479,8 @@ func (xo *WorksheetTablePartsTablePart) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *WorksheetTablePartsTablePart) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *WorksheetTablePartsTablePart) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *WorksheetTablePartsTablePart) NewChild(name xml.Name) Element {

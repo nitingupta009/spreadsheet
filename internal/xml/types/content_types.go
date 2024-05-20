@@ -96,13 +96,6 @@ func (xo *ContentTypes) HasChildren() bool {
 	return true
 }
 
-func (xo *ContentTypes) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName},
-		xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName},
-	}
-}
-
 func (xo *ContentTypes) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -120,34 +113,31 @@ func (xo *ContentTypes) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *ContentTypes) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName}:
-		go func() {
-			for _, cxo := range xo.defaults {
-				ch <- cxo
-			}
+func (xo *ContentTypes) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.defaults {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	case xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName}:
-		go func() {
-			for _, cxo := range xo.overrides {
-				ch <- cxo
-			}
+	name1 := xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName}
+	ch1 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.overrides {
+			ch1 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch1)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
+		NamedChannel{Name: name1, Channel: ch1},
 	}
-
-	return ch
 }
 
 func (xo *ContentTypes) NewChild(name xml.Name) Element {
@@ -266,10 +256,6 @@ func (xo *ContentTypesDefault) HasChildren() bool {
 	return false
 }
 
-func (xo *ContentTypesDefault) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *ContentTypesDefault) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -279,16 +265,8 @@ func (xo *ContentTypesDefault) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *ContentTypesDefault) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *ContentTypesDefault) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *ContentTypesDefault) NewChild(name xml.Name) Element {
@@ -383,10 +361,6 @@ func (xo *ContentTypesOverride) HasChildren() bool {
 	return false
 }
 
-func (xo *ContentTypesOverride) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *ContentTypesOverride) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -396,16 +370,8 @@ func (xo *ContentTypesOverride) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *ContentTypesOverride) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *ContentTypesOverride) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *ContentTypesOverride) NewChild(name xml.Name) Element {

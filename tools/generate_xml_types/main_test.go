@@ -157,14 +157,6 @@ func (xo *Test) HasChildren() bool {
 	return true
 }
 
-func (xo *Test) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: TestItem1TagName},
-		xml.Name{Space: xo.nameSpace, Local: TestItem2TagName},
-		xml.Name{Space: xo.nameSpace, Local: TestItem3TagName},
-	}
-}
-
 func (xo *Test) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -186,43 +178,42 @@ func (xo *Test) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *Test) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: TestItem1TagName}:
-		go func() {
-			for _, cxo := range xo.item1s {
-				ch <- cxo
-			}
+func (xo *Test) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: TestItem1TagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.item1s {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	case xml.Name{Space: xo.nameSpace, Local: TestItem2TagName}:
-		go func() {
-			if xo.item2 != nil {
-				ch <- xo.item2
-			}
+	name1 := xml.Name{Space: xo.nameSpace, Local: TestItem2TagName}
+	ch1 := make(chan Element)
+	go func() {
+		if xo.item2 != nil {
+			ch1 <- xo.item2
+		}
 
-			close(ch)
-		}()
+		close(ch1)
+	}()
 
-	case xml.Name{Space: xo.nameSpace, Local: TestItem3TagName}:
-		go func() {
-			if xo.item3 != nil {
-				ch <- xo.item3
-			}
+	name2 := xml.Name{Space: xo.nameSpace, Local: TestItem3TagName}
+	ch2 := make(chan Element)
+	go func() {
+		if xo.item3 != nil {
+			ch2 <- xo.item3
+		}
 
-			close(ch)
-		}()
+		close(ch2)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
+		NamedChannel{Name: name1, Channel: ch1},
+		NamedChannel{Name: name2, Channel: ch2},
 	}
-
-	return ch
 }
 
 func (xo *Test) NewChild(name xml.Name) Element {
@@ -363,10 +354,6 @@ func (xo *TestItem1) HasChildren() bool {
 	return false
 }
 
-func (xo *TestItem1) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *TestItem1) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -376,16 +363,8 @@ func (xo *TestItem1) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *TestItem1) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *TestItem1) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *TestItem1) NewChild(name xml.Name) Element {
@@ -460,12 +439,6 @@ func (xo *TestItem3) HasChildren() bool {
 	return true
 }
 
-func (xo *TestItem3) ChildrenNames() []xml.Name {
-	return []xml.Name{
-		xml.Name{Space: xo.nameSpace, Local: TestItem3SubItemTagName},
-	}
-}
-
 func (xo *TestItem3) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -479,25 +452,20 @@ func (xo *TestItem3) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *TestItem3) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: TestItem3SubItemTagName}:
-		go func() {
-			for _, cxo := range xo.subItems {
-				ch <- cxo
-			}
+func (xo *TestItem3) StreamNamedChildren() []NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: TestItem3SubItemTagName}
+	ch0 := make(chan Element)
+	go func() {
+		for _, cxo := range xo.subItems {
+			ch0 <- cxo
+		}
 
-			close(ch)
-		}()
+		close(ch0)
+	}()
 
-	default:
-		go func() {
-			close(ch)
-		}()
+	return []NamedChannel{
+		NamedChannel{Name: name0, Channel: ch0},
 	}
-
-	return ch
 }
 
 func (xo *TestItem3) NewChild(name xml.Name) Element {
@@ -585,10 +553,6 @@ func (xo *TestItem3SubItem) HasChildren() bool {
 	return false
 }
 
-func (xo *TestItem3SubItem) ChildrenNames() []xml.Name {
-	return nil
-}
-
 func (xo *TestItem3SubItem) StreamChildren() <-chan Element {
 	ch := make(chan Element)
 	go func() {
@@ -598,16 +562,8 @@ func (xo *TestItem3SubItem) StreamChildren() <-chan Element {
 	return ch
 }
 
-func (xo *TestItem3SubItem) StreamChildrenWithName(name xml.Name) <-chan Element {
-	ch := make(chan Element)
-	switch name {
-	default:
-		go func() {
-			close(ch)
-		}()
-	}
-
-	return ch
+func (xo *TestItem3SubItem) StreamNamedChildren() []NamedChannel {
+	return nil
 }
 
 func (xo *TestItem3SubItem) NewChild(name xml.Name) Element {

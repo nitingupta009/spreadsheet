@@ -42,30 +42,27 @@ func (xe *Editor) Edit(elem types.Element) error {
 
 	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	ch := make(chan types.Element)
-	nameChMap := map[xml.Name]<-chan types.Element{name: ch}
+	namedChannels := []types.NamedChannel{types.NamedChannel{Name: name, Channel: ch}}
 	go func() {
 		ch <- elem
 		close(ch)
 	}()
 
-	return xe.edit(nameChMap)
+	return xe.edit(namedChannels)
 }
 
-func (xe *Editor) edit(nameChMap map[xml.Name]<-chan types.Element) error {
-	var lastName xml.Name
+func (xe *Editor) edit(namedChannels []types.NamedChannel) error {
+	nameIndexMap := make(map[xml.Name]int, len(namedChannels))
+	for i, namedCh := range namedChannels {
+		nameIndexMap[namedCh.Name] = i
+	}
+
+	lastIndex := -1
 	for {
 		startElem, err := xe.next()
 		if err == io.EOF {
-			if ch, ok := nameChMap[lastName]; ok {
-				for elem := range ch {
-					if err := xe.addElem(elem); err != nil {
-						return err
-					}
-				}
-			}
-
-			for _, ch := range nameChMap {
-				for elem := range ch {
+			for _, namedCh := range namedChannels {
+				for elem := range namedCh.Channel {
 					if err := xe.addElem(elem); err != nil {
 						return err
 					}
@@ -79,17 +76,15 @@ func (xe *Editor) edit(nameChMap map[xml.Name]<-chan types.Element) error {
 			return err
 		}
 
-		if startElem.Name != lastName {
-			if lastCh, ok := nameChMap[lastName]; ok {
-				for elem := range lastCh {
-					if err := xe.addElem(elem); err != nil {
-						return err
-					}
+		if lastIndex >= 0 && startElem.Name != namedChannels[lastIndex].Name {
+			for elem := range namedChannels[lastIndex].Channel {
+				if err := xe.addElem(elem); err != nil {
+					return err
 				}
 			}
 		}
 
-		ch, ok := nameChMap[startElem.Name]
+		index, ok := nameIndexMap[startElem.Name]
 		if !ok {
 			if err := xe.keepElem(startElem); err != nil {
 				return err
@@ -98,12 +93,13 @@ func (xe *Editor) edit(nameChMap map[xml.Name]<-chan types.Element) error {
 			continue
 		}
 
+		ch := namedChannels[index].Channel
 		if elem, ok := <-ch; ok {
 			if err := xe.editElem(elem); err != nil {
 				return err
 			}
 
-			lastName = startElem.Name
+			lastIndex = index
 			continue
 		}
 
@@ -154,13 +150,7 @@ func (xe *Editor) editElem(elem types.Element) error {
 			return err
 		}
 
-		names := elem.ChildrenNames()
-		nameChMap := make(map[xml.Name]<-chan types.Element, len(names))
-		for _, name := range names {
-			nameChMap[name] = elem.StreamChildrenWithName(name)
-		}
-
-		if err := xe.edit(nameChMap); err != nil {
+		if err := xe.edit(elem.StreamNamedChildren()); err != nil {
 			return err
 		}
 

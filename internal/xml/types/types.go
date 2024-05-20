@@ -9,16 +9,19 @@ type Element interface {
 	NameSpace() string
 	SetNameSpace(string)
 	Attributes() []xml.Attr
-	GetAttribute(xml.Name) string
 	SetAttribute(xml.Name, string)
 	HasCharData() bool
 	CharData() string
 	SetCharData(string)
 	HasChildren() bool
-	ChildrenNames() []xml.Name
 	StreamChildren() <-chan Element
-	StreamChildrenWithName(xml.Name) <-chan Element
+	StreamNamedChildren() []NamedChannel
 	NewChild(xml.Name) Element
+}
+
+type NamedChannel struct {
+	Name    xml.Name
+	Channel <-chan Element
 }
 
 const (

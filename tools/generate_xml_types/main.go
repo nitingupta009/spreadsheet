@@ -288,21 +288,6 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, "func (xo *%s) ChildrenNames() []xml.Name {", name)
-	if len(elem.Children) > 0 {
-		writeLine(w, "\treturn []xml.Name{")
-		for _, child := range elem.Children {
-			writeLine(w, "\t\txml.Name{Space: xo.nameSpace, Local: %s%sTagName},", name, capitalize(child.Tag))
-		}
-
-		writeLine(w, "\t}")
-	} else {
-		writeLine(w, "\treturn nil")
-	}
-
-	writeLine(w, "}")
-
-	writeLine(w, "")
 	writeLine(w, "func (xo *%s) StreamChildren() <-chan Element {", name)
 	writeLine(w, "\tch := make(chan Element)")
 	writeLine(w, "\tgo func() {")
@@ -328,38 +313,40 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, "func (xo *%s) StreamChildrenWithName(name xml.Name) <-chan Element {", name)
-	writeLine(w, "\tch := make(chan Element)")
-	writeLine(w, "\tswitch name {")
-	for _, child := range elem.Children {
+	writeLine(w, "func (xo *%s) StreamNamedChildren() []NamedChannel {", name)
+	for i, child := range elem.Children {
 		titleName := capitalize(child.Tag)
 		lowerName := lowerize(child.Tag)
-		writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %s%sTagName}:", name, titleName)
-		writeLine(w, "\t\tgo func() {")
+		writeLine(w, "\tname%d := xml.Name{Space: xo.nameSpace, Local: %s%sTagName}", i, name, titleName)
+		writeLine(w, "\tch%d := make(chan Element)", i)
+		writeLine(w, "\tgo func() {")
 		if child.Multiple {
-			writeLine(w, "\t\t\tfor _, cxo := range xo.%ss {", lowerName)
-			writeLine(w, "\t\t\t\tch <- cxo")
-			writeLine(w, "\t\t\t}")
+			writeLine(w, "\t\tfor _, cxo := range xo.%ss {", lowerName)
+			writeLine(w, "\t\t\tch%d <- cxo", i)
+			writeLine(w, "\t\t}")
 		} else {
-			writeLine(w, "\t\t\tif xo.%s != nil {", lowerName)
-			writeLine(w, "\t\t\t\tch <- xo.%s", lowerName)
-			writeLine(w, "\t\t\t}")
+			writeLine(w, "\t\tif xo.%s != nil {", lowerName)
+			writeLine(w, "\t\t\tch%d <- xo.%s", i, lowerName)
+			writeLine(w, "\t\t}")
 		}
 
 		writeLine(w, "")
-		writeLine(w, "\t\t\tclose(ch)")
-		writeLine(w, "\t\t}()")
+		writeLine(w, "\t\tclose(ch%d)", i)
+		writeLine(w, "\t}()")
 		writeLine(w, "")
 	}
 
-	writeLine(w, "\tdefault:")
-	writeLine(w, "\t\tgo func() {")
-	writeLine(w, "\t\t\tclose(ch)")
-	writeLine(w, "\t\t}()")
-	writeLine(w, "\t}")
+	if len(elem.Children) > 0 {
+		writeLine(w, "\treturn []NamedChannel{")
+		for i := 0; i < len(elem.Children); i++ {
+			writeLine(w, "\t\tNamedChannel{Name: name%d, Channel: ch%d},", i, i)
+		}
 
-	writeLine(w, "")
-	writeLine(w, "\treturn ch")
+		writeLine(w, "\t}")
+	} else {
+		writeLine(w, "\treturn nil")
+	}
+
 	writeLine(w, "}")
 
 	writeLine(w, "")
@@ -438,16 +425,19 @@ func writeCommonTypes() {
 	writeLine(f, "\tNameSpace() string")
 	writeLine(f, "\tSetNameSpace(string)")
 	writeLine(f, "\tAttributes() []xml.Attr")
-	writeLine(f, "\tGetAttribute(xml.Name) string")
 	writeLine(f, "\tSetAttribute(xml.Name, string)")
 	writeLine(f, "\tHasCharData() bool")
 	writeLine(f, "\tCharData() string")
 	writeLine(f, "\tSetCharData(string)")
 	writeLine(f, "\tHasChildren() bool")
-	writeLine(f, "\tChildrenNames() []xml.Name")
 	writeLine(f, "\tStreamChildren() <-chan Element")
-	writeLine(f, "\tStreamChildrenWithName(xml.Name) <-chan Element")
+	writeLine(f, "\tStreamNamedChildren() []NamedChannel")
 	writeLine(f, "\tNewChild(xml.Name) Element")
+	writeLine(f, "}")
+	writeLine(f, "")
+	writeLine(f, "type NamedChannel struct {")
+	writeLine(f, "\tName xml.Name")
+	writeLine(f, "\tChannel <-chan Element")
 	writeLine(f, "}")
 	writeLine(f, "")
 	writeLine(f, "const (")

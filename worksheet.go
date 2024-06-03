@@ -10,6 +10,7 @@ import (
 type worksheet struct {
 	wb         *workbook
 	xo         *types.Worksheet
+	rels       *relationships
 	sheetIndex int
 	path       string
 }
@@ -73,11 +74,17 @@ func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
 
 	defer zfr.Close()
 
-	ws := &worksheet{xo: &types.Worksheet{}, sheetIndex: sheetIndex, path: wsPath}
+	ws := &worksheet{wb: wb, xo: &types.Worksheet{}, sheetIndex: sheetIndex, path: wsPath}
 	if err := xml.NewReader(zfr).Read(ws.xo); err != nil {
 		return err
 	}
 
+	rels, err := wb.spr.readRels(wsPath)
+	if err != nil {
+		return err
+	}
+
+	ws.rels = rels
 	wb.wsMap[name] = ws
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {

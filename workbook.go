@@ -74,6 +74,10 @@ func (spr *Spreadsheet) readWorkbook() error {
 		return err
 	}
 
+	if rels == nil {
+		return fmt.Errorf("workbook relationships not found")
+	}
+
 	wb.rels = rels
 	if err := wb.readWorksheets(); err != nil {
 		return err

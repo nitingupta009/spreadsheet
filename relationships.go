@@ -46,8 +46,13 @@ func (spr *Spreadsheet) newRels(filePath string) *relationships {
 }
 
 func (spr *Spreadsheet) readPkgRels() error {
-	rels, err := spr.readRelsFile("", pkgRelsPath)
-	if err != nil {
+	pf := spr.getPartFile(pkgRelsPath)
+	if pf == nil {
+		return fmt.Errorf("'%s' not found", pkgRelsPath)
+	}
+
+	rels := &relationships{xo: &types.Relationships{}, dirPath: "", path: pkgRelsPath}
+	if err := rels.read(pf); err != nil {
 		return err
 	}
 
@@ -58,34 +63,38 @@ func (spr *Spreadsheet) readPkgRels() error {
 
 func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
 	dirPath, relsPath := buildRelsPath(filePath)
-	return spr.readRelsFile(dirPath, relsPath)
-}
-
-func (spr *Spreadsheet) readRelsFile(dirPath, relsPath string) (*relationships, error) {
 	pf := spr.getPartFile(relsPath)
 	if pf == nil {
-		return nil, fmt.Errorf("'%s' not found", relsPath)
+		return nil, nil
 	}
 
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, path: relsPath}
+	if err := rels.read(pf); err != nil {
+		return nil, err
+	}
+
+	return rels, nil
+}
+
+func (rels *relationships) read(pf *partFile) error {
 	if pf.zf == nil {
-		return nil, fmt.Errorf("missing underlying object for relationships '%s'", relsPath)
+		return fmt.Errorf("missing underlying object for relationships '%s'", rels.path)
 	}
 
 	zfr, err := pf.zf.Open()
 	if err != nil {
-		return nil, err
+		return err
 	}
 
 	defer zfr.Close()
 
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, path: relsPath}
 	if err := xml.NewReader(zfr).Read(rels.xo); err != nil {
-		return nil, err
+		return err
 	}
 
 	rels.setMaxId()
 	pf.writable = rels
-	return rels, nil
+	return nil
 }
 
 func (rels *relationships) setMaxId() {
@@ -116,11 +125,6 @@ func (rels *relationships) add(rType, target string, targetMode bool) string {
 	return id
 }
 
-func (rels *relationships) nextId() string {
-	rels.maxId += 1
-	return fmt.Sprintf(relsIdFormat, rels.maxId)
-}
-
 func (rels *relationships) getTypeWithSuffix(suffix string) string {
 	for _, rel := range rels.xo.Relationships() {
 		if rType := rel.GetType(); strings.HasSuffix(rType, suffix) {
@@ -149,6 +153,11 @@ func (rels *relationships) getTargetForId(id string) string {
 	}
 
 	return ""
+}
+
+func (rels *relationships) nextId() string {
+	rels.maxId += 1
+	return fmt.Sprintf(relsIdFormat, rels.maxId)
 }
 
 func (rels *relationships) cleanTarget(target string) string {

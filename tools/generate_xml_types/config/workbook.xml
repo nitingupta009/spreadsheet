@@ -1,33 +1,35 @@
-<Workbook tag="workbook">
-  <child tag="sheets">
-    <child tag="sheet" multiple="1">
-      <attribute name="name"/>
-      <attribute name="sheetId"/>
-      <attribute name="state">
-        <value>visible</value>
-        <value>hidden</value>
-        <value>veryHidden</value>
-      </attribute>
-      <attribute name="id" namespace="1"/>
-    </child>
-  </child>
-  <child tag="definedNames">
-    <child tag="definedName" multiple="1">
-      <attribute name="name"/>
-      <attribute name="comment"/>
-      <attribute name="customMenu"/>
-      <attribute name="description"/>
-      <attribute name="help"/>
-      <attribute name="statusBar"/>
-      <attribute name="localSheetId"/>
-      <attribute name="hidden"/>
-      <attribute name="function"/>
-      <attribute name="vbProcedure"/>
-      <attribute name="xlm"/>
-      <attribute name="functionGroupId"/>
-      <attribute name="shortcutKey"/>
-      <attribute name="publishToServer"/>
-      <attribute name="workbookParameter"/>
-    </child>
-  </child>
-</Workbook>
+<elements>
+  <element tag="workbook">
+    <element tag="sheets">
+      <element tag="sheet" multiple="1">
+        <attribute name="name"/>
+        <attribute name="sheetId"/>
+        <attribute name="state">
+          <value>visible</value>
+          <value>hidden</value>
+          <value>veryHidden</value>
+        </attribute>
+        <attribute name="id" namespace="1"/>
+      </element>
+    </element>
+    <element tag="definedNames">
+      <element tag="definedName" multiple="1">
+        <attribute name="name"/>
+        <attribute name="comment"/>
+        <attribute name="customMenu"/>
+        <attribute name="description"/>
+        <attribute name="help"/>
+        <attribute name="statusBar"/>
+        <attribute name="localSheetId"/>
+        <attribute name="hidden"/>
+        <attribute name="function"/>
+        <attribute name="vbProcedure"/>
+        <attribute name="xlm"/>
+        <attribute name="functionGroupId"/>
+        <attribute name="shortcutKey"/>
+        <attribute name="publishToServer"/>
+        <attribute name="workbookParameter"/>
+      </element>
+    </element>
+  </element>
+</elements>

@@ -17,22 +17,25 @@ func TestWriteContent(t *testing.T) {
 }
 
 func loadConfig() *bytes.Buffer {
-	return bytes.NewBufferString(`<Test tag="test">
-  <attribute name="attr1"/>
-  <child tag="item1" multiple="1">
-    <attribute name="attr2"/>
-    <attribute name="attr3">
-      <value>value1</value>
-      <value>value2</value>
-      <value>value3</value>
-    </attribute>
-    <attribute name="attr4" namespace="1"/>
-  </child>
-  <child tag="item2" shared="1"/>
-  <child tag="item3">
-    <child tag="subItem" multiple="1" chardata="1"/>
-  </child>
-</Test>
+	return bytes.NewBufferString(`<elements>
+  <element tag="test">
+    <attribute name="attr1"/>
+    <element tag="item1" multiple="1">
+      <attribute name="attr2"/>
+      <attribute name="attr3">
+        <value>value1</value>
+        <value>value2</value>
+        <value>value3</value>
+      </attribute>
+      <attribute name="attr4" namespace="1"/>
+    </element>
+    <element tag="item2" shared="1"/>
+    <element tag="item3">
+      <element tag="subItem" multiple="1" chardata="1"/>
+    </element>
+  </element>
+  <element name="OtherTest" tag="test2"/>
+</elements>
 `)
 }
 
@@ -68,6 +71,11 @@ type TestItem3SubItem struct {
 	charData string
 }
 
+type OtherTest struct {
+	nameSpace string
+	attrs []*xml.Attr
+}
+
 const (
 	TestTagName = "test"
 	TestAttr1AttrName = "attr1"
@@ -80,6 +88,7 @@ const (
 	TestItem1Attr4AttrName = "attr4"
 	TestItem3TagName = "item3"
 	TestItem3SubItemTagName = "subItem"
+	OtherTestTagName = "test2"
 )
 
 func (xo *Test) Name() string {
@@ -189,7 +198,7 @@ func (xo *Test) StreamNamedChildren() []NamedChannel {
 		close(ch0)
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: TestItem2TagName}
+	name1 := xml.Name{Space: xo.nameSpace, Local: Item2TagName}
 	ch1 := make(chan Element)
 	go func() {
 		if xo.item2 != nil {
@@ -222,8 +231,8 @@ func (xo *Test) NewChild(name xml.Name) Element {
 		cxo := &TestItem1{}
 		xo.item1s = append(xo.item1s, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: TestItem2TagName}:
-		cxo := &TestItem2{}
+	case xml.Name{Space: xo.nameSpace, Local: Item2TagName}:
+		cxo := &Item2{}
 		xo.item2 = cxo
 		return cxo
 	case xml.Name{Space: xo.nameSpace, Local: TestItem3TagName}:
@@ -243,11 +252,11 @@ func (xo *Test) AddItem1(cxo *TestItem1) {
 	xo.item1s = append(xo.item1s, cxo)
 }
 
-func (xo *Test) Item2() *TestItem2 {
+func (xo *Test) Item2() *Item2 {
 	return xo.item2
 }
 
-func (xo *Test) SetItem2(cxo *TestItem2) {
+func (xo *Test) SetItem2(cxo *Item2) {
 	xo.item2 = cxo
 }
 
@@ -567,6 +576,91 @@ func (xo *TestItem3SubItem) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *TestItem3SubItem) NewChild(name xml.Name) Element {
+	switch name {
+	default:
+		return nil
+	}
+}
+
+func (xo *OtherTest) Name() string {
+	return OtherTestTagName
+}
+
+func (xo *OtherTest) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *OtherTest) SetNameSpace(nameSpace string) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *OtherTest) Attributes() []xml.Attr {
+	attrs := make([]xml.Attr, len(xo.attrs))
+	for i, attr := range xo.attrs {
+		attrs[i] = *attr
+	}
+
+	return attrs
+}
+
+func (xo *OtherTest) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *OtherTest) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *OtherTest) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *OtherTest) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *OtherTest) HasCharData() bool {
+	return false
+}
+
+func (xo *OtherTest) CharData() string {
+	return ""
+}
+
+func(xo *OtherTest) SetCharData(charData string) {
+}
+
+func (xo *OtherTest) HasChildren() bool {
+	return false
+}
+
+func (xo *OtherTest) StreamChildren() <-chan Element {
+	ch := make(chan Element)
+	go func() {
+		close(ch)
+	}()
+
+	return ch
+}
+
+func (xo *OtherTest) StreamNamedChildren() []NamedChannel {
+	return nil
+}
+
+func (xo *OtherTest) NewChild(name xml.Name) Element {
 	switch name {
 	default:
 		return nil

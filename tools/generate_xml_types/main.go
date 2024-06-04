@@ -11,14 +11,18 @@ import (
 	"unicode/utf8"
 )
 
+type configRoot struct {
+	Elements []*element `xml:"element"`
+}
+
 type element struct {
-	XMLName     xml.Name
+	Name        string       `xml:"name,attr"`
 	Tag         string       `xml:"tag,attr"`
 	Shared      bool         `xml:"shared,attr"`
 	Multiple    bool         `xml:"multiple,attr"`
 	HasCharData bool         `xml:"chardata,attr"`
 	Attributes  []*attribute `xml:"attribute"`
-	Children    []*element   `xml:"child"`
+	Children    []*element   `xml:"element"`
 }
 
 type attribute struct {
@@ -45,8 +49,8 @@ func main() {
 	}
 
 	for _, configPath := range configPaths {
-		config := readConfig(configPath)
-		write(configPath, config)
+		elems := readConfig(configPath)
+		write(configPath, elems)
 	}
 
 	writeCommonTypes()
@@ -64,15 +68,15 @@ func readConfig(filePath string) []*element {
 }
 
 func decodeConfig(r io.Reader) []*element {
-	config := []*element{}
-	if err := xml.NewDecoder(r).Decode(&config); err != nil {
+	config := &configRoot{}
+	if err := xml.NewDecoder(r).Decode(config); err != nil {
 		panic(err)
 	}
 
-	return config
+	return config.Elements
 }
 
-func write(configPath string, config []*element) {
+func write(configPath string, elems []*element) {
 	fileName := strings.Replace(filepath.Base(configPath), ".xml", ".go", 1)
 	filePath := filepath.Join(packagePath, fileName)
 	fmt.Println("Writing: ", filePath)
@@ -82,7 +86,7 @@ func write(configPath string, config []*element) {
 		panic(err)
 	}
 
-	writeContent(f, config)
+	writeContent(f, elems)
 	if err := f.Close(); err != nil {
 		panic(err)
 	}
@@ -92,32 +96,32 @@ func write(configPath string, config []*element) {
 	}
 }
 
-func writeContent(w io.Writer, config []*element) {
+func writeContent(w io.Writer, elems []*element) {
 	writeLine(w, "package %s", packageName)
 	writeLine(w, "")
 	writeLine(w, "import (")
 	writeLine(w, "\t\"encoding/xml\"")
 	writeLine(w, ")")
 
-	for _, elem := range config {
+	for _, elem := range elems {
 		if elem.Shared {
-			panic(fmt.Sprintf("root element(%s) cannot be a shared element", elem.XMLName.Local))
+			panic(fmt.Sprintf("root element(%s) cannot be a shared element", capitalName(elem)))
 		}
 
 		writeLine(w, "")
-		writeStructs(w, elem.XMLName.Local, elem)
+		writeStructs(w, capitalName(elem), elem)
 	}
 
 	writeLine(w, "")
 	writeLine(w, "const (")
-	for _, elem := range config {
-		writeConstants(w, elem.XMLName.Local, elem)
+	for _, elem := range elems {
+		writeConstants(w, capitalName(elem), elem)
 	}
 
 	writeLine(w, ")")
-	for _, elem := range config {
+	for _, elem := range elems {
 		writeLine(w, "")
-		writeMethods(w, elem.XMLName.Local, elem)
+		writeMethods(w, capitalName(elem), elem)
 	}
 }
 
@@ -130,8 +134,8 @@ func writeStructs(w io.Writer, name string, elem *element) {
 	}
 
 	for _, child := range elem.Children {
-		titleName := capitalize(child.Tag)
-		lowerName := lowerize(child.Tag)
+		titleName := capitalName(child)
+		lowerName := lowerName(child)
 		switch {
 		case child.Multiple && child.Shared:
 			writeLine(w, "\t%ss []*%s", lowerName, titleName)
@@ -151,17 +155,18 @@ func writeStructs(w io.Writer, name string, elem *element) {
 		}
 
 		writeLine(w, "")
-		writeStructs(w, fmt.Sprintf("%s%s", name, capitalize(child.Tag)), child)
+		writeStructs(w, fmt.Sprintf("%s%s", name, capitalName(child)), child)
 	}
 }
 
 func writeConstants(w io.Writer, name string, elem *element) {
 	writeLine(w, "\t%sTagName = \"%s\"", name, elem.Tag)
 	for _, attr := range elem.Attributes {
-		titleName := capitalize(attr.Name)
+		titleName := caseConvert(attr.Name, true)
 		writeLine(w, "\t%s%sAttrName = \"%s\"", name, titleName, attr.Name)
 		for _, value := range attr.Values {
-			writeLine(w, "\t%s%s%s = \"%s\"", name, titleName, capitalize(value.CharData), value.CharData)
+			valueName := caseConvert(value.CharData, true)
+			writeLine(w, "\t%s%s%s = \"%s\"", name, titleName, valueName, value.CharData)
 		}
 	}
 
@@ -170,7 +175,7 @@ func writeConstants(w io.Writer, name string, elem *element) {
 			continue
 		}
 
-		writeConstants(w, fmt.Sprintf("%s%s", name, capitalize(child.Tag)), child)
+		writeConstants(w, fmt.Sprintf("%s%s", name, capitalName(child)), child)
 	}
 }
 
@@ -233,7 +238,7 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	for _, attr := range elem.Attributes {
-		titleName := capitalize(attr.Name)
+		titleName := caseConvert(attr.Name, true)
 		writeLine(w, "")
 		if attr.NameSpace {
 			writeLine(w, "func (xo *%s) Get%s(nameSpace string) string {", name, titleName)
@@ -292,7 +297,7 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "\tch := make(chan Element)")
 	writeLine(w, "\tgo func() {")
 	for _, child := range elem.Children {
-		lowerName := lowerize(child.Tag)
+		lowerName := lowerName(child)
 		if child.Multiple {
 			writeLine(w, "\t\tfor _, cxo := range xo.%ss {", lowerName)
 			writeLine(w, "\t\t\tch <- cxo")
@@ -315,9 +320,13 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "")
 	writeLine(w, "func (xo *%s) StreamNamedChildren() []NamedChannel {", name)
 	for i, child := range elem.Children {
-		titleName := capitalize(child.Tag)
-		lowerName := lowerize(child.Tag)
-		writeLine(w, "\tname%d := xml.Name{Space: xo.nameSpace, Local: %s%sTagName}", i, name, titleName)
+		titleName := capitalName(child)
+		lowerName := lowerName(child)
+		if !child.Shared {
+			titleName = fmt.Sprintf("%s%s", name, titleName)
+		}
+
+		writeLine(w, "\tname%d := xml.Name{Space: xo.nameSpace, Local: %sTagName}", i, titleName)
 		writeLine(w, "\tch%d := make(chan Element)", i)
 		writeLine(w, "\tgo func() {")
 		if child.Multiple {
@@ -353,10 +362,14 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "func (xo *%s) NewChild(name xml.Name) Element {", name)
 	writeLine(w, "\tswitch name {")
 	for _, child := range elem.Children {
-		titleName := capitalize(child.Tag)
-		lowerName := lowerize(child.Tag)
-		writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %s%sTagName}:", name, titleName)
-		writeLine(w, "\t\tcxo := &%s%s{}", name, titleName)
+		titleName := capitalName(child)
+		lowerName := lowerName(child)
+		if !child.Shared {
+			titleName = fmt.Sprintf("%s%s", name, titleName)
+		}
+
+		writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %sTagName}:", titleName)
+		writeLine(w, "\t\tcxo := &%s{}", titleName)
 		if child.Multiple {
 			writeLine(w, "\t\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
 		} else {
@@ -372,26 +385,31 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	for _, child := range elem.Children {
-		titleName := capitalize(child.Tag)
-		lowerName := lowerize(child.Tag)
+		titleName := capitalName(child)
+		lowerName := lowerName(child)
+		typeName := titleName
+		if !child.Shared {
+			typeName = fmt.Sprintf("%s%s", name, titleName)
+		}
+
 		if child.Multiple {
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) %ss() []*%s%s {", name, titleName, name, titleName)
+			writeLine(w, "func (xo *%s) %ss() []*%s {", name, titleName, typeName)
 			writeLine(w, "\treturn xo.%ss", lowerName)
 			writeLine(w, "}")
 
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Add%s(cxo *%s%s) {", name, titleName, name, titleName)
+			writeLine(w, "func (xo *%s) Add%s(cxo *%s) {", name, titleName, typeName)
 			writeLine(w, "\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
 			writeLine(w, "}")
 		} else {
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) %s() *%s%s {", name, titleName, name, titleName)
+			writeLine(w, "func (xo *%s) %s() *%s {", name, titleName, typeName)
 			writeLine(w, "\treturn xo.%s", lowerName)
 			writeLine(w, "}")
 
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Set%s(cxo *%s%s) {", name, titleName, name, titleName)
+			writeLine(w, "func (xo *%s) Set%s(cxo *%s) {", name, titleName, typeName)
 			writeLine(w, "\txo.%s = cxo", lowerName)
 			writeLine(w, "}")
 		}
@@ -403,7 +421,7 @@ func writeMethods(w io.Writer, name string, elem *element) {
 		}
 
 		writeLine(w, "")
-		writeMethods(w, fmt.Sprintf("%s%s", name, capitalize(child.Tag)), child)
+		writeMethods(w, fmt.Sprintf("%s%s", name, capitalName(child)), child)
 	}
 }
 
@@ -460,19 +478,30 @@ func writeLine(w io.Writer, format string, args ...any) {
 	}
 }
 
-func capitalize(str string) string {
+func capitalName(elem *element) string {
+	if elem.Name != "" {
+		return caseConvert(elem.Name, true)
+	}
+
+	return caseConvert(elem.Tag, true)
+}
+
+func lowerName(elem *element) string {
+	if elem.Name != "" {
+		return caseConvert(elem.Name, false)
+	}
+
+	return caseConvert(elem.Tag, false)
+}
+
+func caseConvert(str string, upper bool) string {
 	r, size := utf8.DecodeRuneInString(str)
 	if r == utf8.RuneError {
 		panic("decoding rune failed")
 	}
 
-	return fmt.Sprintf("%c%s", unicode.ToUpper(r), str[size:])
-}
-
-func lowerize(str string) string {
-	r, size := utf8.DecodeRuneInString(str)
-	if r == utf8.RuneError {
-		panic("decoding rune failed")
+	if upper {
+		return fmt.Sprintf("%c%s", unicode.ToUpper(r), str[size:])
 	}
 
 	return fmt.Sprintf("%c%s", unicode.ToLower(r), str[size:])

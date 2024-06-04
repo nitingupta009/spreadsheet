@@ -1,10 +1,12 @@
-<ContentTypes tag="Types">
-  <child tag="Default" multiple="1">
-    <attribute name="Extension"/>
-    <attribute name="ContentType"/>
-  </child>
-  <child tag="Override" multiple="1">
-    <attribute name="PartName"/>
-    <attribute name="ContentType"/>
-  </child>
-</ContentTypes>
+<elements>
+  <element name="ContentTypes" tag="Types">
+    <element tag="Default" multiple="1">
+      <attribute name="Extension"/>
+      <attribute name="ContentType"/>
+    </element>
+    <element tag="Override" multiple="1">
+      <attribute name="PartName"/>
+      <attribute name="ContentType"/>
+    </element>
+  </element>
+</elements>

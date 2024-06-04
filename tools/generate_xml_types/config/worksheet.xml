@@ -1,11 +1,59 @@
-<Worksheet tag="worksheet">
-  <child tag="dimension">
-    <attribute name="ref"/>
-  </child>
-  <child tag="tableParts">
-    <attribute name="count"/>
-    <child tag="tablePart" multiple="1">
-      <attribute name="id" namespace="1"/>
-    </child>
-  </child>
-</Worksheet>
+<elements>
+  <element tag="worksheet">
+    <element tag="dimension">
+      <attribute name="ref"/>
+    </element>
+    <element tag="sheetData"/>
+    <element tag="tableParts">
+      <attribute name="count"/>
+      <element tag="tablePart" multiple="1">
+        <attribute name="id" namespace="1"/>
+      </element>
+    </element>
+  </element>
+  <element tag="row">
+    <attribute name="r"/>
+    <attribute name="spans"/>
+    <attribute name="s"/>
+    <attribute name="customFormat"/>
+    <attribute name="ht"/>
+    <attribute name="hidden"/>
+    <attribute name="customHeight"/>
+    <attribute name="outlineLevel"/>
+    <attribute name="collapsed"/>
+    <attribute name="thickTop"/>
+    <attribute name="thickBot"/>
+    <attribute name="ph"/>
+    <element tag="c" multiple="1">
+      <attribute name="r"/>
+      <attribute name="s"/>
+      <attribute name="t"/>
+      <attribute name="cm"/>
+      <attribute name="vm"/>
+      <attribute name="ph"/>
+      <element tag="f">
+        <attribute name="t"/>
+        <attribute name="aca"/>
+        <attribute name="ref"/>
+        <attribute name="dt2D"/>
+        <attribute name="dtr"/>
+        <attribute name="del1"/>
+        <attribute name="del2"/>
+        <attribute name="r1"/>
+        <attribute name="r2"/>
+        <attribute name="ca"/>
+        <attribute name="si"/>
+        <attribute name="bx"/>
+      </element>
+      <element tag="v" chardata="1"/>
+      <element tag="is">
+        <element name="PlainText" shared="1"/>
+        <element name="RichText" shared="1" multiple="1"/>
+        <element name="RPh" shared="1" multiple="1"/>
+        <element name="PhoneticPr" shared="1"/>
+      </element>
+      <element name="ExtLst" shared="1"/>
+    </element>
+    <element name="ExtLst" shared="1"/>
+  </element>
+</elements>

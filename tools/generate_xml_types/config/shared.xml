@@ -1,0 +1,68 @@
+<elements>
+  <element name="PlainText" tag="t" chardata="1"/>
+  <element name="RichText" tag="r">
+    <element tag="rPr">
+      <element tag="rFont">
+        <attribute name="val"/>
+      </element>
+      <element tag="charset">
+        <attribute name="val"/>
+      </element>
+      <element tag="family">
+        <attribute name="val"/>
+      </element>
+      <element tag="b">
+        <attribute name="val"/>
+      </element>
+      <element tag="i">
+        <attribute name="val"/>
+      </element>
+      <element tag="strike">
+        <attribute name="val"/>
+      </element>
+      <element tag="outline">
+        <attribute name="val"/>
+      </element>
+      <element tag="shadow">
+        <attribute name="val"/>
+      </element>
+      <element tag="condense">
+        <attribute name="val"/>
+      </element>
+      <element tag="extend">
+        <attribute name="val"/>
+      </element>
+      <element tag="color">
+        <attribute name="auto"/>
+        <attribute name="indexed"/>
+        <attribute name="rgb"/>
+        <attribute name="theme"/>
+        <attribute name="tint"/>
+      </element>
+      <element tag="sz">
+        <attribute name="val"/>
+      </element>
+      <element tag="u">
+        <attribute name="val"/>
+      </element>
+      <element tag="vertAlign">
+        <attribute name="val"/>
+      </element>
+      <element tag="scheme">
+        <attribute name="val"/>
+      </element>
+    </element>
+    <element name="PlainText" shared="1"/>
+  </element>
+  <element tag="rPh">
+    <attribute name="sb"/>
+    <attribute name="eb"/>
+    <element name="PlainText" shared="1"/>
+  </element>
+  <element tag="phoneticPr">
+    <attribute name="fontId"/>
+    <attribute name="type"/>
+    <attribute name="alignment"/>
+  </element>
+  <element tag="extLst"/>
+</elements>

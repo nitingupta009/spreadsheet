@@ -1,11 +1,13 @@
-<Relationships tag="Relationships">
-  <child tag="Relationship" multiple="1">
-    <attribute name="Id"/>
-    <attribute name="Type"/>
-    <attribute name="Target"/>
-    <attribute name="TargetMode">
-      <value>Internal</value>
-      <value>External</value>
-    </attribute>
-  </child>
-</Relationships>
+<elements>
+  <element tag="Relationships">
+    <element tag="Relationship" multiple="1">
+      <attribute name="Id"/>
+      <attribute name="Type"/>
+      <attribute name="Target"/>
+      <attribute name="TargetMode">
+        <value>Internal</value>
+        <value>External</value>
+      </attribute>
+    </element>
+  </element>
+</elements>

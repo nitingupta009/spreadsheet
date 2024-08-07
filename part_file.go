@@ -9,14 +9,10 @@ import (
 )
 
 type partFile struct {
-	zf       *zip.File
-	writable partFileWritable
-	status   partFileStatus
-}
-
-type partFileWritable interface {
-	writePath() string
-	xmlObject() types.Element
+	zf     *zip.File
+	xo     types.Element
+	status partFileStatus
+	path   string
 }
 
 type partFileStatus int
@@ -45,7 +41,7 @@ func (pf *partFile) edit(zw *zip.Writer) error {
 		return fmt.Errorf("missing underlying object for part file")
 	}
 
-	if pf.writable == nil {
+	if pf.xo == nil {
 		return zw.Copy(pf.zf)
 	}
 
@@ -56,23 +52,23 @@ func (pf *partFile) edit(zw *zip.Writer) error {
 
 	defer r.Close()
 
-	w, err := zw.Create(pf.writable.writePath())
+	w, err := zw.Create(pf.path)
 	if err != nil {
 		return err
 	}
 
-	return xml.NewEditor(r, w).Edit(pf.writable.xmlObject())
+	return xml.NewEditor(r, w).Edit(pf.xo)
 }
 
 func (pf *partFile) write(zw *zip.Writer) error {
-	if pf.writable == nil {
-		return fmt.Errorf("missing underlying writable for part file")
+	if pf.xo == nil {
+		return fmt.Errorf("missing underlying xml object for part file")
 	}
 
-	w, err := zw.Create(pf.writable.writePath())
+	w, err := zw.Create(pf.path)
 	if err != nil {
 		return err
 	}
 
-	return xml.NewWriter(w).Write(pf.writable.xmlObject())
+	return xml.NewWriter(w).Write(pf.xo)
 }

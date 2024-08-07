@@ -14,7 +14,6 @@ type workbook struct {
 	wsMap             map[string]*worksheet
 	maxSheetId        int
 	maxSheetPathIndex int
-	path              string
 }
 
 const (
@@ -26,15 +25,15 @@ const (
 )
 
 func (spr *Spreadsheet) newWorkbook() {
-	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}, path: wbPath}
+	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}}
 	wb.xo.SetNameSpace(wbNameSpace)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
-	wb.rels = spr.newRels(wbPath)
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
-	spr.addPartFile(wbPath, wb)
+	spr.addPartFile(wbPath, wb.xo)
+	wb.rels = spr.newRels(wbPath)
 }
 
 func (spr *Spreadsheet) readWorkbook() error {
@@ -64,7 +63,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	defer zfr.Close()
 
-	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}, path: wbPath}
+	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}}
 	if err := xml.NewReader(zfr).Read(wb.xo); err != nil {
 		return err
 	}
@@ -85,7 +84,8 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	spr.wb = wb
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
-	pf.writable = wb
+	pf.xo = wb.xo
+	pf.path = wbPath
 	return nil
 }
 
@@ -132,12 +132,4 @@ func (wb *workbook) nextSheetId() int {
 func (wb *workbook) nextSheetPath() string {
 	wb.maxSheetPathIndex += 1
 	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
-}
-
-func (wb *workbook) writePath() string {
-	return wb.path
-}
-
-func (wb *workbook) xmlObject() types.Element {
-	return wb.xo
 }

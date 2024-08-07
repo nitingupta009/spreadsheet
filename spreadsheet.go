@@ -4,6 +4,8 @@ import (
 	"archive/zip"
 	"fmt"
 	"io"
+
+	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
 type Spreadsheet struct {
@@ -54,8 +56,8 @@ func Open(filePath string) (*Spreadsheet, error) {
 	return spr, nil
 }
 
-func (spr *Spreadsheet) addPartFile(filePath string, writable partFileWritable) {
-	pf := &partFile{writable: writable, status: addedFile}
+func (spr *Spreadsheet) addPartFile(filePath string, xo types.Element) {
+	pf := &partFile{xo: xo, status: addedFile, path: filePath}
 	spr.partFiles = append(spr.partFiles, pf)
 	spr.partFileMap[filePath] = pf
 }

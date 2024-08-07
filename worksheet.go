@@ -12,7 +12,6 @@ type worksheet struct {
 	xo         *types.Worksheet
 	rels       *relationships
 	sheetIndex int
-	path       string
 }
 
 const (
@@ -24,7 +23,7 @@ const (
 )
 
 func (wb *workbook) newWorksheet(name string) {
-	ws := &worksheet{wb: wb, xo: &types.Worksheet{}, path: wb.nextSheetPath()}
+	ws := &worksheet{wb: wb, xo: &types.Worksheet{}}
 	ws.xo.SetNameSpace(wb.xo.NameSpace())
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
 	wb.wsMap[name] = ws
@@ -34,7 +33,8 @@ func (wb *workbook) newWorksheet(name string) {
 		relType = wsRelType
 	}
 
-	rId := wb.rels.add(relType, ws.path, false)
+	wsPath := wb.nextSheetPath()
+	rId := wb.rels.add(relType, wsPath, false)
 	sheets := wb.xo.Sheets()
 	if sheets == nil {
 		sheets = &types.WorkbookSheets{}
@@ -53,8 +53,8 @@ func (wb *workbook) newWorksheet(name string) {
 		cType = wsContentType
 	}
 
-	wb.spr.cTypes.setOverride(ws.path, cType, false)
-	wb.spr.addPartFile(ws.path, ws)
+	wb.spr.cTypes.setOverride(wsPath, cType, false)
+	wb.spr.addPartFile(wsPath, ws.xo)
 }
 
 func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
@@ -74,7 +74,7 @@ func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
 
 	defer zfr.Close()
 
-	ws := &worksheet{wb: wb, xo: &types.Worksheet{}, sheetIndex: sheetIndex, path: wsPath}
+	ws := &worksheet{wb: wb, xo: &types.Worksheet{}, sheetIndex: sheetIndex}
 	if err := xml.NewReader(zfr).Read(ws.xo); err != nil {
 		return err
 	}
@@ -92,14 +92,7 @@ func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
 	}
 
 	wb.spr.cTypes.setOverride(wsPath, cType, false)
-	pf.writable = ws
+	pf.xo = ws.xo
+	pf.path = wsPath
 	return nil
-}
-
-func (ws *worksheet) writePath() string {
-	return ws.path
-}
-
-func (ws *worksheet) xmlObject() types.Element {
-	return ws.xo
 }

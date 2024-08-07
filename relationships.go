@@ -14,7 +14,6 @@ type relationships struct {
 	xo      *types.Relationships
 	maxId   int
 	dirPath string
-	path    string
 }
 
 const (
@@ -28,20 +27,20 @@ const (
 )
 
 func (spr *Spreadsheet) newPkgRels() {
-	rels := &relationships{xo: &types.Relationships{}, path: pkgRelsPath}
+	rels := &relationships{xo: &types.Relationships{}}
 	rels.xo.SetNameSpace(relsNameSpace)
 	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
-	spr.addPartFile(pkgRelsPath, rels)
+	spr.addPartFile(pkgRelsPath, rels.xo)
 }
 
 func (spr *Spreadsheet) newRels(filePath string) *relationships {
 	dirPath, relsPath := buildRelsPath(filePath)
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, path: relsPath}
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath}
 	rels.xo.SetNameSpace(spr.rels.xo.NameSpace())
 	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
-	spr.addPartFile(relsPath, rels)
+	spr.addPartFile(relsPath, rels.xo)
 	return rels
 }
 
@@ -51,13 +50,15 @@ func (spr *Spreadsheet) readPkgRels() error {
 		return fmt.Errorf("'%s' not found", pkgRelsPath)
 	}
 
-	rels := &relationships{xo: &types.Relationships{}, dirPath: "", path: pkgRelsPath}
-	if err := rels.read(pf); err != nil {
+	rels := &relationships{xo: &types.Relationships{}, dirPath: ""}
+	if err := rels.read(pf, pkgRelsPath); err != nil {
 		return err
 	}
 
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
+	pf.xo = rels.xo
+	pf.path = pkgRelsPath
 	return nil
 }
 
@@ -68,17 +69,19 @@ func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
 		return nil, nil
 	}
 
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath, path: relsPath}
-	if err := rels.read(pf); err != nil {
+	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath}
+	if err := rels.read(pf, relsPath); err != nil {
 		return nil, err
 	}
 
+	pf.xo = rels.xo
+	pf.path = relsPath
 	return rels, nil
 }
 
-func (rels *relationships) read(pf *partFile) error {
+func (rels *relationships) read(pf *partFile, relsPath string) error {
 	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for relationships '%s'", rels.path)
+		return fmt.Errorf("missing underlying object for relationships '%s'", relsPath)
 	}
 
 	zfr, err := pf.zf.Open()
@@ -93,7 +96,6 @@ func (rels *relationships) read(pf *partFile) error {
 	}
 
 	rels.setMaxId()
-	pf.writable = rels
 	return nil
 }
 
@@ -175,14 +177,6 @@ func (rels *relationships) getRelativeTarget(target string) string {
 	}
 
 	return target
-}
-
-func (rels *relationships) writePath() string {
-	return rels.path
-}
-
-func (rels *relationships) xmlObject() types.Element {
-	return rels.xo
 }
 
 func buildRelsPath(filePath string) (string, string) {

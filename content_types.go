@@ -24,7 +24,7 @@ func (spr *Spreadsheet) newContentTypes() {
 	cTypes.xo.SetNameSpaceAttribute(cTypesNameSpace)
 	cTypes.setDefault(xml.Ext, xml.ContentType, false)
 	spr.cTypes = cTypes
-	spr.addPartFile(cTypesPath, cTypes)
+	spr.addPartFile(cTypesPath, cTypes.xo)
 }
 
 func (spr *Spreadsheet) readContentTypes() error {
@@ -51,7 +51,8 @@ func (spr *Spreadsheet) readContentTypes() error {
 
 	cTypes.setDefault(xml.Ext, xml.ContentType, false)
 	spr.cTypes = cTypes
-	pf.writable = cTypes
+	pf.xo = cTypes.xo
+	pf.path = cTypesPath
 	return nil
 }
 
@@ -111,12 +112,4 @@ func (cTypes *contentTypes) setOverride(partName, contentType string, force bool
 	override.SetPartName(partName)
 	override.SetContentType(contentType)
 	cTypes.xo.AddOverride(override)
-}
-
-func (cTypes *contentTypes) writePath() string {
-	return cTypesPath
-}
-
-func (cTypes *contentTypes) xmlObject() types.Element {
-	return cTypes.xo
 }

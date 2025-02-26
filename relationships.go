@@ -103,7 +103,7 @@ func (rels *relationships) setMaxId() {
 	for _, rel := range rels.xo.Relationships() {
 		var id int
 		if n, err := fmt.Sscanf(rel.GetId(), relsIdFormat, &id); n == 1 && err == nil {
-			if rels.maxId < id {
+			if id > rels.maxId {
 				rels.maxId = id
 			}
 		}

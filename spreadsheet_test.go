@@ -8,14 +8,12 @@ import (
 )
 
 func TestSpreadsheetNew(t *testing.T) {
-	spr, err := New()
-	assert.Nil(t, err)
-
 	f, err := os.CreateTemp(".", "*.xlsx")
 	assert.Nil(t, err)
 
 	defer os.Remove(f.Name())
 
+	spr := New()
 	assert.Nil(t, spr.WriteTo(f))
 	assert.Nil(t, f.Close())
 	assert.Nil(t, spr.Close())

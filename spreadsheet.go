@@ -15,15 +15,15 @@ type Spreadsheet struct {
 	partFileMap map[string]*partFile
 	cTypes      *contentTypes
 	rels        *relationships
-	wb          *workbook
+	wb          *Workbook
 }
 
-func New() (*Spreadsheet, error) {
+func New() *Spreadsheet {
 	spr := &Spreadsheet{partFileMap: map[string]*partFile{}}
 	spr.newContentTypes()
 	spr.newPkgRels()
 	spr.newWorkbook()
-	return spr, nil
+	return spr
 }
 
 func Open(filePath string) (*Spreadsheet, error) {
@@ -56,19 +56,17 @@ func Open(filePath string) (*Spreadsheet, error) {
 	return spr, nil
 }
 
-func (spr *Spreadsheet) addPartFile(filePath string, xo types.Element) {
-	pf := &partFile{xo: xo, status: addedFile, path: filePath}
-	spr.partFiles = append(spr.partFiles, pf)
-	spr.partFileMap[filePath] = pf
-}
+func (spr *Spreadsheet) Workbook() *Workbook {
+	if spr == nil {
+		return nil
+	}
 
-func (spr *Spreadsheet) getPartFile(filePath string) *partFile {
-	return spr.partFileMap[filePath]
+	return spr.wb
 }
 
 func (spr *Spreadsheet) WriteTo(w io.Writer) error {
-	if len(spr.partFiles) == 0 {
-		return fmt.Errorf("data not found")
+	if spr == nil || spr.wb == nil {
+		return fmt.Errorf("malformed spreadsheet")
 	}
 
 	if len(spr.wb.wsMap) == 0 {
@@ -86,9 +84,20 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 }
 
 func (spr *Spreadsheet) Close() error {
-	if spr.zr != nil {
+	if spr != nil && spr.zr != nil {
 		return spr.zr.Close()
 	}
 
 	return nil
+}
+
+func (spr *Spreadsheet) addPartFile(filePath string, xo types.Element) *partFile {
+	pf := &partFile{xo: xo, status: addedFile, path: filePath}
+	spr.partFiles = append(spr.partFiles, pf)
+	spr.partFileMap[filePath] = pf
+	return pf
+}
+
+func (spr *Spreadsheet) getPartFile(filePath string) *partFile {
+	return spr.partFileMap[filePath]
 }

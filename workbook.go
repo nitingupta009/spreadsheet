@@ -7,11 +7,11 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
-type workbook struct {
+type Workbook struct {
 	spr               *Spreadsheet
 	xo                *types.Workbook
 	rels              *relationships
-	wsMap             map[string]*worksheet
+	wsMap             map[string]*Worksheet
 	maxSheetId        int
 	maxSheetPathIndex int
 }
@@ -25,10 +25,11 @@ const (
 )
 
 func (spr *Spreadsheet) newWorkbook() {
-	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}}
+	wb := &Workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*Worksheet{}}
 	wb.xo.SetNameSpace(wbNameSpace)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
+	wb.xo.SetSheets(&types.WorkbookSheets{})
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
@@ -63,9 +64,13 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	defer zfr.Close()
 
-	wb := &workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*worksheet{}}
+	wb := &Workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*Worksheet{}}
 	if err := xml.NewReader(zfr).Read(wb.xo); err != nil {
 		return err
+	}
+
+	if wb.xo.Sheets() == nil {
+		wb.xo.SetSheets(&types.WorkbookSheets{})
 	}
 
 	rels, err := spr.readRels(wbPath)
@@ -89,20 +94,16 @@ func (spr *Spreadsheet) readWorkbook() error {
 	return nil
 }
 
-func (wb *workbook) readWorksheets() error {
+func (wb *Workbook) readWorksheets() error {
 	sheets := wb.xo.Sheets()
-	if sheets == nil {
-		return nil
-	}
-
-	for i, sheet := range sheets.Sheets() {
+	for _, sheet := range sheets.Sheets() {
 		rId := sheet.GetId(wb.rels.xo.NameSpace())
 		wsPath := wb.rels.getTargetForId(rId)
 		if wsPath == "" {
 			continue
 		}
 
-		if err := wb.readWorksheet(sheet.GetName(), wsPath, i); err != nil {
+		if err := wb.readWorksheet(sheet, wsPath); err != nil {
 			return err
 		}
 
@@ -124,12 +125,33 @@ func (wb *workbook) readWorksheets() error {
 	return nil
 }
 
-func (wb *workbook) nextSheetId() int {
+func (wb *Workbook) AddWorksheet(name string) (*Worksheet, error) {
+	if wb == nil || wb.spr == nil {
+		return nil, fmt.Errorf("malformed spreadsheet")
+	}
+
+	if ws, ok := wb.wsMap[name]; ok {
+		return ws, fmt.Errorf("worksheet '%s' already exists", name)
+	}
+
+	wb.newWorksheet(name)
+	return wb.wsMap[name], nil
+}
+
+func (wb *Workbook) Worksheet(name string) *Worksheet {
+	if wb == nil {
+		return nil
+	}
+
+	return wb.wsMap[name]
+}
+
+func (wb *Workbook) nextSheetId() int {
 	wb.maxSheetId += 1
 	return wb.maxSheetId
 }
 
-func (wb *workbook) nextSheetPath() string {
+func (wb *Workbook) nextSheetPath() string {
 	wb.maxSheetPathIndex += 1
 	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
 }

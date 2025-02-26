@@ -7,11 +7,12 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
-type worksheet struct {
-	wb         *workbook
-	xo         *types.Worksheet
-	rels       *relationships
-	sheetIndex int
+type Worksheet struct {
+	wb    *Workbook
+	xo    *types.Worksheet
+	rels  *relationships
+	sheet *types.WorkbookSheetsSheet
+	pf    *partFile
 }
 
 const (
@@ -22,10 +23,11 @@ const (
 	wsRelTypeSuffix     = "/relationships/worksheet"
 )
 
-func (wb *workbook) newWorksheet(name string) {
-	ws := &worksheet{wb: wb, xo: &types.Worksheet{}}
+func (wb *Workbook) newWorksheet(name string) {
+	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}}
 	ws.xo.SetNameSpace(wb.xo.NameSpace())
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
+	ws.xo.SetSheetData(&types.WorksheetSheetData{})
 	wb.wsMap[name] = ws
 
 	relType := wb.rels.getTypeWithSuffix(wsRelTypeSuffix)
@@ -35,18 +37,11 @@ func (wb *workbook) newWorksheet(name string) {
 
 	wsPath := wb.nextSheetPath()
 	rId := wb.rels.add(relType, wsPath, false)
-	sheets := wb.xo.Sheets()
-	if sheets == nil {
-		sheets = &types.WorkbookSheets{}
-		wb.xo.SetSheets(sheets)
-	}
-
-	sheet := &types.WorkbookSheetsSheet{}
-	sheet.SetName(name)
-	sheet.SetSheetId(fmt.Sprintf("%d", wb.nextSheetId()))
-	sheet.SetId(wb.rels.xo.NameSpace(), rId)
-	sheets.AddSheet(sheet)
-	ws.sheetIndex = len(sheets.Sheets()) - 1
+	ws.sheet = &types.WorkbookSheetsSheet{}
+	ws.sheet.SetName(name)
+	ws.sheet.SetSheetId(fmt.Sprintf("%d", wb.nextSheetId()))
+	ws.sheet.SetId(wb.rels.xo.NameSpace(), rId)
+	wb.xo.Sheets().AddSheet(ws.sheet)
 
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {
@@ -54,17 +49,17 @@ func (wb *workbook) newWorksheet(name string) {
 	}
 
 	wb.spr.cTypes.setOverride(wsPath, cType, false)
-	wb.spr.addPartFile(wsPath, ws.xo)
+	ws.pf = wb.spr.addPartFile(wsPath, ws.xo)
 }
 
-func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
+func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath string) error {
 	pf := wb.spr.getPartFile(wsPath)
 	if pf == nil {
 		return fmt.Errorf("'%s' not found", wsPath)
 	}
 
 	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for worksheet")
+		return fmt.Errorf("missing underlying object for worksheet '%s'", wsPath)
 	}
 
 	zfr, err := pf.zf.Open()
@@ -74,9 +69,13 @@ func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
 
 	defer zfr.Close()
 
-	ws := &worksheet{wb: wb, xo: &types.Worksheet{}, sheetIndex: sheetIndex}
+	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}, sheet: sheet, pf: pf}
 	if err := xml.NewReader(zfr).Read(ws.xo); err != nil {
 		return err
+	}
+
+	if ws.xo.SheetData() == nil {
+		ws.xo.SetSheetData(&types.WorksheetSheetData{})
 	}
 
 	rels, err := wb.spr.readRels(wsPath)
@@ -85,7 +84,7 @@ func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
 	}
 
 	ws.rels = rels
-	wb.wsMap[name] = ws
+	wb.wsMap[sheet.GetName()] = ws
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {
 		cType = wsContentType
@@ -95,4 +94,12 @@ func (wb *workbook) readWorksheet(name, wsPath string, sheetIndex int) error {
 	pf.xo = ws.xo
 	pf.path = wsPath
 	return nil
+}
+
+func (ws *Worksheet) Name() string {
+	if ws == nil || ws.sheet == nil {
+		return ""
+	}
+
+	return ws.sheet.GetName()
 }

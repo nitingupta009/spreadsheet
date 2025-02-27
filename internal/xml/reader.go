@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
@@ -11,6 +12,11 @@ import (
 type Reader struct {
 	dec      *xml.Decoder
 	charData string
+}
+
+type RowReadResult struct {
+	Row *types.Row
+	Err error
 }
 
 func NewReader(r io.Reader) *Reader {
@@ -38,6 +44,101 @@ func (xr *Reader) Read(elem types.Element) error {
 
 		if err := xr.dec.Skip(); err != nil {
 			return err
+		}
+	}
+}
+
+func (xr *Reader) StreamRows() <-chan *RowReadResult {
+	ch := make(chan *RowReadResult)
+	go xr.streamRows(ch)
+	return ch
+}
+
+func (xr *Reader) streamRows(ch chan<- *RowReadResult) {
+	defer close(ch)
+
+	if xr.dec == nil {
+		ch <- &RowReadResult{Err: fmt.Errorf("malformed reader")}
+		return
+	}
+
+	xr.readWorksheetElem(ch)
+}
+
+func (xr *Reader) readWorksheetElem(ch chan<- *RowReadResult) {
+	for {
+		startElem, err := xr.next()
+		if err == io.EOF {
+			return
+		}
+
+		if err != nil {
+			ch <- &RowReadResult{Err: err}
+			return
+		}
+
+		if startElem.Name.Local == types.WorksheetTagName {
+			xr.readSheetDataElem(ch)
+			return
+		}
+
+		if err := xr.dec.Skip(); err != nil {
+			ch <- &RowReadResult{Err: err}
+			return
+		}
+	}
+}
+
+func (xr *Reader) readSheetDataElem(ch chan<- *RowReadResult) {
+	for {
+		startElem, err := xr.next()
+		if err == io.EOF {
+			return
+		}
+
+		if err != nil {
+			ch <- &RowReadResult{Err: err}
+			return
+		}
+
+		if startElem.Name.Local == types.WorksheetSheetDataTagName {
+			xr.readRowElems(ch)
+			return
+		}
+
+		if err := xr.dec.Skip(); err != nil {
+			ch <- &RowReadResult{Err: err}
+			return
+		}
+	}
+}
+
+func (xr *Reader) readRowElems(ch chan<- *RowReadResult) {
+	for {
+		startElem, err := xr.next()
+		if err == io.EOF {
+			return
+		}
+
+		if err != nil {
+			ch <- &RowReadResult{Err: err}
+			return
+		}
+
+		if startElem.Name.Local == types.RowTagName {
+			rowElem := &types.Row{}
+			if err := xr.readElem(rowElem, startElem); err != nil {
+				ch <- &RowReadResult{Err: err}
+				return
+			}
+
+			ch <- &RowReadResult{Row: rowElem}
+			continue
+		}
+
+		if err := xr.dec.Skip(); err != nil {
+			ch <- &RowReadResult{Err: err}
+			return
 		}
 	}
 }
@@ -92,7 +193,7 @@ func (xr *Reader) next() (*xml.StartElement, error) {
 		case xml.EndElement:
 			return nil, io.EOF
 		case xml.CharData:
-			xr.charData = string(elem)
+			xr.charData = strings.TrimSpace(string(elem))
 		}
 	}
 }

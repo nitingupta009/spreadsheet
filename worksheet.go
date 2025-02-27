@@ -15,6 +15,11 @@ type Worksheet struct {
 	pf    *partFile
 }
 
+type StreamRowResult struct {
+	Row *Row
+	Err error
+}
+
 const (
 	wsPathFormat        = "xl/worksheets/sheet%d.xml"
 	wsContentType       = "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"
@@ -102,4 +107,44 @@ func (ws *Worksheet) Name() string {
 	}
 
 	return ws.sheet.GetName()
+}
+
+func (ws *Worksheet) StreamRows() <-chan *StreamRowResult {
+	ch := make(chan *StreamRowResult)
+	go ws.streamRows(ch)
+	return ch
+}
+
+func (ws *Worksheet) streamRows(ch chan<- *StreamRowResult) {
+	defer close(ch)
+
+	if ws.pf == nil || ws.pf.zf == nil {
+		ch <- &StreamRowResult{Err: fmt.Errorf("missing underlying object for worksheet")}
+		return
+	}
+
+	zfr, err := ws.pf.zf.Open()
+	if err != nil {
+		ch <- &StreamRowResult{Err: err}
+		return
+	}
+
+	defer zfr.Close()
+
+	lastRowNum := 0
+	for readResult := range xml.NewReader(zfr).StreamRows() {
+		if err := readResult.Err; err != nil {
+			ch <- &StreamRowResult{Err: err}
+			return
+		}
+
+		row := &Row{ws: ws, xo: readResult.Row}
+		currRowNum := row.Number()
+		for rowNum := lastRowNum + 1; rowNum < currRowNum; rowNum++ {
+			ch <- &StreamRowResult{Row: ws.newRow(rowNum)}
+		}
+
+		ch <- &StreamRowResult{Row: row}
+		lastRowNum = currRowNum
+	}
 }

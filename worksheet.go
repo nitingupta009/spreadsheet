@@ -118,21 +118,24 @@ func (ws *Worksheet) StreamRows() <-chan *StreamRowResult {
 func (ws *Worksheet) streamRows(ch chan<- *StreamRowResult) {
 	defer close(ch)
 
-	if ws.pf == nil || ws.pf.zf == nil {
-		ch <- &StreamRowResult{Err: fmt.Errorf("missing underlying object for worksheet")}
+	if ws.pf == nil {
 		return
 	}
 
-	zfr, err := ws.pf.zf.Open()
+	r, err := ws.pf.open()
 	if err != nil {
 		ch <- &StreamRowResult{Err: err}
 		return
 	}
 
-	defer zfr.Close()
+	if r == nil {
+		return
+	}
+
+	defer r.Close()
 
 	lastRowNum := 0
-	for readResult := range xml.NewReader(zfr).StreamRows() {
+	for readResult := range xml.NewReader(r).StreamRows() {
 		if err := readResult.Err; err != nil {
 			ch <- &StreamRowResult{Err: err}
 			return
@@ -147,4 +150,8 @@ func (ws *Worksheet) streamRows(ch chan<- *StreamRowResult) {
 		ch <- &StreamRowResult{Row: row}
 		lastRowNum = currRowNum
 	}
+}
+
+func (ws *Worksheet) SetRows(rows []*Row) error {
+	return nil
 }

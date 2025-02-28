@@ -3,16 +3,19 @@ package spreadsheet
 import (
 	"archive/zip"
 	"fmt"
+	"io"
+	"os"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
 type partFile struct {
-	zf     *zip.File
-	xo     types.Element
-	status partFileStatus
-	path   string
+	zf      *zip.File
+	xo      types.Element
+	status  partFileStatus
+	path    string
+	tmpPath string
 }
 
 type partFileStatus int
@@ -23,22 +26,53 @@ const (
 	deletedFile
 )
 
-func (pf *partFile) WriteTo(zw *zip.Writer) error {
+func (pf *partFile) open() (io.ReadCloser, error) {
+	if pf.tmpPath != "" {
+		return os.Open(pf.tmpPath)
+	}
+
+	if pf.zf != nil {
+		return pf.zf.Open()
+	}
+
+	return nil, nil
+}
+
+func (pf *partFile) writeTo(zw *zip.Writer) error {
+	if pf.status == deletedFile {
+		return nil
+	}
+
+	if pf.tmpPath != "" {
+		r, err := os.Open(pf.tmpPath)
+		if err != nil {
+			return err
+		}
+
+		defer r.Close()
+
+		w, err := zw.Create(pf.path)
+		if err != nil {
+			return err
+		}
+
+		_, err = io.Copy(w, r)
+		return err
+	}
+
 	switch pf.status {
 	case existingFile:
 		return pf.edit(zw)
 	case addedFile:
 		return pf.write(zw)
-	case deletedFile:
-		return nil
 	default:
-		return fmt.Errorf("unsupported part file status '%d' found", pf.status)
+		return fmt.Errorf("unexpected error for part file '%s'", pf.path)
 	}
 }
 
 func (pf *partFile) edit(zw *zip.Writer) error {
 	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for part file")
+		return fmt.Errorf("missing underlying object for part file '%s'", pf.path)
 	}
 
 	if pf.xo == nil {

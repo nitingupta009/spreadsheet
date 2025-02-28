@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/nitingupta009/spreadsheet/internal/tmpfile"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -16,10 +17,11 @@ type Spreadsheet struct {
 	cTypes      *contentTypes
 	rels        *relationships
 	wb          *Workbook
+	tmpManager  *tmpfile.Manager
 }
 
 func New() *Spreadsheet {
-	spr := &Spreadsheet{partFileMap: map[string]*partFile{}}
+	spr := &Spreadsheet{partFileMap: map[string]*partFile{}, tmpManager: tmpfile.NewManager()}
 	spr.newContentTypes()
 	spr.newPkgRels()
 	spr.newWorkbook()
@@ -32,7 +34,7 @@ func Open(filePath string) (*Spreadsheet, error) {
 		return nil, err
 	}
 
-	spr := &Spreadsheet{path: filePath, zr: zr}
+	spr := &Spreadsheet{path: filePath, zr: zr, tmpManager: tmpfile.NewManager()}
 	spr.partFiles = make([]*partFile, len(zr.File))
 	spr.partFileMap = make(map[string]*partFile, len(zr.File))
 	for i, zf := range zr.File {
@@ -75,7 +77,7 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 
 	zw := zip.NewWriter(w)
 	for _, pf := range spr.partFiles {
-		if err := pf.WriteTo(zw); err != nil {
+		if err := pf.writeTo(zw); err != nil {
 			return err
 		}
 	}
@@ -84,7 +86,12 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 }
 
 func (spr *Spreadsheet) Close() error {
-	if spr != nil && spr.zr != nil {
+	if spr == nil {
+		return nil
+	}
+
+	spr.tmpManager.CleanAll()
+	if spr.zr != nil {
 		return spr.zr.Close()
 	}
 

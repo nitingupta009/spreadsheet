@@ -17,28 +17,19 @@ func TestWriterWrite(t *testing.T) {
 	elem.SetNameSpaceAttribute(defaultNS)
 	elem.SetAttribute(xml.Name{Space: "xmlns", Local: "r"}, prefixNS)
 
-	item1 := &types.TestItem1{}
-	item1.SetNameSpace(defaultNS)
+	item1 := elem.NewItem1()
 	item1.SetAttribute(xml.Name{Local: "attr0"}, "Attribute0")
 	item1.SetAttr1("Attribute1")
 	item1.SetAttr3(prefixNS, "Attribute3")
-	elem.SetItem1(item1)
 
-	subItem1 := &types.TestItem1SubItem{}
-	subItem1.SetNameSpace(defaultNS)
+	subItem1 := item1.NewSubItem()
 	subItem1.SetCharData("Text 1")
-	item1.AddSubItem(subItem1)
-
-	subItem2 := &types.TestItem1SubItem{}
-	subItem2.SetNameSpace(defaultNS)
+	subItem2 := item1.NewSubItem()
 	subItem2.SetCharData("Text 2")
-	item1.AddSubItem(subItem2)
 
-	item2 := &types.TestItem2{}
-	item2.SetNameSpace(defaultNS)
+	item2 := elem.NewItem2()
 	item2.SetAttr4("Attribute4")
 	item2.SetAttr5("Value3")
-	elem.SetItem2(item2)
 
 	buf := &bytes.Buffer{}
 	err := NewWriter(buf).Write(elem)

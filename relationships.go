@@ -114,8 +114,7 @@ func (rels *relationships) add(rType, target string, targetMode bool) string {
 	id := rels.nextId()
 	target = rels.getRelativeTarget(target)
 
-	rel := &types.RelationshipsRelationship{}
-	rel.SetNameSpace(rels.xo.NameSpace())
+	rel := rels.xo.NewRelationship()
 	rel.SetId(id)
 	rel.SetType(rType)
 	rel.SetTarget(target)
@@ -123,7 +122,6 @@ func (rels *relationships) add(rType, target string, targetMode bool) string {
 		rel.SetTargetMode(types.RelationshipsRelationshipTargetModeExternal)
 	}
 
-	rels.xo.AddRelationship(rel)
 	return id
 }
 

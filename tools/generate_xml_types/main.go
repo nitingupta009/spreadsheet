@@ -295,25 +295,30 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "")
 	writeLine(w, "func (xo *%s) StreamChildren() <-chan Element {", name)
 	writeLine(w, "\tch := make(chan Element)")
-	writeLine(w, "\tgo func() {")
-	for _, child := range elem.Children {
-		lowerName := lowerName(child)
-		if child.Multiple {
-			writeLine(w, "\t\tfor _, cxo := range xo.%ss {", lowerName)
-			writeLine(w, "\t\t\tch <- cxo")
-			writeLine(w, "\t\t}")
-		} else {
-			writeLine(w, "\t\tif xo.%s != nil {", lowerName)
-			writeLine(w, "\t\t\tch <- xo.%s", lowerName)
-			writeLine(w, "\t\t}")
+	if len(elem.Children) > 0 {
+		writeLine(w, "\tgo func() {")
+		for _, child := range elem.Children {
+			lowerName := lowerName(child)
+			if child.Multiple {
+				writeLine(w, "\t\tfor _, cxo := range xo.%ss {", lowerName)
+				writeLine(w, "\t\t\tch <- cxo")
+				writeLine(w, "\t\t}")
+			} else {
+				writeLine(w, "\t\tif xo.%s != nil {", lowerName)
+				writeLine(w, "\t\t\tch <- xo.%s", lowerName)
+				writeLine(w, "\t\t}")
+			}
+
+			writeLine(w, "")
 		}
 
+		writeLine(w, "\t\tclose(ch)")
+		writeLine(w, "\t}()")
 		writeLine(w, "")
+	} else {
+		writeLine(w, "\tclose(ch)")
 	}
 
-	writeLine(w, "\t\tclose(ch)")
-	writeLine(w, "\t}()")
-	writeLine(w, "")
 	writeLine(w, "\treturn ch")
 	writeLine(w, "}")
 
@@ -360,28 +365,33 @@ func writeMethods(w io.Writer, name string, elem *element) {
 
 	writeLine(w, "")
 	writeLine(w, "func (xo *%s) NewChild(name xml.Name) Element {", name)
-	writeLine(w, "\tswitch name {")
-	for _, child := range elem.Children {
-		titleName := capitalName(child)
-		lowerName := lowerName(child)
-		if !child.Shared {
-			titleName = fmt.Sprintf("%s%s", name, titleName)
+	if len(elem.Children) > 0 {
+		writeLine(w, "\tswitch name {")
+		for _, child := range elem.Children {
+			titleName := capitalName(child)
+			lowerName := lowerName(child)
+			if !child.Shared {
+				titleName = fmt.Sprintf("%s%s", name, titleName)
+			}
+
+			writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %sTagName}:", titleName)
+			writeLine(w, "\t\tcxo := &%s{}", titleName)
+			if child.Multiple {
+				writeLine(w, "\t\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
+			} else {
+				writeLine(w, "\t\txo.%s = cxo", lowerName)
+			}
+
+			writeLine(w, "\t\treturn cxo")
 		}
 
-		writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %sTagName}:", titleName)
-		writeLine(w, "\t\tcxo := &%s{}", titleName)
-		if child.Multiple {
-			writeLine(w, "\t\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
-		} else {
-			writeLine(w, "\t\txo.%s = cxo", lowerName)
-		}
-
-		writeLine(w, "\t\treturn cxo")
+		writeLine(w, "\tdefault:")
+		writeLine(w, "\t\treturn nil")
+		writeLine(w, "\t}")
+	} else {
+		writeLine(w, "\treturn nil")
 	}
 
-	writeLine(w, "\tdefault:")
-	writeLine(w, "\t\treturn nil")
-	writeLine(w, "\t}")
 	writeLine(w, "}")
 
 	for _, child := range elem.Children {
@@ -397,22 +407,23 @@ func writeMethods(w io.Writer, name string, elem *element) {
 			writeLine(w, "func (xo *%s) %ss() []*%s {", name, titleName, typeName)
 			writeLine(w, "\treturn xo.%ss", lowerName)
 			writeLine(w, "}")
-
-			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Add%s(cxo *%s) {", name, titleName, typeName)
-			writeLine(w, "\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
-			writeLine(w, "}")
 		} else {
 			writeLine(w, "")
 			writeLine(w, "func (xo *%s) %s() *%s {", name, titleName, typeName)
 			writeLine(w, "\treturn xo.%s", lowerName)
 			writeLine(w, "}")
-
-			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Set%s(cxo *%s) {", name, titleName, typeName)
-			writeLine(w, "\txo.%s = cxo", lowerName)
-			writeLine(w, "}")
 		}
+
+		writeLine(w, "")
+		writeLine(w, "func (xo *%s) New%s() *%s {", name, titleName, typeName)
+		writeLine(w, "\tcxo := &%s{nameSpace: xo.nameSpace}", typeName)
+		if child.Multiple {
+			writeLine(w, "\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
+		} else {
+			writeLine(w, "\txo.%s = cxo", lowerName)
+		}
+		writeLine(w, "\treturn cxo")
+		writeLine(w, "}")
 	}
 
 	for _, child := range elem.Children {

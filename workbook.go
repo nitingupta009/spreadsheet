@@ -29,7 +29,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	wb.xo.SetNameSpace(wbNameSpace)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
-	wb.xo.SetSheets(&types.WorkbookSheets{})
+	wb.xo.NewSheets()
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
@@ -70,7 +70,7 @@ func (spr *Spreadsheet) readWorkbook() error {
 	}
 
 	if wb.xo.Sheets() == nil {
-		wb.xo.SetSheets(&types.WorkbookSheets{})
+		wb.xo.NewSheets()
 	}
 
 	rels, err := spr.readRels(wbPath)

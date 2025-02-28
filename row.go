@@ -13,6 +13,7 @@ type Row struct {
 
 func (ws *Worksheet) newRow(rowNum int) *Row {
 	row := &Row{ws: ws, xo: &types.Row{}}
+	row.xo.SetNameSpace(ws.xo.NameSpace())
 	row.xo.SetR(fmt.Sprintf("%d", rowNum))
 	return row
 }

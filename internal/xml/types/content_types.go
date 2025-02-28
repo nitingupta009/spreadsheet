@@ -159,16 +159,20 @@ func (xo *ContentTypes) Defaults() []*ContentTypesDefault {
 	return xo.defaults
 }
 
-func (xo *ContentTypes) AddDefault(cxo *ContentTypesDefault) {
+func (xo *ContentTypes) NewDefault() *ContentTypesDefault {
+	cxo := &ContentTypesDefault{nameSpace: xo.nameSpace}
 	xo.defaults = append(xo.defaults, cxo)
+	return cxo
 }
 
 func (xo *ContentTypes) Overrides() []*ContentTypesOverride {
 	return xo.overrides
 }
 
-func (xo *ContentTypes) AddOverride(cxo *ContentTypesOverride) {
+func (xo *ContentTypes) NewOverride() *ContentTypesOverride {
+	cxo := &ContentTypesOverride{nameSpace: xo.nameSpace}
 	xo.overrides = append(xo.overrides, cxo)
+	return cxo
 }
 
 func (xo *ContentTypesDefault) Name() string {
@@ -258,10 +262,7 @@ func (xo *ContentTypesDefault) HasChildren() bool {
 
 func (xo *ContentTypesDefault) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -270,10 +271,7 @@ func (xo *ContentTypesDefault) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *ContentTypesDefault) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *ContentTypesOverride) Name() string {
@@ -363,10 +361,7 @@ func (xo *ContentTypesOverride) HasChildren() bool {
 
 func (xo *ContentTypesOverride) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -375,8 +370,5 @@ func (xo *ContentTypesOverride) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *ContentTypesOverride) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }

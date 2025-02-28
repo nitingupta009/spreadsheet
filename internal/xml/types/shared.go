@@ -244,10 +244,7 @@ func (xo *PlainText) HasChildren() bool {
 
 func (xo *PlainText) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -256,10 +253,7 @@ func (xo *PlainText) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *PlainText) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichText) Name() string {
@@ -390,16 +384,20 @@ func (xo *RichText) RPr() *RichTextRPr {
 	return xo.rPr
 }
 
-func (xo *RichText) SetRPr(cxo *RichTextRPr) {
+func (xo *RichText) NewRPr() *RichTextRPr {
+	cxo := &RichTextRPr{nameSpace: xo.nameSpace}
 	xo.rPr = cxo
+	return cxo
 }
 
 func (xo *RichText) PlainText() *PlainText {
 	return xo.plainText
 }
 
-func (xo *RichText) SetPlainText(cxo *PlainText) {
+func (xo *RichText) NewPlainText() *PlainText {
+	cxo := &PlainText{nameSpace: xo.nameSpace}
 	xo.plainText = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Name() string {
@@ -777,120 +775,150 @@ func (xo *RichTextRPr) RFont() *RichTextRPrRFont {
 	return xo.rFont
 }
 
-func (xo *RichTextRPr) SetRFont(cxo *RichTextRPrRFont) {
+func (xo *RichTextRPr) NewRFont() *RichTextRPrRFont {
+	cxo := &RichTextRPrRFont{nameSpace: xo.nameSpace}
 	xo.rFont = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Charset() *RichTextRPrCharset {
 	return xo.charset
 }
 
-func (xo *RichTextRPr) SetCharset(cxo *RichTextRPrCharset) {
+func (xo *RichTextRPr) NewCharset() *RichTextRPrCharset {
+	cxo := &RichTextRPrCharset{nameSpace: xo.nameSpace}
 	xo.charset = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Family() *RichTextRPrFamily {
 	return xo.family
 }
 
-func (xo *RichTextRPr) SetFamily(cxo *RichTextRPrFamily) {
+func (xo *RichTextRPr) NewFamily() *RichTextRPrFamily {
+	cxo := &RichTextRPrFamily{nameSpace: xo.nameSpace}
 	xo.family = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) B() *RichTextRPrB {
 	return xo.b
 }
 
-func (xo *RichTextRPr) SetB(cxo *RichTextRPrB) {
+func (xo *RichTextRPr) NewB() *RichTextRPrB {
+	cxo := &RichTextRPrB{nameSpace: xo.nameSpace}
 	xo.b = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) I() *RichTextRPrI {
 	return xo.i
 }
 
-func (xo *RichTextRPr) SetI(cxo *RichTextRPrI) {
+func (xo *RichTextRPr) NewI() *RichTextRPrI {
+	cxo := &RichTextRPrI{nameSpace: xo.nameSpace}
 	xo.i = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Strike() *RichTextRPrStrike {
 	return xo.strike
 }
 
-func (xo *RichTextRPr) SetStrike(cxo *RichTextRPrStrike) {
+func (xo *RichTextRPr) NewStrike() *RichTextRPrStrike {
+	cxo := &RichTextRPrStrike{nameSpace: xo.nameSpace}
 	xo.strike = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Outline() *RichTextRPrOutline {
 	return xo.outline
 }
 
-func (xo *RichTextRPr) SetOutline(cxo *RichTextRPrOutline) {
+func (xo *RichTextRPr) NewOutline() *RichTextRPrOutline {
+	cxo := &RichTextRPrOutline{nameSpace: xo.nameSpace}
 	xo.outline = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Shadow() *RichTextRPrShadow {
 	return xo.shadow
 }
 
-func (xo *RichTextRPr) SetShadow(cxo *RichTextRPrShadow) {
+func (xo *RichTextRPr) NewShadow() *RichTextRPrShadow {
+	cxo := &RichTextRPrShadow{nameSpace: xo.nameSpace}
 	xo.shadow = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Condense() *RichTextRPrCondense {
 	return xo.condense
 }
 
-func (xo *RichTextRPr) SetCondense(cxo *RichTextRPrCondense) {
+func (xo *RichTextRPr) NewCondense() *RichTextRPrCondense {
+	cxo := &RichTextRPrCondense{nameSpace: xo.nameSpace}
 	xo.condense = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Extend() *RichTextRPrExtend {
 	return xo.extend
 }
 
-func (xo *RichTextRPr) SetExtend(cxo *RichTextRPrExtend) {
+func (xo *RichTextRPr) NewExtend() *RichTextRPrExtend {
+	cxo := &RichTextRPrExtend{nameSpace: xo.nameSpace}
 	xo.extend = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Color() *RichTextRPrColor {
 	return xo.color
 }
 
-func (xo *RichTextRPr) SetColor(cxo *RichTextRPrColor) {
+func (xo *RichTextRPr) NewColor() *RichTextRPrColor {
+	cxo := &RichTextRPrColor{nameSpace: xo.nameSpace}
 	xo.color = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Sz() *RichTextRPrSz {
 	return xo.sz
 }
 
-func (xo *RichTextRPr) SetSz(cxo *RichTextRPrSz) {
+func (xo *RichTextRPr) NewSz() *RichTextRPrSz {
+	cxo := &RichTextRPrSz{nameSpace: xo.nameSpace}
 	xo.sz = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) U() *RichTextRPrU {
 	return xo.u
 }
 
-func (xo *RichTextRPr) SetU(cxo *RichTextRPrU) {
+func (xo *RichTextRPr) NewU() *RichTextRPrU {
+	cxo := &RichTextRPrU{nameSpace: xo.nameSpace}
 	xo.u = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) VertAlign() *RichTextRPrVertAlign {
 	return xo.vertAlign
 }
 
-func (xo *RichTextRPr) SetVertAlign(cxo *RichTextRPrVertAlign) {
+func (xo *RichTextRPr) NewVertAlign() *RichTextRPrVertAlign {
+	cxo := &RichTextRPrVertAlign{nameSpace: xo.nameSpace}
 	xo.vertAlign = cxo
+	return cxo
 }
 
 func (xo *RichTextRPr) Scheme() *RichTextRPrScheme {
 	return xo.scheme
 }
 
-func (xo *RichTextRPr) SetScheme(cxo *RichTextRPrScheme) {
+func (xo *RichTextRPr) NewScheme() *RichTextRPrScheme {
+	cxo := &RichTextRPrScheme{nameSpace: xo.nameSpace}
 	xo.scheme = cxo
+	return cxo
 }
 
 func (xo *RichTextRPrRFont) Name() string {
@@ -970,10 +998,7 @@ func (xo *RichTextRPrRFont) HasChildren() bool {
 
 func (xo *RichTextRPrRFont) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -982,10 +1007,7 @@ func (xo *RichTextRPrRFont) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrRFont) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrCharset) Name() string {
@@ -1065,10 +1087,7 @@ func (xo *RichTextRPrCharset) HasChildren() bool {
 
 func (xo *RichTextRPrCharset) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1077,10 +1096,7 @@ func (xo *RichTextRPrCharset) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrCharset) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrFamily) Name() string {
@@ -1160,10 +1176,7 @@ func (xo *RichTextRPrFamily) HasChildren() bool {
 
 func (xo *RichTextRPrFamily) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1172,10 +1185,7 @@ func (xo *RichTextRPrFamily) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrFamily) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrB) Name() string {
@@ -1255,10 +1265,7 @@ func (xo *RichTextRPrB) HasChildren() bool {
 
 func (xo *RichTextRPrB) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1267,10 +1274,7 @@ func (xo *RichTextRPrB) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrB) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrI) Name() string {
@@ -1350,10 +1354,7 @@ func (xo *RichTextRPrI) HasChildren() bool {
 
 func (xo *RichTextRPrI) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1362,10 +1363,7 @@ func (xo *RichTextRPrI) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrI) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrStrike) Name() string {
@@ -1445,10 +1443,7 @@ func (xo *RichTextRPrStrike) HasChildren() bool {
 
 func (xo *RichTextRPrStrike) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1457,10 +1452,7 @@ func (xo *RichTextRPrStrike) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrStrike) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrOutline) Name() string {
@@ -1540,10 +1532,7 @@ func (xo *RichTextRPrOutline) HasChildren() bool {
 
 func (xo *RichTextRPrOutline) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1552,10 +1541,7 @@ func (xo *RichTextRPrOutline) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrOutline) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrShadow) Name() string {
@@ -1635,10 +1621,7 @@ func (xo *RichTextRPrShadow) HasChildren() bool {
 
 func (xo *RichTextRPrShadow) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1647,10 +1630,7 @@ func (xo *RichTextRPrShadow) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrShadow) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrCondense) Name() string {
@@ -1730,10 +1710,7 @@ func (xo *RichTextRPrCondense) HasChildren() bool {
 
 func (xo *RichTextRPrCondense) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1742,10 +1719,7 @@ func (xo *RichTextRPrCondense) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrCondense) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrExtend) Name() string {
@@ -1825,10 +1799,7 @@ func (xo *RichTextRPrExtend) HasChildren() bool {
 
 func (xo *RichTextRPrExtend) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1837,10 +1808,7 @@ func (xo *RichTextRPrExtend) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrExtend) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrColor) Name() string {
@@ -1960,10 +1928,7 @@ func (xo *RichTextRPrColor) HasChildren() bool {
 
 func (xo *RichTextRPrColor) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1972,10 +1937,7 @@ func (xo *RichTextRPrColor) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrColor) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrSz) Name() string {
@@ -2055,10 +2017,7 @@ func (xo *RichTextRPrSz) HasChildren() bool {
 
 func (xo *RichTextRPrSz) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -2067,10 +2026,7 @@ func (xo *RichTextRPrSz) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrSz) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrU) Name() string {
@@ -2150,10 +2106,7 @@ func (xo *RichTextRPrU) HasChildren() bool {
 
 func (xo *RichTextRPrU) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -2162,10 +2115,7 @@ func (xo *RichTextRPrU) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrU) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrVertAlign) Name() string {
@@ -2245,10 +2195,7 @@ func (xo *RichTextRPrVertAlign) HasChildren() bool {
 
 func (xo *RichTextRPrVertAlign) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -2257,10 +2204,7 @@ func (xo *RichTextRPrVertAlign) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrVertAlign) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RichTextRPrScheme) Name() string {
@@ -2340,10 +2284,7 @@ func (xo *RichTextRPrScheme) HasChildren() bool {
 
 func (xo *RichTextRPrScheme) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -2352,10 +2293,7 @@ func (xo *RichTextRPrScheme) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RichTextRPrScheme) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RPh) Name() string {
@@ -2487,8 +2425,10 @@ func (xo *RPh) PlainText() *PlainText {
 	return xo.plainText
 }
 
-func (xo *RPh) SetPlainText(cxo *PlainText) {
+func (xo *RPh) NewPlainText() *PlainText {
+	cxo := &PlainText{nameSpace: xo.nameSpace}
 	xo.plainText = cxo
+	return cxo
 }
 
 func (xo *PhoneticPr) Name() string {
@@ -2588,10 +2528,7 @@ func (xo *PhoneticPr) HasChildren() bool {
 
 func (xo *PhoneticPr) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -2600,10 +2537,7 @@ func (xo *PhoneticPr) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *PhoneticPr) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *ExtLst) Name() string {
@@ -2673,10 +2607,7 @@ func (xo *ExtLst) HasChildren() bool {
 
 func (xo *ExtLst) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -2685,8 +2616,5 @@ func (xo *ExtLst) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *ExtLst) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }

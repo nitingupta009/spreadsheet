@@ -32,7 +32,7 @@ func (wb *Workbook) newWorksheet(name string) {
 	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}}
 	ws.xo.SetNameSpace(wb.xo.NameSpace())
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
-	ws.xo.SetSheetData(&types.WorksheetSheetData{})
+	ws.xo.NewSheetData()
 	wb.wsMap[name] = ws
 
 	relType := wb.rels.getTypeWithSuffix(wsRelTypeSuffix)
@@ -42,11 +42,10 @@ func (wb *Workbook) newWorksheet(name string) {
 
 	wsPath := wb.nextSheetPath()
 	rId := wb.rels.add(relType, wsPath, false)
-	ws.sheet = &types.WorkbookSheetsSheet{}
+	ws.sheet = wb.xo.Sheets().NewSheet()
 	ws.sheet.SetName(name)
 	ws.sheet.SetSheetId(fmt.Sprintf("%d", wb.nextSheetId()))
 	ws.sheet.SetId(wb.rels.xo.NameSpace(), rId)
-	wb.xo.Sheets().AddSheet(ws.sheet)
 
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {
@@ -80,7 +79,7 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 	}
 
 	if ws.xo.SheetData() == nil {
-		ws.xo.SetSheetData(&types.WorksheetSheetData{})
+		ws.xo.NewSheetData()
 	}
 
 	rels, err := wb.spr.readRels(wsPath)

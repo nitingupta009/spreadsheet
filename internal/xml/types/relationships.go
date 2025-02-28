@@ -135,8 +135,10 @@ func (xo *Relationships) Relationships() []*RelationshipsRelationship {
 	return xo.relationships
 }
 
-func (xo *Relationships) AddRelationship(cxo *RelationshipsRelationship) {
+func (xo *Relationships) NewRelationship() *RelationshipsRelationship {
+	cxo := &RelationshipsRelationship{nameSpace: xo.nameSpace}
 	xo.relationships = append(xo.relationships, cxo)
+	return cxo
 }
 
 func (xo *RelationshipsRelationship) Name() string {
@@ -246,10 +248,7 @@ func (xo *RelationshipsRelationship) HasChildren() bool {
 
 func (xo *RelationshipsRelationship) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -258,8 +257,5 @@ func (xo *RelationshipsRelationship) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RelationshipsRelationship) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }

@@ -262,24 +262,30 @@ func (xo *Worksheet) Dimension() *WorksheetDimension {
 	return xo.dimension
 }
 
-func (xo *Worksheet) SetDimension(cxo *WorksheetDimension) {
+func (xo *Worksheet) NewDimension() *WorksheetDimension {
+	cxo := &WorksheetDimension{nameSpace: xo.nameSpace}
 	xo.dimension = cxo
+	return cxo
 }
 
 func (xo *Worksheet) SheetData() *WorksheetSheetData {
 	return xo.sheetData
 }
 
-func (xo *Worksheet) SetSheetData(cxo *WorksheetSheetData) {
+func (xo *Worksheet) NewSheetData() *WorksheetSheetData {
+	cxo := &WorksheetSheetData{nameSpace: xo.nameSpace}
 	xo.sheetData = cxo
+	return cxo
 }
 
 func (xo *Worksheet) TableParts() *WorksheetTableParts {
 	return xo.tableParts
 }
 
-func (xo *Worksheet) SetTableParts(cxo *WorksheetTableParts) {
+func (xo *Worksheet) NewTableParts() *WorksheetTableParts {
+	cxo := &WorksheetTableParts{nameSpace: xo.nameSpace}
 	xo.tableParts = cxo
+	return cxo
 }
 
 func (xo *WorksheetDimension) Name() string {
@@ -359,10 +365,7 @@ func (xo *WorksheetDimension) HasChildren() bool {
 
 func (xo *WorksheetDimension) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -371,10 +374,7 @@ func (xo *WorksheetDimension) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *WorksheetDimension) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *WorksheetSheetData) Name() string {
@@ -444,10 +444,7 @@ func (xo *WorksheetSheetData) HasChildren() bool {
 
 func (xo *WorksheetSheetData) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -456,10 +453,7 @@ func (xo *WorksheetSheetData) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *WorksheetSheetData) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *WorksheetTableParts) Name() string {
@@ -581,8 +575,10 @@ func (xo *WorksheetTableParts) TableParts() []*WorksheetTablePartsTablePart {
 	return xo.tableParts
 }
 
-func (xo *WorksheetTableParts) AddTablePart(cxo *WorksheetTablePartsTablePart) {
+func (xo *WorksheetTableParts) NewTablePart() *WorksheetTablePartsTablePart {
+	cxo := &WorksheetTablePartsTablePart{nameSpace: xo.nameSpace}
 	xo.tableParts = append(xo.tableParts, cxo)
+	return cxo
 }
 
 func (xo *WorksheetTablePartsTablePart) Name() string {
@@ -662,10 +658,7 @@ func (xo *WorksheetTablePartsTablePart) HasChildren() bool {
 
 func (xo *WorksheetTablePartsTablePart) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -674,10 +667,7 @@ func (xo *WorksheetTablePartsTablePart) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *WorksheetTablePartsTablePart) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *Row) Name() string {
@@ -928,16 +918,20 @@ func (xo *Row) Cs() []*RowC {
 	return xo.cs
 }
 
-func (xo *Row) AddC(cxo *RowC) {
+func (xo *Row) NewC() *RowC {
+	cxo := &RowC{nameSpace: xo.nameSpace}
 	xo.cs = append(xo.cs, cxo)
+	return cxo
 }
 
 func (xo *Row) ExtLst() *ExtLst {
 	return xo.extLst
 }
 
-func (xo *Row) SetExtLst(cxo *ExtLst) {
+func (xo *Row) NewExtLst() *ExtLst {
+	cxo := &ExtLst{nameSpace: xo.nameSpace}
 	xo.extLst = cxo
+	return cxo
 }
 
 func (xo *RowC) Name() string {
@@ -1166,32 +1160,40 @@ func (xo *RowC) F() *RowCF {
 	return xo.f
 }
 
-func (xo *RowC) SetF(cxo *RowCF) {
+func (xo *RowC) NewF() *RowCF {
+	cxo := &RowCF{nameSpace: xo.nameSpace}
 	xo.f = cxo
+	return cxo
 }
 
 func (xo *RowC) V() *RowCV {
 	return xo.v
 }
 
-func (xo *RowC) SetV(cxo *RowCV) {
+func (xo *RowC) NewV() *RowCV {
+	cxo := &RowCV{nameSpace: xo.nameSpace}
 	xo.v = cxo
+	return cxo
 }
 
 func (xo *RowC) Is() *RowCIs {
 	return xo.is
 }
 
-func (xo *RowC) SetIs(cxo *RowCIs) {
+func (xo *RowC) NewIs() *RowCIs {
+	cxo := &RowCIs{nameSpace: xo.nameSpace}
 	xo.is = cxo
+	return cxo
 }
 
 func (xo *RowC) ExtLst() *ExtLst {
 	return xo.extLst
 }
 
-func (xo *RowC) SetExtLst(cxo *ExtLst) {
+func (xo *RowC) NewExtLst() *ExtLst {
+	cxo := &ExtLst{nameSpace: xo.nameSpace}
 	xo.extLst = cxo
+	return cxo
 }
 
 func (xo *RowCF) Name() string {
@@ -1381,10 +1383,7 @@ func (xo *RowCF) HasChildren() bool {
 
 func (xo *RowCF) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1393,10 +1392,7 @@ func (xo *RowCF) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RowCF) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RowCV) Name() string {
@@ -1467,10 +1463,7 @@ func (xo *RowCV) HasChildren() bool {
 
 func (xo *RowCV) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -1479,10 +1472,7 @@ func (xo *RowCV) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *RowCV) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *RowCIs) Name() string {
@@ -1651,30 +1641,38 @@ func (xo *RowCIs) PlainText() *PlainText {
 	return xo.plainText
 }
 
-func (xo *RowCIs) SetPlainText(cxo *PlainText) {
+func (xo *RowCIs) NewPlainText() *PlainText {
+	cxo := &PlainText{nameSpace: xo.nameSpace}
 	xo.plainText = cxo
+	return cxo
 }
 
 func (xo *RowCIs) RichTexts() []*RichText {
 	return xo.richTexts
 }
 
-func (xo *RowCIs) AddRichText(cxo *RichText) {
+func (xo *RowCIs) NewRichText() *RichText {
+	cxo := &RichText{nameSpace: xo.nameSpace}
 	xo.richTexts = append(xo.richTexts, cxo)
+	return cxo
 }
 
 func (xo *RowCIs) RPhs() []*RPh {
 	return xo.rPhs
 }
 
-func (xo *RowCIs) AddRPh(cxo *RPh) {
+func (xo *RowCIs) NewRPh() *RPh {
+	cxo := &RPh{nameSpace: xo.nameSpace}
 	xo.rPhs = append(xo.rPhs, cxo)
+	return cxo
 }
 
 func (xo *RowCIs) PhoneticPr() *PhoneticPr {
 	return xo.phoneticPr
 }
 
-func (xo *RowCIs) SetPhoneticPr(cxo *PhoneticPr) {
+func (xo *RowCIs) NewPhoneticPr() *PhoneticPr {
+	cxo := &PhoneticPr{nameSpace: xo.nameSpace}
 	xo.phoneticPr = cxo
+	return cxo
 }

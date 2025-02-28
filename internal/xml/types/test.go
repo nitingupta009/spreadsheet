@@ -171,16 +171,20 @@ func (xo *Test) Item1() *TestItem1 {
 	return xo.item1
 }
 
-func (xo *Test) SetItem1(cxo *TestItem1) {
+func (xo *Test) NewItem1() *TestItem1 {
+	cxo := &TestItem1{nameSpace: xo.nameSpace}
 	xo.item1 = cxo
+	return cxo
 }
 
 func (xo *Test) Item2() *TestItem2 {
 	return xo.item2
 }
 
-func (xo *Test) SetItem2(cxo *TestItem2) {
+func (xo *Test) NewItem2() *TestItem2 {
+	cxo := &TestItem2{nameSpace: xo.nameSpace}
 	xo.item2 = cxo
+	return cxo
 }
 
 func (xo *TestItem1) Name() string {
@@ -322,8 +326,10 @@ func (xo *TestItem1) SubItems() []*TestItem1SubItem {
 	return xo.subItems
 }
 
-func (xo *TestItem1) AddSubItem(cxo *TestItem1SubItem) {
+func (xo *TestItem1) NewSubItem() *TestItem1SubItem {
+	cxo := &TestItem1SubItem{nameSpace: xo.nameSpace}
 	xo.subItems = append(xo.subItems, cxo)
+	return cxo
 }
 
 func (xo *TestItem1SubItem) Name() string {
@@ -394,10 +400,7 @@ func (xo *TestItem1SubItem) HasChildren() bool {
 
 func (xo *TestItem1SubItem) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -406,10 +409,7 @@ func (xo *TestItem1SubItem) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *TestItem1SubItem) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *TestItem2) Name() string {
@@ -499,10 +499,7 @@ func (xo *TestItem2) HasChildren() bool {
 
 func (xo *TestItem2) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -511,8 +508,5 @@ func (xo *TestItem2) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *TestItem2) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }

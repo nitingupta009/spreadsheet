@@ -248,24 +248,30 @@ func (xo *Test) Item1s() []*TestItem1 {
 	return xo.item1s
 }
 
-func (xo *Test) AddItem1(cxo *TestItem1) {
+func (xo *Test) NewItem1() *TestItem1 {
+	cxo := &TestItem1{nameSpace: xo.nameSpace}
 	xo.item1s = append(xo.item1s, cxo)
+	return cxo
 }
 
 func (xo *Test) Item2() *Item2 {
 	return xo.item2
 }
 
-func (xo *Test) SetItem2(cxo *Item2) {
+func (xo *Test) NewItem2() *Item2 {
+	cxo := &Item2{nameSpace: xo.nameSpace}
 	xo.item2 = cxo
+	return cxo
 }
 
 func (xo *Test) Item3() *TestItem3 {
 	return xo.item3
 }
 
-func (xo *Test) SetItem3(cxo *TestItem3) {
+func (xo *Test) NewItem3() *TestItem3 {
+	cxo := &TestItem3{nameSpace: xo.nameSpace}
 	xo.item3 = cxo
+	return cxo
 }
 
 func (xo *TestItem1) Name() string {
@@ -365,10 +371,7 @@ func (xo *TestItem1) HasChildren() bool {
 
 func (xo *TestItem1) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -377,10 +380,7 @@ func (xo *TestItem1) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *TestItem1) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *TestItem3) Name() string {
@@ -492,8 +492,10 @@ func (xo *TestItem3) SubItems() []*TestItem3SubItem {
 	return xo.subItems
 }
 
-func (xo *TestItem3) AddSubItem(cxo *TestItem3SubItem) {
+func (xo *TestItem3) NewSubItem() *TestItem3SubItem {
+	cxo := &TestItem3SubItem{nameSpace: xo.nameSpace}
 	xo.subItems = append(xo.subItems, cxo)
+	return cxo
 }
 
 func (xo *TestItem3SubItem) Name() string {
@@ -564,10 +566,7 @@ func (xo *TestItem3SubItem) HasChildren() bool {
 
 func (xo *TestItem3SubItem) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -576,10 +575,7 @@ func (xo *TestItem3SubItem) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *TestItem3SubItem) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 
 func (xo *OtherTest) Name() string {
@@ -649,10 +645,7 @@ func (xo *OtherTest) HasChildren() bool {
 
 func (xo *OtherTest) StreamChildren() <-chan Element {
 	ch := make(chan Element)
-	go func() {
-		close(ch)
-	}()
-
+	close(ch)
 	return ch
 }
 
@@ -661,10 +654,7 @@ func (xo *OtherTest) StreamNamedChildren() []NamedChannel {
 }
 
 func (xo *OtherTest) NewChild(name xml.Name) Element {
-	switch name {
-	default:
-		return nil
-	}
+	return nil
 }
 `
 

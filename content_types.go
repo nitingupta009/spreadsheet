@@ -87,10 +87,9 @@ func (cTypes *contentTypes) setDefault(extension, contentType string, force bool
 		}
 	}
 
-	dflt := &types.ContentTypesDefault{}
+	dflt := cTypes.xo.NewDefault()
 	dflt.SetExtension(extension)
 	dflt.SetContentType(contentType)
-	cTypes.xo.AddDefault(dflt)
 }
 
 func (cTypes *contentTypes) setOverride(partName, contentType string, force bool) {
@@ -108,8 +107,7 @@ func (cTypes *contentTypes) setOverride(partName, contentType string, force bool
 		}
 	}
 
-	override := &types.ContentTypesOverride{}
+	override := cTypes.xo.NewOverride()
 	override.SetPartName(partName)
 	override.SetContentType(contentType)
-	cTypes.xo.AddOverride(override)
 }

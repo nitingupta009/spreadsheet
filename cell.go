@@ -1,0 +1,182 @@
+package spreadsheet
+
+import (
+	"fmt"
+	"strings"
+	"unicode"
+
+	"github.com/nitingupta009/spreadsheet/internal/xml/types"
+)
+
+type Cell struct {
+	row *Row
+	xo  *types.RowC
+	r   *CellRef
+}
+
+type CellRange struct {
+	first *CellRef
+	last  *CellRef
+}
+
+type CellRef struct {
+	rowNum   int
+	colNum   int
+	isAbsRow bool
+	isAbsCol bool
+}
+
+type CellType string
+
+const (
+	CellTypeBool       CellType = "b"
+	CellTypeNumber     CellType = "n"
+	CellTypeError      CellType = "e"
+	CellTypeSharedStr  CellType = "s"
+	CellTypeFormulaStr CellType = "str"
+	CellTypeInlineStr  CellType = "inlineStr"
+)
+
+const (
+	cellRangeDelimiter = ":"
+	cellRefAbsSymbol   = "$"
+)
+
+func (row *Row) NewCell() *Cell {
+	cellRef := &CellRef{row.Number(), row.nextColNum(), false, false}
+	cell := &Cell{row: row, xo: row.xo.NewC(), r: cellRef}
+	cell.xo.SetR(cellRef.String())
+	return cell
+}
+
+func (cell *Cell) Ref() *CellRef {
+	return cell.r
+}
+
+func (cell *Cell) Type() CellType {
+	if t := cell.xo.GetT(); t != "" {
+		return CellType(t)
+	}
+
+	return CellTypeNumber
+}
+
+func (cell *Cell) SetType(t CellType) {
+	cell.xo.SetT(string(t))
+}
+
+func NewCellRange(first, last *CellRef) *CellRange {
+	return &CellRange{first, last}
+}
+
+func NewCellRangeFromString(str string) *CellRange {
+	if subStrs := strings.Split(str, cellRangeDelimiter); len(subStrs) == 2 {
+		return &CellRange{NewCellRefFromString(subStrs[0]), NewCellRefFromString(subStrs[1])}
+	}
+
+	return &CellRange{}
+}
+
+func (cellRange *CellRange) FirstRef() *CellRef {
+	return cellRange.first
+}
+
+func (cellRange *CellRange) LastRef() *CellRef {
+	return cellRange.last
+}
+
+func (cellRange *CellRange) String() string {
+	if cellRange.first == nil || cellRange.last == nil {
+		return ""
+	}
+
+	return fmt.Sprintf("%s%s%s", cellRange.first.String(), cellRangeDelimiter, cellRange.last.String())
+}
+
+func NewCellRef(rowNum, colNum int, isAbsRow, isAbsCol bool) *CellRef {
+	if rowNum < 1 || colNum < 1 {
+		return &CellRef{}
+	}
+
+	return &CellRef{rowNum, colNum, isAbsRow, isAbsCol}
+}
+
+func NewCellRefFromString(str string) *CellRef {
+	isAbsCol := str[:1] == cellRefAbsSymbol
+	str = str[1:]
+
+	var colStr, rowStr string
+	for pos, r := range str {
+		if !unicode.IsLetter(r) {
+			colStr = str[:pos]
+			rowStr = str[pos:]
+			break
+		}
+	}
+
+	colLetters := []rune(colStr)
+	colNum := 0
+	mod := 1
+	for i := len(colLetters) - 1; i >= 0; i-- {
+		if !unicode.IsLetter(colLetters[i]) {
+			return &CellRef{}
+		}
+
+		letterN := int(unicode.ToUpper(colLetters[i]) - 'A' + 1)
+		colNum += letterN * mod
+		mod *= 26
+	}
+
+	if colNum < 1 {
+		return &CellRef{}
+	}
+
+	isAbsRow := rowStr[:1] == cellRefAbsSymbol
+	rowStr = rowStr[1:]
+
+	var rowNum int
+	if n, err := fmt.Sscan(rowStr, &rowNum); err != nil || n != 1 || rowNum < 1 {
+		return &CellRef{}
+	}
+
+	return &CellRef{rowNum, colNum, isAbsRow, isAbsCol}
+}
+
+func (cellRef *CellRef) RowNum() int {
+	return cellRef.rowNum
+}
+
+func (cellRef *CellRef) ColNum() int {
+	return cellRef.colNum
+}
+
+func (cellRef *CellRef) IsAbsRow() bool {
+	return cellRef.isAbsRow
+}
+
+func (cellRef *CellRef) IsAbsCol() bool {
+	return cellRef.isAbsCol
+}
+
+func (cellRef *CellRef) String() string {
+	if cellRef.rowNum < 1 || cellRef.colNum < 1 {
+		return ""
+	}
+
+	var colStr string
+	for n := cellRef.colNum; n > 0; n = (n - 1) / 26 {
+		letter := rune((n-1)%26) + 'A'
+		colStr = string(letter) + colStr
+	}
+
+	switch {
+	case cellRef.isAbsRow && cellRef.isAbsCol:
+		return fmt.Sprintf("%s%s%s%d", cellRefAbsSymbol, colStr, cellRefAbsSymbol, cellRef.rowNum)
+	case cellRef.isAbsRow:
+		return fmt.Sprintf("%s%s%d", colStr, cellRefAbsSymbol, cellRef.rowNum)
+	case cellRef.isAbsCol:
+		return fmt.Sprintf("%s%s%d", cellRefAbsSymbol, colStr, cellRef.rowNum)
+	default:
+		return fmt.Sprintf("%s%d", colStr, cellRef.rowNum)
+	}
+}

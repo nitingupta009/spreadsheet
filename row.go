@@ -7,14 +7,15 @@ import (
 )
 
 type Row struct {
-	ws *Worksheet
-	xo *types.Row
+	ws         *Worksheet
+	xo         *types.Row
+	lastColNum int
 }
 
-func (ws *Worksheet) newRow(rowNum int) *Row {
+func (ws *Worksheet) NewRow() *Row {
 	row := &Row{ws: ws, xo: &types.Row{}}
 	row.xo.SetNameSpace(ws.xo.NameSpace())
-	row.xo.SetR(fmt.Sprintf("%d", rowNum))
+	row.xo.SetR(fmt.Sprintf("%d", ws.nextRowNum()))
 	return row
 }
 
@@ -27,4 +28,9 @@ func (row *Row) Number() int {
 	}
 
 	return 0
+}
+
+func (row *Row) nextColNum() int {
+	row.lastColNum += 1
+	return row.lastColNum
 }

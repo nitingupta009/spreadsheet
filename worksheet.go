@@ -8,11 +8,13 @@ import (
 )
 
 type Worksheet struct {
-	wb    *Workbook
-	xo    *types.Worksheet
-	rels  *relationships
-	sheet *types.WorkbookSheetsSheet
-	pf    *partFile
+	wb         *Workbook
+	xo         *types.Worksheet
+	rels       *relationships
+	sheet      *types.WorkbookSheetsSheet
+	pf         *partFile
+	cellRange  *CellRange
+	lastRowNum int
 }
 
 type StreamRowResult struct {
@@ -78,6 +80,12 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 		return err
 	}
 
+	if dimension := ws.xo.Dimension(); dimension != nil {
+		if ref := dimension.GetRef(); ref != "" {
+			ws.cellRange = NewCellRangeFromString(ref)
+		}
+	}
+
 	if ws.xo.SheetData() == nil {
 		ws.xo.NewSheetData()
 	}
@@ -106,6 +114,11 @@ func (ws *Worksheet) Name() string {
 	}
 
 	return ws.sheet.GetName()
+}
+
+func (ws *Worksheet) nextRowNum() int {
+	ws.lastRowNum += 1
+	return ws.lastRowNum
 }
 
 func (ws *Worksheet) StreamRows() <-chan *StreamRowResult {
@@ -143,7 +156,7 @@ func (ws *Worksheet) streamRows(ch chan<- *StreamRowResult) {
 		row := &Row{ws: ws, xo: readResult.Row}
 		currRowNum := row.Number()
 		for rowNum := lastRowNum + 1; rowNum < currRowNum; rowNum++ {
-			ch <- &StreamRowResult{Row: ws.newRow(rowNum)}
+			ch <- &StreamRowResult{Row: ws.NewRow()}
 		}
 
 		ch <- &StreamRowResult{Row: row}

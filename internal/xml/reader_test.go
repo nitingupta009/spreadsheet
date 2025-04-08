@@ -74,29 +74,34 @@ func TestReaderRead(t *testing.T) {
 	assert.Equal(t, "Value2", item2.GetAttr5())
 }
 
-func TestStreamRows(t *testing.T) {
+func TestReadRows(t *testing.T) {
 	r := strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <test xmlns="name-space" xmlns:r="name-space/r"><item0 attr="Attribute"><subItem1 subAttr="SubAttribute1"/><subItem2 subAttr="SubAttribute2"/></item0><item1 attr0="Attribute0" attr1="Attribute1" r:attr3="Attribute3"><subItem>Text 1</subItem><subItem>Text 2</subItem><subItemX>SubValueX</subItemX></item1><itemX>ValueX</itemX><item2 attr4="Attribute4" attr5="Value2"/></test>`)
 
-	_, ok := <-NewReader(r).StreamRows()
+	xr := NewReader(r)
+	ch := xr.ReadRows()
+	_, ok := <-ch
 	assert.False(t, ok)
+	assert.Nil(t, xr.Error())
 
 	r = strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="name-space" xmlns:r="name-space/r"><dimension ref="A2:C5"/><sheetData><row r="1"/><row r="3"/></sheetData></worksheet>`)
 
-	ch := NewReader(r).StreamRows()
-	result, ok := <-ch
+	xr = NewReader(r)
+	ch = xr.ReadRows()
+	row, ok := <-ch
 	assert.True(t, ok)
-	assert.Nil(t, result.Err)
-	assert.NotNil(t, result.Row)
-	assert.Equal(t, "1", result.Row.GetR())
+	assert.Nil(t, xr.Error())
+	assert.NotNil(t, row)
+	assert.Equal(t, "1", row.GetR())
 
-	result, ok = <-ch
+	row, ok = <-ch
 	assert.True(t, ok)
-	assert.Nil(t, result.Err)
-	assert.NotNil(t, result.Row)
-	assert.Equal(t, "3", result.Row.GetR())
+	assert.Nil(t, xr.Error())
+	assert.NotNil(t, row)
+	assert.Equal(t, "3", row.GetR())
 
 	_, ok = <-ch
 	assert.False(t, ok)
+	assert.Nil(t, xr.Error())
 }

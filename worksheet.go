@@ -8,18 +8,12 @@ import (
 )
 
 type Worksheet struct {
-	wb         *Workbook
-	xo         *types.Worksheet
-	rels       *relationships
-	sheet      *types.WorkbookSheetsSheet
-	pf         *partFile
-	cellRange  *CellRange
-	lastRowNum int
-}
-
-type StreamRowResult struct {
-	Row *Row
-	Err error
+	wb        *Workbook
+	xo        *types.Worksheet
+	rels      *relationships
+	sheet     *types.WorkbookSheetsSheet
+	pf        *partFile
+	cellRange *CellRange
 }
 
 const (
@@ -114,56 +108,4 @@ func (ws *Worksheet) Name() string {
 	}
 
 	return ws.sheet.GetName()
-}
-
-func (ws *Worksheet) nextRowNum() int {
-	ws.lastRowNum += 1
-	return ws.lastRowNum
-}
-
-func (ws *Worksheet) StreamRows() <-chan *StreamRowResult {
-	ch := make(chan *StreamRowResult)
-	go ws.streamRows(ch)
-	return ch
-}
-
-func (ws *Worksheet) streamRows(ch chan<- *StreamRowResult) {
-	defer close(ch)
-
-	if ws.pf == nil {
-		return
-	}
-
-	r, err := ws.pf.open()
-	if err != nil {
-		ch <- &StreamRowResult{Err: err}
-		return
-	}
-
-	if r == nil {
-		return
-	}
-
-	defer r.Close()
-
-	lastRowNum := 0
-	for readResult := range xml.NewReader(r).StreamRows() {
-		if err := readResult.Err; err != nil {
-			ch <- &StreamRowResult{Err: err}
-			return
-		}
-
-		row := &Row{ws: ws, xo: readResult.Row}
-		currRowNum := row.Number()
-		for rowNum := lastRowNum + 1; rowNum < currRowNum; rowNum++ {
-			ch <- &StreamRowResult{Row: ws.NewRow()}
-		}
-
-		ch <- &StreamRowResult{Row: row}
-		lastRowNum = currRowNum
-	}
-}
-
-func (ws *Worksheet) SetRows(rows []*Row) error {
-	return nil
 }

@@ -12,11 +12,7 @@ import (
 type Reader struct {
 	dec      *xml.Decoder
 	charData string
-}
-
-type RowReadResult struct {
-	Row *types.Row
-	Err error
+	err      error
 }
 
 func NewReader(r io.Reader) *Reader {
@@ -48,24 +44,27 @@ func (xr *Reader) Read(elem types.Element) error {
 	}
 }
 
-func (xr *Reader) StreamRows() <-chan *RowReadResult {
-	ch := make(chan *RowReadResult)
-	go xr.streamRows(ch)
+func (xr *Reader) ReadRows() <-chan *types.Row {
+	ch := make(chan *types.Row)
+	go func() {
+		defer close(ch)
+
+		if xr.dec == nil {
+			xr.err = fmt.Errorf("malformed reader")
+			return
+		}
+
+		xr.readWorksheetElem(ch)
+	}()
+
 	return ch
 }
 
-func (xr *Reader) streamRows(ch chan<- *RowReadResult) {
-	defer close(ch)
-
-	if xr.dec == nil {
-		ch <- &RowReadResult{Err: fmt.Errorf("malformed reader")}
-		return
-	}
-
-	xr.readWorksheetElem(ch)
+func (xr *Reader) Error() error {
+	return xr.err
 }
 
-func (xr *Reader) readWorksheetElem(ch chan<- *RowReadResult) {
+func (xr *Reader) readWorksheetElem(ch chan<- *types.Row) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
@@ -73,7 +72,7 @@ func (xr *Reader) readWorksheetElem(ch chan<- *RowReadResult) {
 		}
 
 		if err != nil {
-			ch <- &RowReadResult{Err: err}
+			xr.err = err
 			return
 		}
 
@@ -83,13 +82,13 @@ func (xr *Reader) readWorksheetElem(ch chan<- *RowReadResult) {
 		}
 
 		if err := xr.dec.Skip(); err != nil {
-			ch <- &RowReadResult{Err: err}
+			xr.err = err
 			return
 		}
 	}
 }
 
-func (xr *Reader) readSheetDataElem(ch chan<- *RowReadResult) {
+func (xr *Reader) readSheetDataElem(ch chan<- *types.Row) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
@@ -97,7 +96,7 @@ func (xr *Reader) readSheetDataElem(ch chan<- *RowReadResult) {
 		}
 
 		if err != nil {
-			ch <- &RowReadResult{Err: err}
+			xr.err = err
 			return
 		}
 
@@ -107,13 +106,13 @@ func (xr *Reader) readSheetDataElem(ch chan<- *RowReadResult) {
 		}
 
 		if err := xr.dec.Skip(); err != nil {
-			ch <- &RowReadResult{Err: err}
+			xr.err = err
 			return
 		}
 	}
 }
 
-func (xr *Reader) readRowElems(ch chan<- *RowReadResult) {
+func (xr *Reader) readRowElems(ch chan<- *types.Row) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
@@ -121,23 +120,23 @@ func (xr *Reader) readRowElems(ch chan<- *RowReadResult) {
 		}
 
 		if err != nil {
-			ch <- &RowReadResult{Err: err}
+			xr.err = err
 			return
 		}
 
 		if startElem.Name.Local == types.RowTagName {
 			rowElem := &types.Row{}
 			if err := xr.readElem(rowElem, startElem); err != nil {
-				ch <- &RowReadResult{Err: err}
+				xr.err = err
 				return
 			}
 
-			ch <- &RowReadResult{Row: rowElem}
+			ch <- rowElem
 			continue
 		}
 
 		if err := xr.dec.Skip(); err != nil {
-			ch <- &RowReadResult{Err: err}
+			xr.err = err
 			return
 		}
 	}

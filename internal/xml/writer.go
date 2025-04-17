@@ -64,8 +64,8 @@ func (xw *Writer) writeElem(elem types.Element) error {
 			return err
 		}
 
-		if ch := elem.StreamChildren(); ch != nil {
-			for childElem := range ch {
+		for _, namedCh := range elem.ReadNamedChildren() {
+			for childElem := range namedCh.Channel {
 				if err := xw.writeElem(childElem); err != nil {
 					return err
 				}

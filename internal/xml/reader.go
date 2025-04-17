@@ -44,8 +44,8 @@ func (xr *Reader) Read(elem types.Element) error {
 	}
 }
 
-func (xr *Reader) ReadRows() <-chan *types.Row {
-	ch := make(chan *types.Row)
+func (xr *Reader) ReadRows() <-chan *types.WorksheetSheetDataRow {
+	ch := make(chan *types.WorksheetSheetDataRow)
 	go func() {
 		defer close(ch)
 
@@ -64,7 +64,7 @@ func (xr *Reader) Error() error {
 	return xr.err
 }
 
-func (xr *Reader) readWorksheetElem(ch chan<- *types.Row) {
+func (xr *Reader) readWorksheetElem(ch chan<- *types.WorksheetSheetDataRow) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
@@ -88,7 +88,7 @@ func (xr *Reader) readWorksheetElem(ch chan<- *types.Row) {
 	}
 }
 
-func (xr *Reader) readSheetDataElem(ch chan<- *types.Row) {
+func (xr *Reader) readSheetDataElem(ch chan<- *types.WorksheetSheetDataRow) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
@@ -112,7 +112,7 @@ func (xr *Reader) readSheetDataElem(ch chan<- *types.Row) {
 	}
 }
 
-func (xr *Reader) readRowElems(ch chan<- *types.Row) {
+func (xr *Reader) readRowElems(ch chan<- *types.WorksheetSheetDataRow) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
@@ -124,8 +124,8 @@ func (xr *Reader) readRowElems(ch chan<- *types.Row) {
 			return
 		}
 
-		if startElem.Name.Local == types.RowTagName {
-			rowElem := &types.Row{}
+		if startElem.Name.Local == types.WorksheetSheetDataRowTagName {
+			rowElem := &types.WorksheetSheetDataRow{}
 			if err := xr.readElem(rowElem, startElem); err != nil {
 				xr.err = err
 				return

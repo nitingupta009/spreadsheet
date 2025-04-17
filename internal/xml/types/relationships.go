@@ -91,32 +91,18 @@ func (xo *Relationships) HasChildren() bool {
 	return true
 }
 
-func (xo *Relationships) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		for _, cxo := range xo.relationships {
-			ch <- cxo
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *Relationships) StreamNamedChildren() []NamedChannel {
+func (xo *Relationships) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: RelationshipsRelationshipTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		for _, cxo := range xo.relationships {
 			ch0 <- cxo
 		}
-
-		close(ch0)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
 	}
 }
 
@@ -246,13 +232,7 @@ func (xo *RelationshipsRelationship) HasChildren() bool {
 	return false
 }
 
-func (xo *RelationshipsRelationship) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RelationshipsRelationship) StreamNamedChildren() []NamedChannel {
+func (xo *RelationshipsRelationship) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 

@@ -14,8 +14,7 @@ type Element interface {
 	CharData() string
 	SetCharData(string)
 	HasChildren() bool
-	StreamChildren() <-chan Element
-	StreamNamedChildren() []NamedChannel
+	ReadNamedChildren() []*NamedChannel
 	NewChild(xml.Name) Element
 }
 

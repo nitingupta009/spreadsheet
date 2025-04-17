@@ -9,7 +9,7 @@ import (
 
 type Row struct {
 	ws         *Worksheet
-	xo         *types.Row
+	xo         *types.WorksheetSheetDataRow
 	lastColNum int
 }
 
@@ -19,7 +19,7 @@ type RowReader struct {
 }
 
 func (ws *Worksheet) NewRow(rowNum int) *Row {
-	row := &Row{ws: ws, xo: &types.Row{}}
+	row := &Row{ws: ws, xo: &types.WorksheetSheetDataRow{}}
 	row.xo.SetNameSpace(ws.xo.NameSpace())
 	row.xo.SetR(fmt.Sprintf("%d", rowNum))
 	return row

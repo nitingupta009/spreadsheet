@@ -21,6 +21,7 @@ type element struct {
 	Shared      bool         `xml:"shared,attr"`
 	Multiple    bool         `xml:"multiple,attr"`
 	HasCharData bool         `xml:"chardata,attr"`
+	Async       bool         `xml:"async,attr"`
 	Attributes  []*attribute `xml:"attribute"`
 	Children    []*element   `xml:"element"`
 }
@@ -134,17 +135,19 @@ func writeStructs(w io.Writer, name string, elem *element) {
 	}
 
 	for _, child := range elem.Children {
-		titleName := capitalName(child)
-		lowerName := lowerName(child)
+		childName := capitalName(child)
+		childLowerName := lowerName(child)
+		if !child.Shared {
+			childName = fmt.Sprintf("%s%s", name, childName)
+		}
+
 		switch {
-		case child.Multiple && child.Shared:
-			writeLine(w, "\t%ss []*%s", lowerName, titleName)
+		case child.Async:
+			writeLine(w, "\t%sCh chan Element", childLowerName)
 		case child.Multiple:
-			writeLine(w, "\t%ss []*%s%s", lowerName, name, titleName)
-		case child.Shared:
-			writeLine(w, "\t%s *%s", lowerName, titleName)
+			writeLine(w, "\t%ss []*%s", childLowerName, childName)
 		default:
-			writeLine(w, "\t%s *%s%s", lowerName, name, titleName)
+			writeLine(w, "\t%s *%s", childLowerName, childName)
 		}
 	}
 
@@ -162,11 +165,11 @@ func writeStructs(w io.Writer, name string, elem *element) {
 func writeConstants(w io.Writer, name string, elem *element) {
 	writeLine(w, "\t%sTagName = \"%s\"", name, elem.Tag)
 	for _, attr := range elem.Attributes {
-		titleName := caseConvert(attr.Name, true)
-		writeLine(w, "\t%s%sAttrName = \"%s\"", name, titleName, attr.Name)
+		attrName := caseConvert(attr.Name, true)
+		writeLine(w, "\t%s%sAttrName = \"%s\"", name, attrName, attr.Name)
 		for _, value := range attr.Values {
 			valueName := caseConvert(value.CharData, true)
-			writeLine(w, "\t%s%s%s = \"%s\"", name, titleName, valueName, value.CharData)
+			writeLine(w, "\t%s%s%s = \"%s\"", name, attrName, valueName, value.CharData)
 		}
 	}
 
@@ -238,14 +241,14 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	for _, attr := range elem.Attributes {
-		titleName := caseConvert(attr.Name, true)
+		attrName := caseConvert(attr.Name, true)
 		writeLine(w, "")
 		if attr.NameSpace {
-			writeLine(w, "func (xo *%s) Get%s(nameSpace string) string {", name, titleName)
-			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, titleName)
+			writeLine(w, "func (xo *%s) Get%s(nameSpace string) string {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, attrName)
 		} else {
-			writeLine(w, "func (xo *%s) Get%s() string {", name, titleName)
-			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, titleName)
+			writeLine(w, "func (xo *%s) Get%s() string {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, attrName)
 		}
 
 		writeLine(w, "\treturn xo.GetAttribute(name)")
@@ -253,11 +256,11 @@ func writeMethods(w io.Writer, name string, elem *element) {
 
 		writeLine(w, "")
 		if attr.NameSpace {
-			writeLine(w, "func (xo *%s) Set%s(nameSpace, value string) {", name, titleName)
-			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, titleName)
+			writeLine(w, "func (xo *%s) Set%s(nameSpace, value string) {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, attrName)
 		} else {
-			writeLine(w, "func (xo *%s) Set%s(value string) {", name, titleName)
-			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, titleName)
+			writeLine(w, "func (xo *%s) Set%s(value string) {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, attrName)
 		}
 
 		writeLine(w, "\txo.SetAttribute(name, value)")
@@ -293,67 +296,47 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, "func (xo *%s) StreamChildren() <-chan Element {", name)
-	writeLine(w, "\tch := make(chan Element)")
-	if len(elem.Children) > 0 {
-		writeLine(w, "\tgo func() {")
-		for _, child := range elem.Children {
-			lowerName := lowerName(child)
-			if child.Multiple {
-				writeLine(w, "\t\tfor _, cxo := range xo.%ss {", lowerName)
-				writeLine(w, "\t\t\tch <- cxo")
-				writeLine(w, "\t\t}")
-			} else {
-				writeLine(w, "\t\tif xo.%s != nil {", lowerName)
-				writeLine(w, "\t\t\tch <- xo.%s", lowerName)
-				writeLine(w, "\t\t}")
-			}
-
-			writeLine(w, "")
-		}
-
-		writeLine(w, "\t\tclose(ch)")
-		writeLine(w, "\t}()")
-		writeLine(w, "")
-	} else {
-		writeLine(w, "\tclose(ch)")
-	}
-
-	writeLine(w, "\treturn ch")
-	writeLine(w, "}")
-
-	writeLine(w, "")
-	writeLine(w, "func (xo *%s) StreamNamedChildren() []NamedChannel {", name)
+	writeLine(w, "func (xo *%s) ReadNamedChildren() []*NamedChannel {", name)
 	for i, child := range elem.Children {
-		titleName := capitalName(child)
-		lowerName := lowerName(child)
+		childName := capitalName(child)
+		childLowerName := lowerName(child)
 		if !child.Shared {
-			titleName = fmt.Sprintf("%s%s", name, titleName)
+			childName = fmt.Sprintf("%s%s", name, childName)
 		}
 
-		writeLine(w, "\tname%d := xml.Name{Space: xo.nameSpace, Local: %sTagName}", i, titleName)
-		writeLine(w, "\tch%d := make(chan Element)", i)
-		writeLine(w, "\tgo func() {")
-		if child.Multiple {
-			writeLine(w, "\t\tfor _, cxo := range xo.%ss {", lowerName)
+		writeLine(w, "\tname%d := xml.Name{Space: xo.nameSpace, Local: %sTagName}", i, childName)
+		switch {
+		case child.Async:
+			writeLine(w, "\tch%d := xo.%sCh", i, childLowerName)
+			writeLine(w, "\tif ch%d == nil {", i)
+			writeLine(w, "\t\tch%d = make(chan Element)", i)
+			writeLine(w, "\t\tclose(ch%d)", i)
+			writeLine(w, "\t}")
+		case child.Multiple:
+			writeLine(w, "\tch%d := make(chan Element)", i)
+			writeLine(w, "\tgo func() {")
+			writeLine(w, "\t\tdefer close(ch%d)", i)
+			writeLine(w, "\t\tfor _, cxo := range xo.%ss {", childLowerName)
 			writeLine(w, "\t\t\tch%d <- cxo", i)
 			writeLine(w, "\t\t}")
-		} else {
-			writeLine(w, "\t\tif xo.%s != nil {", lowerName)
-			writeLine(w, "\t\t\tch%d <- xo.%s", i, lowerName)
+			writeLine(w, "\t}()")
+		default:
+			writeLine(w, "\tch%d := make(chan Element)", i)
+			writeLine(w, "\tgo func() {")
+			writeLine(w, "\t\tdefer close(ch%d)", i)
+			writeLine(w, "\t\tif xo.%s != nil {", childLowerName)
+			writeLine(w, "\t\t\tch%d <- xo.%s", i, childLowerName)
 			writeLine(w, "\t\t}")
+			writeLine(w, "\t}()")
 		}
 
-		writeLine(w, "")
-		writeLine(w, "\t\tclose(ch%d)", i)
-		writeLine(w, "\t}()")
 		writeLine(w, "")
 	}
 
 	if len(elem.Children) > 0 {
-		writeLine(w, "\treturn []NamedChannel{")
+		writeLine(w, "\treturn []*NamedChannel{")
 		for i := 0; i < len(elem.Children); i++ {
-			writeLine(w, "\t\tNamedChannel{Name: name%d, Channel: ch%d},", i, i)
+			writeLine(w, "\t\t&NamedChannel{Name: name%d, Channel: ch%d},", i, i)
 		}
 
 		writeLine(w, "\t}")
@@ -365,21 +348,33 @@ func writeMethods(w io.Writer, name string, elem *element) {
 
 	writeLine(w, "")
 	writeLine(w, "func (xo *%s) NewChild(name xml.Name) Element {", name)
-	if len(elem.Children) > 0 {
+	hasNormalChildren := false
+	for _, child := range elem.Children {
+		if !child.Async {
+			hasNormalChildren = true
+			break
+		}
+	}
+
+	if hasNormalChildren {
 		writeLine(w, "\tswitch name {")
 		for _, child := range elem.Children {
-			titleName := capitalName(child)
-			lowerName := lowerName(child)
-			if !child.Shared {
-				titleName = fmt.Sprintf("%s%s", name, titleName)
+			if child.Async {
+				continue
 			}
 
-			writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %sTagName}:", titleName)
-			writeLine(w, "\t\tcxo := &%s{}", titleName)
+			childName := capitalName(child)
+			childLowerName := lowerName(child)
+			if !child.Shared {
+				childName = fmt.Sprintf("%s%s", name, childName)
+			}
+
+			writeLine(w, "\tcase xml.Name{Space: xo.nameSpace, Local: %sTagName}:", childName)
+			writeLine(w, "\t\tcxo := &%s{}", childName)
 			if child.Multiple {
-				writeLine(w, "\t\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
+				writeLine(w, "\t\txo.%ss = append(xo.%ss, cxo)", childLowerName, childLowerName)
 			} else {
-				writeLine(w, "\t\txo.%s = cxo", lowerName)
+				writeLine(w, "\t\txo.%s = cxo", childLowerName)
 			}
 
 			writeLine(w, "\t\treturn cxo")
@@ -395,35 +390,44 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	for _, child := range elem.Children {
-		titleName := capitalName(child)
-		lowerName := lowerName(child)
-		typeName := titleName
+		childName := capitalName(child)
+		childLowerName := lowerName(child)
+		childTypeName := childName
 		if !child.Shared {
-			typeName = fmt.Sprintf("%s%s", name, titleName)
+			childTypeName = fmt.Sprintf("%s%s", name, childTypeName)
 		}
 
-		if child.Multiple {
+		switch {
+		case child.Async:
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) %ss() []*%s {", name, titleName, typeName)
-			writeLine(w, "\treturn xo.%ss", lowerName)
+			writeLine(w, "func (xo *%s) Set%sCh(ch chan Element) {", name, childName)
+			writeLine(w, "\txo.%sCh = ch", childLowerName)
 			writeLine(w, "}")
-		} else {
+		case child.Multiple:
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) %s() *%s {", name, titleName, typeName)
-			writeLine(w, "\treturn xo.%s", lowerName)
+			writeLine(w, "func (xo *%s) %ss() []*%s {", name, childName, childTypeName)
+			writeLine(w, "\treturn xo.%ss", childLowerName)
 			writeLine(w, "}")
-		}
 
-		writeLine(w, "")
-		writeLine(w, "func (xo *%s) New%s() *%s {", name, titleName, typeName)
-		writeLine(w, "\tcxo := &%s{nameSpace: xo.nameSpace}", typeName)
-		if child.Multiple {
-			writeLine(w, "\txo.%ss = append(xo.%ss, cxo)", lowerName, lowerName)
-		} else {
-			writeLine(w, "\txo.%s = cxo", lowerName)
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) New%s() *%s {", name, childName, childTypeName)
+			writeLine(w, "\tcxo := &%s{nameSpace: xo.nameSpace}", childTypeName)
+			writeLine(w, "\txo.%ss = append(xo.%ss, cxo)", childLowerName, childLowerName)
+			writeLine(w, "\treturn cxo")
+			writeLine(w, "}")
+		default:
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) %s() *%s {", name, childName, childTypeName)
+			writeLine(w, "\treturn xo.%s", childLowerName)
+			writeLine(w, "}")
+
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) New%s() *%s {", name, childName, childTypeName)
+			writeLine(w, "\tcxo := &%s{nameSpace: xo.nameSpace}", childTypeName)
+			writeLine(w, "\txo.%s = cxo", childLowerName)
+			writeLine(w, "\treturn cxo")
+			writeLine(w, "}")
 		}
-		writeLine(w, "\treturn cxo")
-		writeLine(w, "}")
 	}
 
 	for _, child := range elem.Children {
@@ -459,8 +463,7 @@ func writeCommonTypes() {
 	writeLine(f, "\tCharData() string")
 	writeLine(f, "\tSetCharData(string)")
 	writeLine(f, "\tHasChildren() bool")
-	writeLine(f, "\tStreamChildren() <-chan Element")
-	writeLine(f, "\tStreamNamedChildren() []NamedChannel")
+	writeLine(f, "\tReadNamedChildren() []*NamedChannel")
 	writeLine(f, "\tNewChild(xml.Name) Element")
 	writeLine(f, "}")
 	writeLine(f, "")

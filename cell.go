@@ -10,7 +10,7 @@ import (
 
 type Cell struct {
 	row *Row
-	xo  *types.RowC
+	xo  *types.WorksheetSheetDataRowC
 	r   *CellRef
 }
 

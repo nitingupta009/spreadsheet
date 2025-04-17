@@ -242,13 +242,7 @@ func (xo *PlainText) HasChildren() bool {
 	return false
 }
 
-func (xo *PlainText) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *PlainText) StreamNamedChildren() []NamedChannel {
+func (xo *PlainText) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -321,47 +315,28 @@ func (xo *RichText) HasChildren() bool {
 	return true
 }
 
-func (xo *RichText) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		if xo.rPr != nil {
-			ch <- xo.rPr
-		}
-
-		if xo.plainText != nil {
-			ch <- xo.plainText
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *RichText) StreamNamedChildren() []NamedChannel {
+func (xo *RichText) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		if xo.rPr != nil {
 			ch0 <- xo.rPr
 		}
-
-		close(ch0)
 	}()
 
 	name1 := xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}
 	ch1 := make(chan Element)
 	go func() {
+		defer close(ch1)
 		if xo.plainText != nil {
 			ch1 <- xo.plainText
 		}
-
-		close(ch1)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
-		NamedChannel{Name: name1, Channel: ch1},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
 	}
 }
 
@@ -465,242 +440,158 @@ func (xo *RichTextRPr) HasChildren() bool {
 	return true
 }
 
-func (xo *RichTextRPr) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		if xo.rFont != nil {
-			ch <- xo.rFont
-		}
-
-		if xo.charset != nil {
-			ch <- xo.charset
-		}
-
-		if xo.family != nil {
-			ch <- xo.family
-		}
-
-		if xo.b != nil {
-			ch <- xo.b
-		}
-
-		if xo.i != nil {
-			ch <- xo.i
-		}
-
-		if xo.strike != nil {
-			ch <- xo.strike
-		}
-
-		if xo.outline != nil {
-			ch <- xo.outline
-		}
-
-		if xo.shadow != nil {
-			ch <- xo.shadow
-		}
-
-		if xo.condense != nil {
-			ch <- xo.condense
-		}
-
-		if xo.extend != nil {
-			ch <- xo.extend
-		}
-
-		if xo.color != nil {
-			ch <- xo.color
-		}
-
-		if xo.sz != nil {
-			ch <- xo.sz
-		}
-
-		if xo.u != nil {
-			ch <- xo.u
-		}
-
-		if xo.vertAlign != nil {
-			ch <- xo.vertAlign
-		}
-
-		if xo.scheme != nil {
-			ch <- xo.scheme
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *RichTextRPr) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrRFontTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		if xo.rFont != nil {
 			ch0 <- xo.rFont
 		}
-
-		close(ch0)
 	}()
 
 	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrCharsetTagName}
 	ch1 := make(chan Element)
 	go func() {
+		defer close(ch1)
 		if xo.charset != nil {
 			ch1 <- xo.charset
 		}
-
-		close(ch1)
 	}()
 
 	name2 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrFamilyTagName}
 	ch2 := make(chan Element)
 	go func() {
+		defer close(ch2)
 		if xo.family != nil {
 			ch2 <- xo.family
 		}
-
-		close(ch2)
 	}()
 
 	name3 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrBTagName}
 	ch3 := make(chan Element)
 	go func() {
+		defer close(ch3)
 		if xo.b != nil {
 			ch3 <- xo.b
 		}
-
-		close(ch3)
 	}()
 
 	name4 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrITagName}
 	ch4 := make(chan Element)
 	go func() {
+		defer close(ch4)
 		if xo.i != nil {
 			ch4 <- xo.i
 		}
-
-		close(ch4)
 	}()
 
 	name5 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrStrikeTagName}
 	ch5 := make(chan Element)
 	go func() {
+		defer close(ch5)
 		if xo.strike != nil {
 			ch5 <- xo.strike
 		}
-
-		close(ch5)
 	}()
 
 	name6 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrOutlineTagName}
 	ch6 := make(chan Element)
 	go func() {
+		defer close(ch6)
 		if xo.outline != nil {
 			ch6 <- xo.outline
 		}
-
-		close(ch6)
 	}()
 
 	name7 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrShadowTagName}
 	ch7 := make(chan Element)
 	go func() {
+		defer close(ch7)
 		if xo.shadow != nil {
 			ch7 <- xo.shadow
 		}
-
-		close(ch7)
 	}()
 
 	name8 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrCondenseTagName}
 	ch8 := make(chan Element)
 	go func() {
+		defer close(ch8)
 		if xo.condense != nil {
 			ch8 <- xo.condense
 		}
-
-		close(ch8)
 	}()
 
 	name9 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrExtendTagName}
 	ch9 := make(chan Element)
 	go func() {
+		defer close(ch9)
 		if xo.extend != nil {
 			ch9 <- xo.extend
 		}
-
-		close(ch9)
 	}()
 
 	name10 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrColorTagName}
 	ch10 := make(chan Element)
 	go func() {
+		defer close(ch10)
 		if xo.color != nil {
 			ch10 <- xo.color
 		}
-
-		close(ch10)
 	}()
 
 	name11 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrSzTagName}
 	ch11 := make(chan Element)
 	go func() {
+		defer close(ch11)
 		if xo.sz != nil {
 			ch11 <- xo.sz
 		}
-
-		close(ch11)
 	}()
 
 	name12 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrUTagName}
 	ch12 := make(chan Element)
 	go func() {
+		defer close(ch12)
 		if xo.u != nil {
 			ch12 <- xo.u
 		}
-
-		close(ch12)
 	}()
 
 	name13 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrVertAlignTagName}
 	ch13 := make(chan Element)
 	go func() {
+		defer close(ch13)
 		if xo.vertAlign != nil {
 			ch13 <- xo.vertAlign
 		}
-
-		close(ch13)
 	}()
 
 	name14 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrSchemeTagName}
 	ch14 := make(chan Element)
 	go func() {
+		defer close(ch14)
 		if xo.scheme != nil {
 			ch14 <- xo.scheme
 		}
-
-		close(ch14)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
-		NamedChannel{Name: name1, Channel: ch1},
-		NamedChannel{Name: name2, Channel: ch2},
-		NamedChannel{Name: name3, Channel: ch3},
-		NamedChannel{Name: name4, Channel: ch4},
-		NamedChannel{Name: name5, Channel: ch5},
-		NamedChannel{Name: name6, Channel: ch6},
-		NamedChannel{Name: name7, Channel: ch7},
-		NamedChannel{Name: name8, Channel: ch8},
-		NamedChannel{Name: name9, Channel: ch9},
-		NamedChannel{Name: name10, Channel: ch10},
-		NamedChannel{Name: name11, Channel: ch11},
-		NamedChannel{Name: name12, Channel: ch12},
-		NamedChannel{Name: name13, Channel: ch13},
-		NamedChannel{Name: name14, Channel: ch14},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
+		&NamedChannel{Name: name2, Channel: ch2},
+		&NamedChannel{Name: name3, Channel: ch3},
+		&NamedChannel{Name: name4, Channel: ch4},
+		&NamedChannel{Name: name5, Channel: ch5},
+		&NamedChannel{Name: name6, Channel: ch6},
+		&NamedChannel{Name: name7, Channel: ch7},
+		&NamedChannel{Name: name8, Channel: ch8},
+		&NamedChannel{Name: name9, Channel: ch9},
+		&NamedChannel{Name: name10, Channel: ch10},
+		&NamedChannel{Name: name11, Channel: ch11},
+		&NamedChannel{Name: name12, Channel: ch12},
+		&NamedChannel{Name: name13, Channel: ch13},
+		&NamedChannel{Name: name14, Channel: ch14},
 	}
 }
 
@@ -996,13 +887,7 @@ func (xo *RichTextRPrRFont) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrRFont) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrRFont) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrRFont) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1085,13 +970,7 @@ func (xo *RichTextRPrCharset) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrCharset) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrCharset) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrCharset) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1174,13 +1053,7 @@ func (xo *RichTextRPrFamily) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrFamily) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrFamily) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrFamily) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1263,13 +1136,7 @@ func (xo *RichTextRPrB) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrB) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrB) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrB) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1352,13 +1219,7 @@ func (xo *RichTextRPrI) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrI) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrI) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrI) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1441,13 +1302,7 @@ func (xo *RichTextRPrStrike) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrStrike) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrStrike) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrStrike) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1530,13 +1385,7 @@ func (xo *RichTextRPrOutline) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrOutline) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrOutline) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrOutline) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1619,13 +1468,7 @@ func (xo *RichTextRPrShadow) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrShadow) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrShadow) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrShadow) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1708,13 +1551,7 @@ func (xo *RichTextRPrCondense) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrCondense) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrCondense) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrCondense) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1797,13 +1634,7 @@ func (xo *RichTextRPrExtend) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrExtend) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrExtend) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrExtend) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -1926,13 +1757,7 @@ func (xo *RichTextRPrColor) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrColor) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrColor) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrColor) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -2015,13 +1840,7 @@ func (xo *RichTextRPrSz) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrSz) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrSz) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrSz) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -2104,13 +1923,7 @@ func (xo *RichTextRPrU) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrU) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrU) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrU) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -2193,13 +2006,7 @@ func (xo *RichTextRPrVertAlign) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrVertAlign) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrVertAlign) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrVertAlign) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -2282,13 +2089,7 @@ func (xo *RichTextRPrScheme) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrScheme) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *RichTextRPrScheme) StreamNamedChildren() []NamedChannel {
+func (xo *RichTextRPrScheme) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -2381,32 +2182,18 @@ func (xo *RPh) HasChildren() bool {
 	return true
 }
 
-func (xo *RPh) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		if xo.plainText != nil {
-			ch <- xo.plainText
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *RPh) StreamNamedChildren() []NamedChannel {
+func (xo *RPh) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		if xo.plainText != nil {
 			ch0 <- xo.plainText
 		}
-
-		close(ch0)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
 	}
 }
 
@@ -2526,13 +2313,7 @@ func (xo *PhoneticPr) HasChildren() bool {
 	return false
 }
 
-func (xo *PhoneticPr) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *PhoneticPr) StreamNamedChildren() []NamedChannel {
+func (xo *PhoneticPr) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -2605,13 +2386,7 @@ func (xo *ExtLst) HasChildren() bool {
 	return false
 }
 
-func (xo *ExtLst) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *ExtLst) StreamNamedChildren() []NamedChannel {
+func (xo *ExtLst) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 

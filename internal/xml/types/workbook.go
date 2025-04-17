@@ -128,47 +128,28 @@ func (xo *Workbook) HasChildren() bool {
 	return true
 }
 
-func (xo *Workbook) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		if xo.sheets != nil {
-			ch <- xo.sheets
-		}
-
-		if xo.definedNames != nil {
-			ch <- xo.definedNames
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *Workbook) StreamNamedChildren() []NamedChannel {
+func (xo *Workbook) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		if xo.sheets != nil {
 			ch0 <- xo.sheets
 		}
-
-		close(ch0)
 	}()
 
 	name1 := xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}
 	ch1 := make(chan Element)
 	go func() {
+		defer close(ch1)
 		if xo.definedNames != nil {
 			ch1 <- xo.definedNames
 		}
-
-		close(ch1)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
-		NamedChannel{Name: name1, Channel: ch1},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
 	}
 }
 
@@ -272,32 +253,18 @@ func (xo *WorkbookSheets) HasChildren() bool {
 	return true
 }
 
-func (xo *WorkbookSheets) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		for _, cxo := range xo.sheets {
-			ch <- cxo
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *WorkbookSheets) StreamNamedChildren() []NamedChannel {
+func (xo *WorkbookSheets) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		for _, cxo := range xo.sheets {
 			ch0 <- cxo
 		}
-
-		close(ch0)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
 	}
 }
 
@@ -427,13 +394,7 @@ func (xo *WorkbookSheetsSheet) HasChildren() bool {
 	return false
 }
 
-func (xo *WorkbookSheetsSheet) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *WorkbookSheetsSheet) StreamNamedChildren() []NamedChannel {
+func (xo *WorkbookSheetsSheet) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
@@ -506,32 +467,18 @@ func (xo *WorkbookDefinedNames) HasChildren() bool {
 	return true
 }
 
-func (xo *WorkbookDefinedNames) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	go func() {
-		for _, cxo := range xo.definedNames {
-			ch <- cxo
-		}
-
-		close(ch)
-	}()
-
-	return ch
-}
-
-func (xo *WorkbookDefinedNames) StreamNamedChildren() []NamedChannel {
+func (xo *WorkbookDefinedNames) ReadNamedChildren() []*NamedChannel {
 	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}
 	ch0 := make(chan Element)
 	go func() {
+		defer close(ch0)
 		for _, cxo := range xo.definedNames {
 			ch0 <- cxo
 		}
-
-		close(ch0)
 	}()
 
-	return []NamedChannel{
-		NamedChannel{Name: name0, Channel: ch0},
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
 	}
 }
 
@@ -771,13 +718,7 @@ func (xo *WorkbookDefinedNamesDefinedName) HasChildren() bool {
 	return false
 }
 
-func (xo *WorkbookDefinedNamesDefinedName) StreamChildren() <-chan Element {
-	ch := make(chan Element)
-	close(ch)
-	return ch
-}
-
-func (xo *WorkbookDefinedNamesDefinedName) StreamNamedChildren() []NamedChannel {
+func (xo *WorkbookDefinedNamesDefinedName) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 

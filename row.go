@@ -18,6 +18,13 @@ type RowReader struct {
 	err error
 }
 
+type RowWriter struct {
+	ws         *Worksheet
+	rowCh      chan types.Element
+	resultCh   chan error
+	lastRowNum int
+}
+
 func (ws *Worksheet) NewRow(rowNum int) *Row {
 	row := &Row{ws: ws, xo: &types.WorksheetSheetDataRow{}}
 	row.xo.SetNameSpace(ws.xo.NameSpace())
@@ -26,7 +33,21 @@ func (ws *Worksheet) NewRow(rowNum int) *Row {
 }
 
 func (ws *Worksheet) NewRowReader() *RowReader {
+	if ws == nil || ws.xo == nil {
+		return nil
+	}
+
 	return &RowReader{ws: ws}
+}
+
+func (ws *Worksheet) NewRowWriter() *RowWriter {
+	if ws == nil || ws.xo == nil {
+		return nil
+	}
+
+	rw := &RowWriter{ws: ws, rowCh: make(chan types.Element), resultCh: make(chan error)}
+	go rw.write()
+	return rw
 }
 
 func (row *Row) Number() int {
@@ -45,14 +66,18 @@ func (row *Row) nextColNum() int {
 	return row.lastColNum
 }
 
-func (rr *RowReader) Read() <-chan *Row {
+func (rr *RowReader) ReadRow() <-chan *Row {
 	ch := make(chan *Row)
 	go rr.read(ch)
 	return ch
 }
 
 func (rr *RowReader) Error() error {
-	return rr.err
+	if rr != nil {
+		return rr.err
+	}
+
+	return nil
 }
 
 func (rr *RowReader) read(ch chan<- *Row) {
@@ -101,4 +126,71 @@ func (rr *RowReader) read(ch chan<- *Row) {
 			ch <- rr.ws.NewRow(n)
 		}
 	}
+}
+
+func (rw *RowWriter) WriteRow(row *Row) error {
+	if rw == nil || rw.ws == nil || rw.ws.pf == nil {
+		return fmt.Errorf("malformed row writer")
+	}
+
+	row.xo.SetR(fmt.Sprintf("%d", rw.lastRowNum+1))
+
+	select {
+	case rw.rowCh <- row.xo:
+		rw.lastRowNum += 1
+		return nil
+	case err := <-rw.resultCh:
+		return err
+	}
+}
+
+func (rw *RowWriter) Close() error {
+	if rw == nil {
+		return nil
+	}
+
+	close(rw.rowCh)
+	return <-rw.resultCh
+}
+
+func (rw *RowWriter) write() {
+	pf := rw.ws.pf
+	rc, err := pf.open()
+	if err != nil {
+		rw.resultCh <- err
+		return
+	}
+
+	tmpManager := rw.ws.wb.spr.tmpManager
+	f, err := tmpManager.NewFile()
+	if err != nil {
+		rw.resultCh <- err
+		return
+	}
+
+	sheetData := rw.ws.xo.SheetData()
+	sheetData.SetRowCh(rw.rowCh)
+	defer sheetData.SetRowCh(nil)
+
+	if rc == nil {
+		if err := xml.NewWriter(f).Write(rw.ws.xo); err != nil {
+			rw.resultCh <- err
+			return
+		}
+	} else {
+		defer rc.Close()
+
+		if err := xml.NewEditor(rc, f).Edit(rw.ws.xo); err != nil {
+			rw.resultCh <- err
+			return
+		}
+	}
+
+	if err := f.Close(); err != nil {
+		rw.resultCh <- err
+	}
+
+	pf.tmpPath = f.Name()
+	tmpManager.Set(pf.path, f.Name())
+	rw.resultCh <- nil
 }

@@ -11,32 +11,38 @@ type Manager struct {
 	oldPaths []string
 }
 
-const dirName = "spreadsheet_tmpfiles"
+const dirName = "spreadsheet"
 
 func NewManager() *Manager {
 	dirPath := filepath.Join(os.TempDir(), dirName)
+	os.RemoveAll(dirPath)
 	return &Manager{dirPath: dirPath, pathMap: map[string]string{}}
 }
 
-func (manager *Manager) NewFile(key string) (*os.File, error) {
-	f, err := os.CreateTemp(manager.dirPath, "*")
-	if err != nil {
-		return f, err
+func (manager *Manager) NewFile() (*os.File, error) {
+	if err := os.MkdirAll(manager.dirPath, 0755); err != nil {
+		return nil, err
 	}
 
-	if path, ok := manager.pathMap[key]; ok {
-		manager.oldPaths = append(manager.oldPaths, path)
+	return os.CreateTemp(manager.dirPath, "*")
+}
+
+func (manager *Manager) Set(key string, path string) {
+	if oldPath, ok := manager.pathMap[key]; ok {
+		manager.oldPaths = append(manager.oldPaths, oldPath)
 	}
 
-	manager.pathMap[key] = f.Name()
-	return f, nil
+	manager.pathMap[key] = path
+	manager.Clean()
 }
 
 func (manager *Manager) Clean() {
 	var oldPaths []string
-	for _, path := range manager.oldPaths {
-		if err := os.Remove(path); err != nil {
-			oldPaths = append(oldPaths, path)
+	for _, oldPath := range manager.oldPaths {
+		if _, err := os.Stat(oldPath); err == nil {
+			if err := os.Remove(oldPath); err != nil {
+				oldPaths = append(oldPaths, oldPath)
+			}
 		}
 	}
 

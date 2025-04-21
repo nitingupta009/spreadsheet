@@ -58,19 +58,19 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 		return fmt.Errorf("'%s' not found", wsPath)
 	}
 
-	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for worksheet '%s'", wsPath)
-	}
-
-	zfr, err := pf.zf.Open()
+	rc, err := pf.open()
 	if err != nil {
 		return err
 	}
 
-	defer zfr.Close()
+	if rc == nil {
+		return fmt.Errorf("missing underlying object for worksheet '%s'", wsPath)
+	}
+
+	defer rc.Close()
 
 	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}, sheet: sheet, pf: pf}
-	if err := xml.NewReader(zfr).Read(ws.xo); err != nil {
+	if err := xml.NewReader(rc).Read(ws.xo); err != nil {
 		return err
 	}
 

@@ -11,11 +11,14 @@ type Manager struct {
 	oldPaths []string
 }
 
-const dirName = "spreadsheet"
+const defaultDirName = "tmp_manager"
 
-func NewManager() *Manager {
+func NewManager(dirName string) *Manager {
+	if dirName == "" {
+		dirName = defaultDirName
+	}
+
 	dirPath := filepath.Join(os.TempDir(), dirName)
-	os.RemoveAll(dirPath)
 	return &Manager{dirPath: dirPath, pathMap: map[string]string{}}
 }
 

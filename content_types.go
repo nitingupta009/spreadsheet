@@ -33,19 +33,19 @@ func (spr *Spreadsheet) readContentTypes() error {
 		return fmt.Errorf("'%s' not found", cTypesPath)
 	}
 
-	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for content types")
-	}
-
-	zfr, err := pf.zf.Open()
+	rc, err := pf.open()
 	if err != nil {
 		return err
 	}
 
-	defer zfr.Close()
+	if rc == nil {
+		return fmt.Errorf("missing underlying object for content types")
+	}
+
+	defer rc.Close()
 
 	cTypes := &contentTypes{xo: &types.ContentTypes{}}
-	if err := xml.NewReader(zfr).Read(cTypes.xo); err != nil {
+	if err := xml.NewReader(rc).Read(cTypes.xo); err != nil {
 		return err
 	}
 

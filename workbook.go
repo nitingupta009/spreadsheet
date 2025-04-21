@@ -53,19 +53,19 @@ func (spr *Spreadsheet) readWorkbook() error {
 		return fmt.Errorf("'%s' not found", wbPath)
 	}
 
-	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for workbook")
-	}
-
-	zfr, err := pf.zf.Open()
+	rc, err := pf.open()
 	if err != nil {
 		return err
 	}
 
-	defer zfr.Close()
+	if rc == nil {
+		return fmt.Errorf("missing underlying object for workbook")
+	}
+
+	defer rc.Close()
 
 	wb := &Workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*Worksheet{}}
-	if err := xml.NewReader(zfr).Read(wb.xo); err != nil {
+	if err := xml.NewReader(rc).Read(wb.xo); err != nil {
 		return err
 	}
 
@@ -126,8 +126,8 @@ func (wb *Workbook) readWorksheets() error {
 }
 
 func (wb *Workbook) AddWorksheet(name string) (*Worksheet, error) {
-	if wb == nil || wb.spr == nil {
-		return nil, fmt.Errorf("malformed spreadsheet")
+	if wb == nil || wb.wsMap == nil {
+		return nil, fmt.Errorf("malformed workbook")
 	}
 
 	if ws, ok := wb.wsMap[name]; ok {

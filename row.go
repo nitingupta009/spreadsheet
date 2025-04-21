@@ -26,6 +26,10 @@ type RowWriter struct {
 }
 
 func (ws *Worksheet) NewRow(rowNum int) *Row {
+	if ws == nil || ws.xo == nil {
+		return nil
+	}
+
 	row := &Row{ws: ws, xo: &types.WorksheetSheetDataRow{}}
 	row.xo.SetNameSpace(ws.xo.NameSpace())
 	row.xo.SetR(fmt.Sprintf("%d", rowNum))
@@ -51,14 +55,16 @@ func (ws *Worksheet) NewRowWriter() *RowWriter {
 }
 
 func (row *Row) Number() int {
-	if row.xo != nil {
-		var n int
-		if _, err := fmt.Sscan(row.xo.GetR(), &n); err == nil {
-			return n
-		}
+	if row == nil || row.xo == nil {
+		return 0
 	}
 
-	return 0
+	var n int
+	if _, err := fmt.Sscan(row.xo.GetR(), &n); err != nil {
+		return 0
+	}
+
+	return n
 }
 
 func (row *Row) nextColNum() int {
@@ -73,11 +79,11 @@ func (rr *RowReader) ReadRow() <-chan *Row {
 }
 
 func (rr *RowReader) Error() error {
-	if rr != nil {
-		return rr.err
+	if rr == nil {
+		return nil
 	}
 
-	return nil
+	return rr.err
 }
 
 func (rr *RowReader) read(ch chan<- *Row) {
@@ -129,7 +135,7 @@ func (rr *RowReader) read(ch chan<- *Row) {
 }
 
 func (rw *RowWriter) WriteRow(row *Row) error {
-	if rw == nil || rw.ws == nil || rw.ws.pf == nil {
+	if rw == nil || rw.rowCh == nil || rw.resultCh == nil {
 		return fmt.Errorf("malformed row writer")
 	}
 

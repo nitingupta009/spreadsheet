@@ -43,6 +43,10 @@ const (
 )
 
 func (row *Row) NewCell() *Cell {
+	if row == nil || row.xo == nil {
+		return nil
+	}
+
 	cellRef := &CellRef{row.Number(), row.nextColNum(), false, false}
 	cell := &Cell{row: row, xo: row.xo.NewC(), r: cellRef}
 	cell.xo.SetR(cellRef.String())
@@ -50,10 +54,18 @@ func (row *Row) NewCell() *Cell {
 }
 
 func (cell *Cell) Ref() *CellRef {
+	if cell == nil {
+		return nil
+	}
+
 	return cell.r
 }
 
 func (cell *Cell) Type() CellType {
+	if cell == nil || cell.xo == nil {
+		return CellTypeNumber
+	}
+
 	if t := cell.xo.GetT(); t != "" {
 		return CellType(t)
 	}
@@ -78,15 +90,23 @@ func NewCellRangeFromString(str string) *CellRange {
 }
 
 func (cellRange *CellRange) FirstRef() *CellRef {
+	if cellRange == nil {
+		return nil
+	}
+
 	return cellRange.first
 }
 
 func (cellRange *CellRange) LastRef() *CellRef {
+	if cellRange == nil {
+		return nil
+	}
+
 	return cellRange.last
 }
 
 func (cellRange *CellRange) String() string {
-	if cellRange.first == nil || cellRange.last == nil {
+	if cellRange == nil || cellRange.first == nil || cellRange.last == nil {
 		return ""
 	}
 
@@ -143,23 +163,39 @@ func NewCellRefFromString(str string) *CellRef {
 }
 
 func (cellRef *CellRef) RowNum() int {
+	if cellRef == nil {
+		return 0
+	}
+
 	return cellRef.rowNum
 }
 
 func (cellRef *CellRef) ColNum() int {
+	if cellRef == nil {
+		return 0
+	}
+
 	return cellRef.colNum
 }
 
 func (cellRef *CellRef) IsAbsRow() bool {
+	if cellRef == nil {
+		return false
+	}
+
 	return cellRef.isAbsRow
 }
 
 func (cellRef *CellRef) IsAbsCol() bool {
+	if cellRef == nil {
+		return false
+	}
+
 	return cellRef.isAbsCol
 }
 
 func (cellRef *CellRef) String() string {
-	if cellRef.rowNum < 1 || cellRef.colNum < 1 {
+	if cellRef == nil || cellRef.rowNum < 1 || cellRef.colNum < 1 {
 		return ""
 	}
 

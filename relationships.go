@@ -57,8 +57,6 @@ func (spr *Spreadsheet) readPkgRels() error {
 
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
-	pf.xo = rels.xo
-	pf.path = pkgRelsPath
 	return nil
 }
 
@@ -74,28 +72,28 @@ func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
 		return nil, err
 	}
 
-	pf.xo = rels.xo
-	pf.path = relsPath
 	return rels, nil
 }
 
 func (rels *relationships) read(pf *partFile, relsPath string) error {
-	if pf.zf == nil {
-		return fmt.Errorf("missing underlying object for relationships '%s'", relsPath)
-	}
-
-	zfr, err := pf.zf.Open()
+	rc, err := pf.open()
 	if err != nil {
 		return err
 	}
 
-	defer zfr.Close()
+	if rc == nil {
+		return fmt.Errorf("missing underlying object for relationships '%s'", relsPath)
+	}
 
-	if err := xml.NewReader(zfr).Read(rels.xo); err != nil {
+	defer rc.Close()
+
+	if err := xml.NewReader(rc).Read(rels.xo); err != nil {
 		return err
 	}
 
 	rels.setMaxId()
+	pf.xo = rels.xo
+	pf.path = relsPath
 	return nil
 }
 

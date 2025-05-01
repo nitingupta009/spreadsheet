@@ -158,6 +158,20 @@ func (xo *Worksheet) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *Worksheet) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *Worksheet) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -245,6 +259,10 @@ func (xo *Worksheet) NewDimension() *WorksheetDimension {
 	return cxo
 }
 
+func (xo *Worksheet) DeleteDimension() {
+	xo.dimension = nil
+}
+
 func (xo *Worksheet) SheetData() *WorksheetSheetData {
 	return xo.sheetData
 }
@@ -255,6 +273,10 @@ func (xo *Worksheet) NewSheetData() *WorksheetSheetData {
 	return cxo
 }
 
+func (xo *Worksheet) DeleteSheetData() {
+	xo.sheetData = nil
+}
+
 func (xo *Worksheet) TableParts() *WorksheetTableParts {
 	return xo.tableParts
 }
@@ -263,6 +285,10 @@ func (xo *Worksheet) NewTableParts() *WorksheetTableParts {
 	cxo := &WorksheetTableParts{nameSpace: xo.nameSpace}
 	xo.tableParts = cxo
 	return cxo
+}
+
+func (xo *Worksheet) DeleteTableParts() {
+	xo.tableParts = nil
 }
 
 func (xo *WorksheetDimension) Name() string {
@@ -307,6 +333,20 @@ func (xo *WorksheetDimension) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorksheetDimension) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorksheetDimension) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -323,6 +363,11 @@ func (xo *WorksheetDimension) GetRef() string {
 func (xo *WorksheetDimension) SetRef(value string) {
 	name := xml.Name{Local: WorksheetDimensionRefAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetDimension) RemoveRef() {
+	name := xml.Name{Local: WorksheetDimensionRefAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetDimension) HasCharData() bool {
@@ -388,6 +433,20 @@ func (xo *WorksheetSheetData) SetAttribute(name xml.Name, value string) {
 	}
 
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *WorksheetSheetData) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
 }
 
 func (xo *WorksheetSheetData) SetNameSpaceAttribute(value string) {
@@ -476,6 +535,20 @@ func (xo *WorksheetSheetDataRow) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorksheetSheetDataRow) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorksheetSheetDataRow) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -494,6 +567,11 @@ func (xo *WorksheetSheetDataRow) SetR(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRow) RemoveR() {
+	name := xml.Name{Local: WorksheetSheetDataRowRAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRow) GetSpans() string {
 	name := xml.Name{Local: WorksheetSheetDataRowSpansAttrName}
 	return xo.GetAttribute(name)
@@ -502,6 +580,11 @@ func (xo *WorksheetSheetDataRow) GetSpans() string {
 func (xo *WorksheetSheetDataRow) SetSpans(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowSpansAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRow) RemoveSpans() {
+	name := xml.Name{Local: WorksheetSheetDataRowSpansAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRow) GetS() string {
@@ -514,6 +597,11 @@ func (xo *WorksheetSheetDataRow) SetS(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRow) RemoveS() {
+	name := xml.Name{Local: WorksheetSheetDataRowSAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRow) GetCustomFormat() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCustomFormatAttrName}
 	return xo.GetAttribute(name)
@@ -522,6 +610,11 @@ func (xo *WorksheetSheetDataRow) GetCustomFormat() string {
 func (xo *WorksheetSheetDataRow) SetCustomFormat(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCustomFormatAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRow) RemoveCustomFormat() {
+	name := xml.Name{Local: WorksheetSheetDataRowCustomFormatAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRow) GetHt() string {
@@ -534,6 +627,11 @@ func (xo *WorksheetSheetDataRow) SetHt(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRow) RemoveHt() {
+	name := xml.Name{Local: WorksheetSheetDataRowHtAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRow) GetHidden() string {
 	name := xml.Name{Local: WorksheetSheetDataRowHiddenAttrName}
 	return xo.GetAttribute(name)
@@ -542,6 +640,11 @@ func (xo *WorksheetSheetDataRow) GetHidden() string {
 func (xo *WorksheetSheetDataRow) SetHidden(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowHiddenAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRow) RemoveHidden() {
+	name := xml.Name{Local: WorksheetSheetDataRowHiddenAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRow) GetCustomHeight() string {
@@ -554,6 +657,11 @@ func (xo *WorksheetSheetDataRow) SetCustomHeight(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRow) RemoveCustomHeight() {
+	name := xml.Name{Local: WorksheetSheetDataRowCustomHeightAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRow) GetOutlineLevel() string {
 	name := xml.Name{Local: WorksheetSheetDataRowOutlineLevelAttrName}
 	return xo.GetAttribute(name)
@@ -562,6 +670,11 @@ func (xo *WorksheetSheetDataRow) GetOutlineLevel() string {
 func (xo *WorksheetSheetDataRow) SetOutlineLevel(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowOutlineLevelAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRow) RemoveOutlineLevel() {
+	name := xml.Name{Local: WorksheetSheetDataRowOutlineLevelAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRow) GetCollapsed() string {
@@ -574,6 +687,11 @@ func (xo *WorksheetSheetDataRow) SetCollapsed(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRow) RemoveCollapsed() {
+	name := xml.Name{Local: WorksheetSheetDataRowCollapsedAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRow) GetThickTop() string {
 	name := xml.Name{Local: WorksheetSheetDataRowThickTopAttrName}
 	return xo.GetAttribute(name)
@@ -582,6 +700,11 @@ func (xo *WorksheetSheetDataRow) GetThickTop() string {
 func (xo *WorksheetSheetDataRow) SetThickTop(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowThickTopAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRow) RemoveThickTop() {
+	name := xml.Name{Local: WorksheetSheetDataRowThickTopAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRow) GetThickBot() string {
@@ -594,6 +717,11 @@ func (xo *WorksheetSheetDataRow) SetThickBot(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRow) RemoveThickBot() {
+	name := xml.Name{Local: WorksheetSheetDataRowThickBotAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRow) GetPh() string {
 	name := xml.Name{Local: WorksheetSheetDataRowPhAttrName}
 	return xo.GetAttribute(name)
@@ -602,6 +730,11 @@ func (xo *WorksheetSheetDataRow) GetPh() string {
 func (xo *WorksheetSheetDataRow) SetPh(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowPhAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRow) RemovePh() {
+	name := xml.Name{Local: WorksheetSheetDataRowPhAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRow) HasCharData() bool {
@@ -669,6 +802,10 @@ func (xo *WorksheetSheetDataRow) NewC() *WorksheetSheetDataRowC {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRow) DeleteC(i int) {
+	xo.cs = append(xo.cs[:i], xo.cs[i+1:]...)
+}
+
 func (xo *WorksheetSheetDataRow) ExtLst() *ExtLst {
 	return xo.extLst
 }
@@ -677,6 +814,10 @@ func (xo *WorksheetSheetDataRow) NewExtLst() *ExtLst {
 	cxo := &ExtLst{nameSpace: xo.nameSpace}
 	xo.extLst = cxo
 	return cxo
+}
+
+func (xo *WorksheetSheetDataRow) DeleteExtLst() {
+	xo.extLst = nil
 }
 
 func (xo *WorksheetSheetDataRowC) Name() string {
@@ -721,6 +862,20 @@ func (xo *WorksheetSheetDataRowC) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorksheetSheetDataRowC) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorksheetSheetDataRowC) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -739,6 +894,11 @@ func (xo *WorksheetSheetDataRowC) SetR(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowC) RemoveR() {
+	name := xml.Name{Local: WorksheetSheetDataRowCRAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowC) GetS() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCSAttrName}
 	return xo.GetAttribute(name)
@@ -747,6 +907,11 @@ func (xo *WorksheetSheetDataRowC) GetS() string {
 func (xo *WorksheetSheetDataRowC) SetS(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCSAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowC) RemoveS() {
+	name := xml.Name{Local: WorksheetSheetDataRowCSAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowC) GetT() string {
@@ -759,6 +924,11 @@ func (xo *WorksheetSheetDataRowC) SetT(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowC) RemoveT() {
+	name := xml.Name{Local: WorksheetSheetDataRowCTAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowC) GetCm() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCCmAttrName}
 	return xo.GetAttribute(name)
@@ -767,6 +937,11 @@ func (xo *WorksheetSheetDataRowC) GetCm() string {
 func (xo *WorksheetSheetDataRowC) SetCm(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCCmAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowC) RemoveCm() {
+	name := xml.Name{Local: WorksheetSheetDataRowCCmAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowC) GetVm() string {
@@ -779,6 +954,11 @@ func (xo *WorksheetSheetDataRowC) SetVm(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowC) RemoveVm() {
+	name := xml.Name{Local: WorksheetSheetDataRowCVmAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowC) GetPh() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCPhAttrName}
 	return xo.GetAttribute(name)
@@ -787,6 +967,11 @@ func (xo *WorksheetSheetDataRowC) GetPh() string {
 func (xo *WorksheetSheetDataRowC) SetPh(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCPhAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowC) RemovePh() {
+	name := xml.Name{Local: WorksheetSheetDataRowCPhAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowC) HasCharData() bool {
@@ -882,6 +1067,10 @@ func (xo *WorksheetSheetDataRowC) NewF() *WorksheetSheetDataRowCF {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRowC) DeleteF() {
+	xo.f = nil
+}
+
 func (xo *WorksheetSheetDataRowC) V() *WorksheetSheetDataRowCV {
 	return xo.v
 }
@@ -890,6 +1079,10 @@ func (xo *WorksheetSheetDataRowC) NewV() *WorksheetSheetDataRowCV {
 	cxo := &WorksheetSheetDataRowCV{nameSpace: xo.nameSpace}
 	xo.v = cxo
 	return cxo
+}
+
+func (xo *WorksheetSheetDataRowC) DeleteV() {
+	xo.v = nil
 }
 
 func (xo *WorksheetSheetDataRowC) Is() *WorksheetSheetDataRowCIs {
@@ -902,6 +1095,10 @@ func (xo *WorksheetSheetDataRowC) NewIs() *WorksheetSheetDataRowCIs {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRowC) DeleteIs() {
+	xo.is = nil
+}
+
 func (xo *WorksheetSheetDataRowC) ExtLst() *ExtLst {
 	return xo.extLst
 }
@@ -910,6 +1107,10 @@ func (xo *WorksheetSheetDataRowC) NewExtLst() *ExtLst {
 	cxo := &ExtLst{nameSpace: xo.nameSpace}
 	xo.extLst = cxo
 	return cxo
+}
+
+func (xo *WorksheetSheetDataRowC) DeleteExtLst() {
+	xo.extLst = nil
 }
 
 func (xo *WorksheetSheetDataRowCF) Name() string {
@@ -954,6 +1155,20 @@ func (xo *WorksheetSheetDataRowCF) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorksheetSheetDataRowCF) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -972,6 +1187,11 @@ func (xo *WorksheetSheetDataRowCF) SetT(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveT() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFTAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowCF) GetAca() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCFAcaAttrName}
 	return xo.GetAttribute(name)
@@ -980,6 +1200,11 @@ func (xo *WorksheetSheetDataRowCF) GetAca() string {
 func (xo *WorksheetSheetDataRowCF) SetAca(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCFAcaAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowCF) RemoveAca() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFAcaAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowCF) GetRef() string {
@@ -992,6 +1217,11 @@ func (xo *WorksheetSheetDataRowCF) SetRef(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveRef() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFRefAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowCF) GetDt2D() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCFDt2DAttrName}
 	return xo.GetAttribute(name)
@@ -1000,6 +1230,11 @@ func (xo *WorksheetSheetDataRowCF) GetDt2D() string {
 func (xo *WorksheetSheetDataRowCF) SetDt2D(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCFDt2DAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowCF) RemoveDt2D() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFDt2DAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowCF) GetDtr() string {
@@ -1012,6 +1247,11 @@ func (xo *WorksheetSheetDataRowCF) SetDtr(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveDtr() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFDtrAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowCF) GetDel1() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCFDel1AttrName}
 	return xo.GetAttribute(name)
@@ -1020,6 +1260,11 @@ func (xo *WorksheetSheetDataRowCF) GetDel1() string {
 func (xo *WorksheetSheetDataRowCF) SetDel1(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCFDel1AttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowCF) RemoveDel1() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFDel1AttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowCF) GetDel2() string {
@@ -1032,6 +1277,11 @@ func (xo *WorksheetSheetDataRowCF) SetDel2(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveDel2() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFDel2AttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowCF) GetR1() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCFR1AttrName}
 	return xo.GetAttribute(name)
@@ -1040,6 +1290,11 @@ func (xo *WorksheetSheetDataRowCF) GetR1() string {
 func (xo *WorksheetSheetDataRowCF) SetR1(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCFR1AttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowCF) RemoveR1() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFR1AttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowCF) GetR2() string {
@@ -1052,6 +1307,11 @@ func (xo *WorksheetSheetDataRowCF) SetR2(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveR2() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFR2AttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowCF) GetCa() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCFCaAttrName}
 	return xo.GetAttribute(name)
@@ -1060,6 +1320,11 @@ func (xo *WorksheetSheetDataRowCF) GetCa() string {
 func (xo *WorksheetSheetDataRowCF) SetCa(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCFCaAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowCF) RemoveCa() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFCaAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowCF) GetSi() string {
@@ -1072,6 +1337,11 @@ func (xo *WorksheetSheetDataRowCF) SetSi(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorksheetSheetDataRowCF) RemoveSi() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFSiAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorksheetSheetDataRowCF) GetBx() string {
 	name := xml.Name{Local: WorksheetSheetDataRowCFBxAttrName}
 	return xo.GetAttribute(name)
@@ -1080,6 +1350,11 @@ func (xo *WorksheetSheetDataRowCF) GetBx() string {
 func (xo *WorksheetSheetDataRowCF) SetBx(value string) {
 	name := xml.Name{Local: WorksheetSheetDataRowCFBxAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetSheetDataRowCF) RemoveBx() {
+	name := xml.Name{Local: WorksheetSheetDataRowCFBxAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetSheetDataRowCF) HasCharData() bool {
@@ -1145,6 +1420,20 @@ func (xo *WorksheetSheetDataRowCV) SetAttribute(name xml.Name, value string) {
 	}
 
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *WorksheetSheetDataRowCV) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
 }
 
 func (xo *WorksheetSheetDataRowCV) SetNameSpaceAttribute(value string) {
@@ -1219,6 +1508,20 @@ func (xo *WorksheetSheetDataRowCIs) SetAttribute(name xml.Name, value string) {
 	}
 
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *WorksheetSheetDataRowCIs) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
 }
 
 func (xo *WorksheetSheetDataRowCIs) SetNameSpaceAttribute(value string) {
@@ -1322,6 +1625,10 @@ func (xo *WorksheetSheetDataRowCIs) NewPlainText() *PlainText {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRowCIs) DeletePlainText() {
+	xo.plainText = nil
+}
+
 func (xo *WorksheetSheetDataRowCIs) RichTexts() []*RichText {
 	return xo.richTexts
 }
@@ -1330,6 +1637,10 @@ func (xo *WorksheetSheetDataRowCIs) NewRichText() *RichText {
 	cxo := &RichText{nameSpace: xo.nameSpace}
 	xo.richTexts = append(xo.richTexts, cxo)
 	return cxo
+}
+
+func (xo *WorksheetSheetDataRowCIs) DeleteRichText(i int) {
+	xo.richTexts = append(xo.richTexts[:i], xo.richTexts[i+1:]...)
 }
 
 func (xo *WorksheetSheetDataRowCIs) RPhs() []*RPh {
@@ -1342,6 +1653,10 @@ func (xo *WorksheetSheetDataRowCIs) NewRPh() *RPh {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRowCIs) DeleteRPh(i int) {
+	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
+}
+
 func (xo *WorksheetSheetDataRowCIs) PhoneticPr() *PhoneticPr {
 	return xo.phoneticPr
 }
@@ -1350,6 +1665,10 @@ func (xo *WorksheetSheetDataRowCIs) NewPhoneticPr() *PhoneticPr {
 	cxo := &PhoneticPr{nameSpace: xo.nameSpace}
 	xo.phoneticPr = cxo
 	return cxo
+}
+
+func (xo *WorksheetSheetDataRowCIs) DeletePhoneticPr() {
+	xo.phoneticPr = nil
 }
 
 func (xo *WorksheetTableParts) Name() string {
@@ -1394,6 +1713,20 @@ func (xo *WorksheetTableParts) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorksheetTableParts) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorksheetTableParts) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -1410,6 +1743,11 @@ func (xo *WorksheetTableParts) GetCount() string {
 func (xo *WorksheetTableParts) SetCount(value string) {
 	name := xml.Name{Local: WorksheetTablePartsCountAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetTableParts) RemoveCount() {
+	name := xml.Name{Local: WorksheetTablePartsCountAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetTableParts) HasCharData() bool {
@@ -1463,6 +1801,10 @@ func (xo *WorksheetTableParts) NewTablePart() *WorksheetTablePartsTablePart {
 	return cxo
 }
 
+func (xo *WorksheetTableParts) DeleteTablePart(i int) {
+	xo.tableParts = append(xo.tableParts[:i], xo.tableParts[i+1:]...)
+}
+
 func (xo *WorksheetTablePartsTablePart) Name() string {
 	return WorksheetTablePartsTablePartTagName
 }
@@ -1505,6 +1847,20 @@ func (xo *WorksheetTablePartsTablePart) SetAttribute(name xml.Name, value string
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorksheetTablePartsTablePart) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorksheetTablePartsTablePart) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -1521,6 +1877,11 @@ func (xo *WorksheetTablePartsTablePart) GetId(nameSpace string) string {
 func (xo *WorksheetTablePartsTablePart) SetId(nameSpace, value string) {
 	name := xml.Name{Space: nameSpace, Local: WorksheetTablePartsTablePartIdAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorksheetTablePartsTablePart) RemoveId(nameSpace string) {
+	name := xml.Name{Space: nameSpace, Local: WorksheetTablePartsTablePartIdAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorksheetTablePartsTablePart) HasCharData() bool {

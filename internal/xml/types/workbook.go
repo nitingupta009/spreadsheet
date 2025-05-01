@@ -105,6 +105,20 @@ func (xo *Workbook) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *Workbook) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *Workbook) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -178,6 +192,10 @@ func (xo *Workbook) NewSheets() *WorkbookSheets {
 	return cxo
 }
 
+func (xo *Workbook) DeleteSheets() {
+	xo.sheets = nil
+}
+
 func (xo *Workbook) DefinedNames() *WorkbookDefinedNames {
 	return xo.definedNames
 }
@@ -186,6 +204,10 @@ func (xo *Workbook) NewDefinedNames() *WorkbookDefinedNames {
 	cxo := &WorkbookDefinedNames{nameSpace: xo.nameSpace}
 	xo.definedNames = cxo
 	return cxo
+}
+
+func (xo *Workbook) DeleteDefinedNames() {
+	xo.definedNames = nil
 }
 
 func (xo *WorkbookSheets) Name() string {
@@ -228,6 +250,20 @@ func (xo *WorkbookSheets) SetAttribute(name xml.Name, value string) {
 	}
 
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *WorkbookSheets) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
 }
 
 func (xo *WorkbookSheets) SetNameSpaceAttribute(value string) {
@@ -289,6 +325,10 @@ func (xo *WorkbookSheets) NewSheet() *WorkbookSheetsSheet {
 	return cxo
 }
 
+func (xo *WorkbookSheets) DeleteSheet(i int) {
+	xo.sheets = append(xo.sheets[:i], xo.sheets[i+1:]...)
+}
+
 func (xo *WorkbookSheetsSheet) Name() string {
 	return WorkbookSheetsSheetTagName
 }
@@ -331,6 +371,20 @@ func (xo *WorkbookSheetsSheet) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorkbookSheetsSheet) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorkbookSheetsSheet) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -349,6 +403,11 @@ func (xo *WorkbookSheetsSheet) SetName(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookSheetsSheet) RemoveName() {
+	name := xml.Name{Local: WorkbookSheetsSheetNameAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookSheetsSheet) GetSheetId() string {
 	name := xml.Name{Local: WorkbookSheetsSheetSheetIdAttrName}
 	return xo.GetAttribute(name)
@@ -357,6 +416,11 @@ func (xo *WorkbookSheetsSheet) GetSheetId() string {
 func (xo *WorkbookSheetsSheet) SetSheetId(value string) {
 	name := xml.Name{Local: WorkbookSheetsSheetSheetIdAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookSheetsSheet) RemoveSheetId() {
+	name := xml.Name{Local: WorkbookSheetsSheetSheetIdAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookSheetsSheet) GetState() string {
@@ -369,6 +433,11 @@ func (xo *WorkbookSheetsSheet) SetState(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookSheetsSheet) RemoveState() {
+	name := xml.Name{Local: WorkbookSheetsSheetStateAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookSheetsSheet) GetId(nameSpace string) string {
 	name := xml.Name{Space: nameSpace, Local: WorkbookSheetsSheetIdAttrName}
 	return xo.GetAttribute(name)
@@ -377,6 +446,11 @@ func (xo *WorkbookSheetsSheet) GetId(nameSpace string) string {
 func (xo *WorkbookSheetsSheet) SetId(nameSpace, value string) {
 	name := xml.Name{Space: nameSpace, Local: WorkbookSheetsSheetIdAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookSheetsSheet) RemoveId(nameSpace string) {
+	name := xml.Name{Space: nameSpace, Local: WorkbookSheetsSheetIdAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookSheetsSheet) HasCharData() bool {
@@ -444,6 +518,20 @@ func (xo *WorkbookDefinedNames) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorkbookDefinedNames) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorkbookDefinedNames) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -503,6 +591,10 @@ func (xo *WorkbookDefinedNames) NewDefinedName() *WorkbookDefinedNamesDefinedNam
 	return cxo
 }
 
+func (xo *WorkbookDefinedNames) DeleteDefinedName(i int) {
+	xo.definedNames = append(xo.definedNames[:i], xo.definedNames[i+1:]...)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) Name() string {
 	return WorkbookDefinedNamesDefinedNameTagName
 }
@@ -545,6 +637,20 @@ func (xo *WorkbookDefinedNamesDefinedName) SetAttribute(name xml.Name, value str
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -563,6 +669,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetName(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveName() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameNameAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetComment() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
 	return xo.GetAttribute(name)
@@ -571,6 +682,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetComment() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetComment(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveComment() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCommentAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetCustomMenu() string {
@@ -583,6 +699,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetCustomMenu(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveCustomMenu() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameCustomMenuAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetDescription() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
 	return xo.GetAttribute(name)
@@ -591,6 +712,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetDescription() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetDescription(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveDescription() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameDescriptionAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetHelp() string {
@@ -603,6 +729,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetHelp(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveHelp() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHelpAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetStatusBar() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
 	return xo.GetAttribute(name)
@@ -611,6 +742,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetStatusBar() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetStatusBar(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveStatusBar() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameStatusBarAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetLocalSheetId() string {
@@ -623,6 +759,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetLocalSheetId(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveLocalSheetId() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameLocalSheetIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetHidden() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
 	return xo.GetAttribute(name)
@@ -631,6 +772,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetHidden() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetHidden(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveHidden() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameHiddenAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetFunction() string {
@@ -643,6 +789,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetFunction(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveFunction() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetVbProcedure() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
 	return xo.GetAttribute(name)
@@ -651,6 +802,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetVbProcedure() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetVbProcedure(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveVbProcedure() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameVbProcedureAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetXlm() string {
@@ -663,6 +819,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetXlm(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveXlm() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameXlmAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetFunctionGroupId() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
 	return xo.GetAttribute(name)
@@ -671,6 +832,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetFunctionGroupId() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetFunctionGroupId(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveFunctionGroupId() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameFunctionGroupIdAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetShortcutKey() string {
@@ -683,6 +849,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetShortcutKey(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemoveShortcutKey() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameShortcutKeyAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetPublishToServer() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNamePublishToServerAttrName}
 	return xo.GetAttribute(name)
@@ -693,6 +864,11 @@ func (xo *WorkbookDefinedNamesDefinedName) SetPublishToServer(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *WorkbookDefinedNamesDefinedName) RemovePublishToServer() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNamePublishToServerAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *WorkbookDefinedNamesDefinedName) GetWorkbookParameter() string {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
 	return xo.GetAttribute(name)
@@ -701,6 +877,11 @@ func (xo *WorkbookDefinedNamesDefinedName) GetWorkbookParameter() string {
 func (xo *WorkbookDefinedNamesDefinedName) SetWorkbookParameter(value string) {
 	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) RemoveWorkbookParameter() {
+	name := xml.Name{Local: WorkbookDefinedNamesDefinedNameWorkbookParameterAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) HasCharData() bool {

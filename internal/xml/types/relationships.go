@@ -68,6 +68,20 @@ func (xo *Relationships) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *Relationships) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *Relationships) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -127,6 +141,10 @@ func (xo *Relationships) NewRelationship() *RelationshipsRelationship {
 	return cxo
 }
 
+func (xo *Relationships) DeleteRelationship(i int) {
+	xo.relationships = append(xo.relationships[:i], xo.relationships[i+1:]...)
+}
+
 func (xo *RelationshipsRelationship) Name() string {
 	return RelationshipsRelationshipTagName
 }
@@ -169,6 +187,20 @@ func (xo *RelationshipsRelationship) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *RelationshipsRelationship) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *RelationshipsRelationship) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -187,6 +219,11 @@ func (xo *RelationshipsRelationship) SetId(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *RelationshipsRelationship) RemoveId() {
+	name := xml.Name{Local: RelationshipsRelationshipIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *RelationshipsRelationship) GetType() string {
 	name := xml.Name{Local: RelationshipsRelationshipTypeAttrName}
 	return xo.GetAttribute(name)
@@ -195,6 +232,11 @@ func (xo *RelationshipsRelationship) GetType() string {
 func (xo *RelationshipsRelationship) SetType(value string) {
 	name := xml.Name{Local: RelationshipsRelationshipTypeAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *RelationshipsRelationship) RemoveType() {
+	name := xml.Name{Local: RelationshipsRelationshipTypeAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *RelationshipsRelationship) GetTarget() string {
@@ -207,6 +249,11 @@ func (xo *RelationshipsRelationship) SetTarget(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *RelationshipsRelationship) RemoveTarget() {
+	name := xml.Name{Local: RelationshipsRelationshipTargetAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *RelationshipsRelationship) GetTargetMode() string {
 	name := xml.Name{Local: RelationshipsRelationshipTargetModeAttrName}
 	return xo.GetAttribute(name)
@@ -215,6 +262,11 @@ func (xo *RelationshipsRelationship) GetTargetMode() string {
 func (xo *RelationshipsRelationship) SetTargetMode(value string) {
 	name := xml.Name{Local: RelationshipsRelationshipTargetModeAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *RelationshipsRelationship) RemoveTargetMode() {
+	name := xml.Name{Local: RelationshipsRelationshipTargetModeAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *RelationshipsRelationship) HasCharData() bool {

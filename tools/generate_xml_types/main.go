@@ -231,6 +231,21 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
+	writeLine(w, "func (xo *%s) RemoveAttribute(name xml.Name) {", name)
+	writeLine(w, "\tvar length int")
+	writeLine(w, "\tfor i := 0; i < len(xo.attrs); i++ {")
+	writeLine(w, "\t\tif xo.attrs[i].Name == name {")
+	writeLine(w, "\t\t\tcontinue")
+	writeLine(w, "\t\t}")
+	writeLine(w, "")
+	writeLine(w, "\t\txo.attrs[length] = xo.attrs[i]")
+	writeLine(w, "\t\tlength += 1")
+	writeLine(w, "\t}")
+	writeLine(w, "")
+	writeLine(w, "\txo.attrs = xo.attrs[:length]")
+	writeLine(w, "}")
+
+	writeLine(w, "")
 	writeLine(w, "func (xo *%s) SetNameSpaceAttribute(value string) {", name)
 	writeLine(w, "\txo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)")
 	writeLine(w, "}")
@@ -246,25 +261,38 @@ func writeMethods(w io.Writer, name string, elem *element) {
 		if attr.NameSpace {
 			writeLine(w, "func (xo *%s) Get%s(nameSpace string) string {", name, attrName)
 			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, attrName)
+			writeLine(w, "\treturn xo.GetAttribute(name)")
+			writeLine(w, "}")
+
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) Set%s(nameSpace, value string) {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, attrName)
+			writeLine(w, "\txo.SetAttribute(name, value)")
+			writeLine(w, "}")
+
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) Remove%s(nameSpace string) {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, attrName)
+			writeLine(w, "\txo.RemoveAttribute(name)")
+			writeLine(w, "}")
 		} else {
 			writeLine(w, "func (xo *%s) Get%s() string {", name, attrName)
 			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, attrName)
-		}
+			writeLine(w, "\treturn xo.GetAttribute(name)")
+			writeLine(w, "}")
 
-		writeLine(w, "\treturn xo.GetAttribute(name)")
-		writeLine(w, "}")
-
-		writeLine(w, "")
-		if attr.NameSpace {
-			writeLine(w, "func (xo *%s) Set%s(nameSpace, value string) {", name, attrName)
-			writeLine(w, "\tname := xml.Name{Space: nameSpace, Local: %s%sAttrName}", name, attrName)
-		} else {
+			writeLine(w, "")
 			writeLine(w, "func (xo *%s) Set%s(value string) {", name, attrName)
 			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, attrName)
-		}
+			writeLine(w, "\txo.SetAttribute(name, value)")
+			writeLine(w, "}")
 
-		writeLine(w, "\txo.SetAttribute(name, value)")
-		writeLine(w, "}")
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) Remove%s() {", name, attrName)
+			writeLine(w, "\tname := xml.Name{Local: %s%sAttrName}", name, attrName)
+			writeLine(w, "\txo.RemoveAttribute(name)")
+			writeLine(w, "}")
+		}
 	}
 
 	writeLine(w, "")
@@ -415,6 +443,11 @@ func writeMethods(w io.Writer, name string, elem *element) {
 			writeLine(w, "\txo.%ss = append(xo.%ss, cxo)", childLowerName, childLowerName)
 			writeLine(w, "\treturn cxo")
 			writeLine(w, "}")
+
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) Delete%s(i int) {", name, childName)
+			writeLine(w, "\txo.%ss = append(xo.%ss[:i], xo.%ss[i+1:]...)", childLowerName, childLowerName, childLowerName)
+			writeLine(w, "}")
 		default:
 			writeLine(w, "")
 			writeLine(w, "func (xo *%s) %s() *%s {", name, childName, childTypeName)
@@ -426,6 +459,11 @@ func writeMethods(w io.Writer, name string, elem *element) {
 			writeLine(w, "\tcxo := &%s{nameSpace: xo.nameSpace}", childTypeName)
 			writeLine(w, "\txo.%s = cxo", childLowerName)
 			writeLine(w, "\treturn cxo")
+			writeLine(w, "}")
+
+			writeLine(w, "")
+			writeLine(w, "func (xo *%s) Delete%s() {", name, childName)
+			writeLine(w, "\txo.%s = nil", childLowerName)
 			writeLine(w, "}")
 		}
 	}

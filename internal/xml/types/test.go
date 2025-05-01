@@ -85,6 +85,20 @@ func (xo *Test) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *Test) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *Test) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -158,6 +172,10 @@ func (xo *Test) NewItem1() *TestItem1 {
 	return cxo
 }
 
+func (xo *Test) DeleteItem1() {
+	xo.item1 = nil
+}
+
 func (xo *Test) Item2() *TestItem2 {
 	return xo.item2
 }
@@ -166,6 +184,10 @@ func (xo *Test) NewItem2() *TestItem2 {
 	cxo := &TestItem2{nameSpace: xo.nameSpace}
 	xo.item2 = cxo
 	return cxo
+}
+
+func (xo *Test) DeleteItem2() {
+	xo.item2 = nil
 }
 
 func (xo *TestItem1) Name() string {
@@ -210,6 +232,20 @@ func (xo *TestItem1) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *TestItem1) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *TestItem1) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -228,6 +264,11 @@ func (xo *TestItem1) SetAttr1(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *TestItem1) RemoveAttr1() {
+	name := xml.Name{Local: TestItem1Attr1AttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *TestItem1) GetAttr2() string {
 	name := xml.Name{Local: TestItem1Attr2AttrName}
 	return xo.GetAttribute(name)
@@ -238,6 +279,11 @@ func (xo *TestItem1) SetAttr2(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *TestItem1) RemoveAttr2() {
+	name := xml.Name{Local: TestItem1Attr2AttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *TestItem1) GetAttr3(nameSpace string) string {
 	name := xml.Name{Space: nameSpace, Local: TestItem1Attr3AttrName}
 	return xo.GetAttribute(name)
@@ -246,6 +292,11 @@ func (xo *TestItem1) GetAttr3(nameSpace string) string {
 func (xo *TestItem1) SetAttr3(nameSpace, value string) {
 	name := xml.Name{Space: nameSpace, Local: TestItem1Attr3AttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem1) RemoveAttr3(nameSpace string) {
+	name := xml.Name{Space: nameSpace, Local: TestItem1Attr3AttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *TestItem1) HasCharData() bool {
@@ -299,6 +350,10 @@ func (xo *TestItem1) NewSubItem() *TestItem1SubItem {
 	return cxo
 }
 
+func (xo *TestItem1) DeleteSubItem(i int) {
+	xo.subItems = append(xo.subItems[:i], xo.subItems[i+1:]...)
+}
+
 func (xo *TestItem1SubItem) Name() string {
 	return TestItem1SubItemTagName
 }
@@ -339,6 +394,20 @@ func (xo *TestItem1SubItem) SetAttribute(name xml.Name, value string) {
 	}
 
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *TestItem1SubItem) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
 }
 
 func (xo *TestItem1SubItem) SetNameSpaceAttribute(value string) {
@@ -415,6 +484,20 @@ func (xo *TestItem2) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *TestItem2) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *TestItem2) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -433,6 +516,11 @@ func (xo *TestItem2) SetAttr4(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *TestItem2) RemoveAttr4() {
+	name := xml.Name{Local: TestItem2Attr4AttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *TestItem2) GetAttr5() string {
 	name := xml.Name{Local: TestItem2Attr5AttrName}
 	return xo.GetAttribute(name)
@@ -441,6 +529,11 @@ func (xo *TestItem2) GetAttr5() string {
 func (xo *TestItem2) SetAttr5(value string) {
 	name := xml.Name{Local: TestItem2Attr5AttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *TestItem2) RemoveAttr5() {
+	name := xml.Name{Local: TestItem2Attr5AttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *TestItem2) HasCharData() bool {

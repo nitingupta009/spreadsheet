@@ -73,6 +73,20 @@ func (xo *ContentTypes) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *ContentTypes) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *ContentTypes) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -146,6 +160,10 @@ func (xo *ContentTypes) NewDefault() *ContentTypesDefault {
 	return cxo
 }
 
+func (xo *ContentTypes) DeleteDefault(i int) {
+	xo.defaults = append(xo.defaults[:i], xo.defaults[i+1:]...)
+}
+
 func (xo *ContentTypes) Overrides() []*ContentTypesOverride {
 	return xo.overrides
 }
@@ -154,6 +172,10 @@ func (xo *ContentTypes) NewOverride() *ContentTypesOverride {
 	cxo := &ContentTypesOverride{nameSpace: xo.nameSpace}
 	xo.overrides = append(xo.overrides, cxo)
 	return cxo
+}
+
+func (xo *ContentTypes) DeleteOverride(i int) {
+	xo.overrides = append(xo.overrides[:i], xo.overrides[i+1:]...)
 }
 
 func (xo *ContentTypesDefault) Name() string {
@@ -198,6 +220,20 @@ func (xo *ContentTypesDefault) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *ContentTypesDefault) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *ContentTypesDefault) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -216,6 +252,11 @@ func (xo *ContentTypesDefault) SetExtension(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *ContentTypesDefault) RemoveExtension() {
+	name := xml.Name{Local: ContentTypesDefaultExtensionAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *ContentTypesDefault) GetContentType() string {
 	name := xml.Name{Local: ContentTypesDefaultContentTypeAttrName}
 	return xo.GetAttribute(name)
@@ -224,6 +265,11 @@ func (xo *ContentTypesDefault) GetContentType() string {
 func (xo *ContentTypesDefault) SetContentType(value string) {
 	name := xml.Name{Local: ContentTypesDefaultContentTypeAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *ContentTypesDefault) RemoveContentType() {
+	name := xml.Name{Local: ContentTypesDefaultContentTypeAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *ContentTypesDefault) HasCharData() bool {
@@ -291,6 +337,20 @@ func (xo *ContentTypesOverride) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
+func (xo *ContentTypesOverride) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
 func (xo *ContentTypesOverride) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
@@ -309,6 +369,11 @@ func (xo *ContentTypesOverride) SetPartName(value string) {
 	xo.SetAttribute(name, value)
 }
 
+func (xo *ContentTypesOverride) RemovePartName() {
+	name := xml.Name{Local: ContentTypesOverridePartNameAttrName}
+	xo.RemoveAttribute(name)
+}
+
 func (xo *ContentTypesOverride) GetContentType() string {
 	name := xml.Name{Local: ContentTypesOverrideContentTypeAttrName}
 	return xo.GetAttribute(name)
@@ -317,6 +382,11 @@ func (xo *ContentTypesOverride) GetContentType() string {
 func (xo *ContentTypesOverride) SetContentType(value string) {
 	name := xml.Name{Local: ContentTypesOverrideContentTypeAttrName}
 	xo.SetAttribute(name, value)
+}
+
+func (xo *ContentTypesOverride) RemoveContentType() {
+	name := xml.Name{Local: ContentTypesOverrideContentTypeAttrName}
+	xo.RemoveAttribute(name)
 }
 
 func (xo *ContentTypesOverride) HasCharData() bool {

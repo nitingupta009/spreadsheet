@@ -1,0 +1,13 @@
+<elements>
+  <element tag="sst">
+    <attribute name="count"/>
+    <attribute name="uniqueCount"/>
+    <element tag="si" multiple="1">
+      <element name="PlainText" shared="1"/>
+      <element name="RichText" shared="1" multiple="1"/>
+      <element name="RPh" shared="1" multiple="1"/>
+      <element name="PhoneticPr" shared="1"/>
+    </element>
+    <element name="ExtLst" shared="1"/>
+  </element>
+</elements>

@@ -11,6 +11,7 @@ type Workbook struct {
 	spr               *Spreadsheet
 	xo                *types.Workbook
 	rels              *relationships
+	sst               *sharedStrings
 	wsMap             map[string]*Worksheet
 	maxSheetId        int
 	maxSheetPathIndex int
@@ -35,6 +36,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
 	spr.addPartFile(wbPath, wb.xo)
 	wb.rels = spr.newRels(wbPath)
+	wb.newSharedStrings()
 }
 
 func (spr *Spreadsheet) readWorkbook() error {
@@ -83,6 +85,11 @@ func (spr *Spreadsheet) readWorkbook() error {
 	}
 
 	wb.rels = rels
+
+	if err := wb.readSharedStrings(); err != nil {
+		return err
+	}
+
 	if err := wb.readWorksheets(); err != nil {
 		return err
 	}

@@ -2,6 +2,7 @@ package spreadsheet
 
 import (
 	"fmt"
+	"hash/fnv"
 	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -50,6 +51,85 @@ func NewRichText(str string) *RichText {
 	pt := rt.xo.NewPlainText()
 	pt.SetCharData(str)
 	return rt
+}
+
+func (rt *RichText) hash() string {
+	h := fnv.New128a()
+	if fontName := rt.FontName(); fontName != "" {
+		fmt.Fprintf(h, "%s", fontName)
+	}
+
+	if charset, ok := rt.Charset(); ok {
+		fmt.Fprintf(h, "%d", charset)
+	}
+
+	if fontFamily, ok := rt.FontFamily(); ok {
+		fmt.Fprintf(h, "%d", fontFamily)
+	}
+
+	if rt.Bold() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rt.Italic() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rt.Strike() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rt.Outline() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rt.Shadow() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rt.Condense() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rt.Extend() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if color := rt.Color(); color != nil {
+		fmt.Fprintf(h, "%s", color.hash())
+	}
+
+	if fontSize := rt.FontSize(); fontSize > 0.0 {
+		fmt.Fprintf(h, "%g", fontSize)
+	}
+
+	if underline := rt.Underline(); underline != UnderlineNone {
+		fmt.Fprintf(h, "%s", underline)
+	}
+
+	if verticalAlign := rt.VerticalAlign(); verticalAlign != VerticalAlignBaseline {
+		fmt.Fprintf(h, "%s", verticalAlign)
+	}
+
+	if fontScheme := rt.FontScheme(); fontScheme != FontSchemeNone {
+		fmt.Fprintf(h, "%s", fontScheme)
+	}
+
+	return string(h.Sum(nil))
 }
 
 func (rt *RichText) FontName() string {
@@ -753,6 +833,35 @@ func (rt *RichText) SetFontScheme(value FontScheme) {
 	}
 
 	scheme.SetVal(string(value))
+}
+
+func (color *Color) hash() string {
+	h := fnv.New32a()
+	if auto, ok := color.Auto(); ok {
+		if auto {
+			fmt.Fprintf(h, "%d", 1)
+		} else {
+			fmt.Fprintf(h, "%d", 0)
+		}
+	}
+
+	if index, ok := color.Index(); ok {
+		fmt.Fprintf(h, "%d", index)
+	}
+
+	if rgb, ok := color.RGB(); ok {
+		fmt.Fprintf(h, "%d", rgb)
+	}
+
+	if theme, ok := color.Theme(); ok {
+		fmt.Fprintf(h, "%d", theme)
+	}
+
+	if tint := color.Tint(); tint != 0.0 {
+		fmt.Fprintf(h, "%g", tint)
+	}
+
+	return string(h.Sum(nil))
 }
 
 func (color *Color) Auto() (bool, bool) {

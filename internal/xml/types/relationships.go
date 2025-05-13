@@ -141,8 +141,8 @@ func (xo *Relationships) NewRelationship() *RelationshipsRelationship {
 	return cxo
 }
 
-func (xo *Relationships) DeleteRelationship(i int) {
-	xo.relationships = append(xo.relationships[:i], xo.relationships[i+1:]...)
+func (xo *Relationships) DeleteRelationships() {
+	xo.relationships = nil
 }
 
 func (xo *RelationshipsRelationship) Name() string {

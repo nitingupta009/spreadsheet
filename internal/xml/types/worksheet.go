@@ -51,12 +51,12 @@ type WorksheetSheetDataRowCV struct {
 }
 
 type WorksheetSheetDataRowCIs struct {
-	nameSpace  string
-	attrs      []*xml.Attr
-	plainText  *PlainText
-	richTexts  []*RichText
-	rPhs       []*RPh
-	phoneticPr *PhoneticPr
+	nameSpace    string
+	attrs        []*xml.Attr
+	plainText    *PlainText
+	richTextRuns []*RichTextRun
+	rPhs         []*RPh
+	phoneticPr   *PhoneticPr
 }
 
 type WorksheetTableParts struct {
@@ -802,8 +802,8 @@ func (xo *WorksheetSheetDataRow) NewC() *WorksheetSheetDataRowC {
 	return cxo
 }
 
-func (xo *WorksheetSheetDataRow) DeleteC(i int) {
-	xo.cs = append(xo.cs[:i], xo.cs[i+1:]...)
+func (xo *WorksheetSheetDataRow) DeleteCs() {
+	xo.cs = nil
 }
 
 func (xo *WorksheetSheetDataRow) ExtLst() *ExtLst {
@@ -1557,11 +1557,11 @@ func (xo *WorksheetSheetDataRowCIs) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextTagName}
+	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
-		for _, cxo := range xo.richTexts {
+		for _, cxo := range xo.richTextRuns {
 			ch1 <- cxo
 		}
 	}()
@@ -1598,9 +1598,9 @@ func (xo *WorksheetSheetDataRowCIs) NewChild(name xml.Name) Element {
 		cxo := &PlainText{}
 		xo.plainText = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextTagName}:
-		cxo := &RichText{}
-		xo.richTexts = append(xo.richTexts, cxo)
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}:
+		cxo := &RichTextRun{}
+		xo.richTextRuns = append(xo.richTextRuns, cxo)
 		return cxo
 	case xml.Name{Space: xo.nameSpace, Local: RPhTagName}:
 		cxo := &RPh{}
@@ -1629,18 +1629,18 @@ func (xo *WorksheetSheetDataRowCIs) DeletePlainText() {
 	xo.plainText = nil
 }
 
-func (xo *WorksheetSheetDataRowCIs) RichTexts() []*RichText {
-	return xo.richTexts
+func (xo *WorksheetSheetDataRowCIs) RichTextRuns() []*RichTextRun {
+	return xo.richTextRuns
 }
 
-func (xo *WorksheetSheetDataRowCIs) NewRichText() *RichText {
-	cxo := &RichText{nameSpace: xo.nameSpace}
-	xo.richTexts = append(xo.richTexts, cxo)
+func (xo *WorksheetSheetDataRowCIs) NewRichTextRun() *RichTextRun {
+	cxo := &RichTextRun{nameSpace: xo.nameSpace}
+	xo.richTextRuns = append(xo.richTextRuns, cxo)
 	return cxo
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRichText(i int) {
-	xo.richTexts = append(xo.richTexts[:i], xo.richTexts[i+1:]...)
+func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRuns() {
+	xo.richTextRuns = nil
 }
 
 func (xo *WorksheetSheetDataRowCIs) RPhs() []*RPh {
@@ -1653,8 +1653,8 @@ func (xo *WorksheetSheetDataRowCIs) NewRPh() *RPh {
 	return cxo
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRPh(i int) {
-	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
+func (xo *WorksheetSheetDataRowCIs) DeleteRPhs() {
+	xo.rPhs = nil
 }
 
 func (xo *WorksheetSheetDataRowCIs) PhoneticPr() *PhoneticPr {
@@ -1801,8 +1801,8 @@ func (xo *WorksheetTableParts) NewTablePart() *WorksheetTablePartsTablePart {
 	return cxo
 }
 
-func (xo *WorksheetTableParts) DeleteTablePart(i int) {
-	xo.tableParts = append(xo.tableParts[:i], xo.tableParts[i+1:]...)
+func (xo *WorksheetTableParts) DeleteTableParts() {
+	xo.tableParts = nil
 }
 
 func (xo *WorksheetTablePartsTablePart) Name() string {

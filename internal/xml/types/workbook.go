@@ -325,8 +325,8 @@ func (xo *WorkbookSheets) NewSheet() *WorkbookSheetsSheet {
 	return cxo
 }
 
-func (xo *WorkbookSheets) DeleteSheet(i int) {
-	xo.sheets = append(xo.sheets[:i], xo.sheets[i+1:]...)
+func (xo *WorkbookSheets) DeleteSheets() {
+	xo.sheets = nil
 }
 
 func (xo *WorkbookSheetsSheet) Name() string {
@@ -591,8 +591,8 @@ func (xo *WorkbookDefinedNames) NewDefinedName() *WorkbookDefinedNamesDefinedNam
 	return cxo
 }
 
-func (xo *WorkbookDefinedNames) DeleteDefinedName(i int) {
-	xo.definedNames = append(xo.definedNames[:i], xo.definedNames[i+1:]...)
+func (xo *WorkbookDefinedNames) DeleteDefinedNames() {
+	xo.definedNames = nil
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) Name() string {

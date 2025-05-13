@@ -445,8 +445,8 @@ func writeMethods(w io.Writer, name string, elem *element) {
 			writeLine(w, "}")
 
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Delete%s(i int) {", name, childName)
-			writeLine(w, "\txo.%ss = append(xo.%ss[:i], xo.%ss[i+1:]...)", childLowerName, childLowerName, childLowerName)
+			writeLine(w, "func (xo *%s) Delete%ss() {", name, childName)
+			writeLine(w, "\txo.%ss = nil", childLowerName)
 			writeLine(w, "}")
 		default:
 			writeLine(w, "")

@@ -10,104 +10,104 @@ type PlainText struct {
 	charData  string
 }
 
-type RichText struct {
+type RichTextRun struct {
 	nameSpace string
 	attrs     []*xml.Attr
-	rPr       *RichTextRPr
+	rPr       *RichTextRunRPr
 	plainText *PlainText
 }
 
-type RichTextRPr struct {
+type RichTextRunRPr struct {
 	nameSpace string
 	attrs     []*xml.Attr
-	rFont     *RichTextRPrRFont
-	charset   *RichTextRPrCharset
-	family    *RichTextRPrFamily
-	b         *RichTextRPrB
-	i         *RichTextRPrI
-	strike    *RichTextRPrStrike
-	outline   *RichTextRPrOutline
-	shadow    *RichTextRPrShadow
-	condense  *RichTextRPrCondense
-	extend    *RichTextRPrExtend
-	color     *RichTextRPrColor
-	sz        *RichTextRPrSz
-	u         *RichTextRPrU
-	vertAlign *RichTextRPrVertAlign
-	scheme    *RichTextRPrScheme
+	rFont     *RichTextRunRPrRFont
+	charset   *RichTextRunRPrCharset
+	family    *RichTextRunRPrFamily
+	b         *RichTextRunRPrB
+	i         *RichTextRunRPrI
+	strike    *RichTextRunRPrStrike
+	outline   *RichTextRunRPrOutline
+	shadow    *RichTextRunRPrShadow
+	condense  *RichTextRunRPrCondense
+	extend    *RichTextRunRPrExtend
+	color     *RichTextRunRPrColor
+	sz        *RichTextRunRPrSz
+	u         *RichTextRunRPrU
+	vertAlign *RichTextRunRPrVertAlign
+	scheme    *RichTextRunRPrScheme
 }
 
-type RichTextRPrRFont struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRPrCharset struct {
+type RichTextRunRPrRFont struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrFamily struct {
+type RichTextRunRPrCharset struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrB struct {
+type RichTextRunRPrFamily struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrI struct {
+type RichTextRunRPrB struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrStrike struct {
+type RichTextRunRPrI struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrOutline struct {
+type RichTextRunRPrStrike struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrShadow struct {
+type RichTextRunRPrOutline struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrCondense struct {
+type RichTextRunRPrShadow struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrExtend struct {
+type RichTextRunRPrCondense struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrColor struct {
+type RichTextRunRPrExtend struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrSz struct {
+type RichTextRunRPrColor struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrU struct {
+type RichTextRunRPrSz struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrVertAlign struct {
+type RichTextRunRPrU struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
 
-type RichTextRPrScheme struct {
+type RichTextRunRPrVertAlign struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type RichTextRunRPrScheme struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
@@ -129,51 +129,51 @@ type ExtLst struct {
 }
 
 const (
-	PlainTextTagName                = "t"
-	RichTextTagName                 = "r"
-	RichTextRPrTagName              = "rPr"
-	RichTextRPrRFontTagName         = "rFont"
-	RichTextRPrRFontValAttrName     = "val"
-	RichTextRPrCharsetTagName       = "charset"
-	RichTextRPrCharsetValAttrName   = "val"
-	RichTextRPrFamilyTagName        = "family"
-	RichTextRPrFamilyValAttrName    = "val"
-	RichTextRPrBTagName             = "b"
-	RichTextRPrBValAttrName         = "val"
-	RichTextRPrITagName             = "i"
-	RichTextRPrIValAttrName         = "val"
-	RichTextRPrStrikeTagName        = "strike"
-	RichTextRPrStrikeValAttrName    = "val"
-	RichTextRPrOutlineTagName       = "outline"
-	RichTextRPrOutlineValAttrName   = "val"
-	RichTextRPrShadowTagName        = "shadow"
-	RichTextRPrShadowValAttrName    = "val"
-	RichTextRPrCondenseTagName      = "condense"
-	RichTextRPrCondenseValAttrName  = "val"
-	RichTextRPrExtendTagName        = "extend"
-	RichTextRPrExtendValAttrName    = "val"
-	RichTextRPrColorTagName         = "color"
-	RichTextRPrColorAutoAttrName    = "auto"
-	RichTextRPrColorIndexedAttrName = "indexed"
-	RichTextRPrColorRgbAttrName     = "rgb"
-	RichTextRPrColorThemeAttrName   = "theme"
-	RichTextRPrColorTintAttrName    = "tint"
-	RichTextRPrSzTagName            = "sz"
-	RichTextRPrSzValAttrName        = "val"
-	RichTextRPrUTagName             = "u"
-	RichTextRPrUValAttrName         = "val"
-	RichTextRPrVertAlignTagName     = "vertAlign"
-	RichTextRPrVertAlignValAttrName = "val"
-	RichTextRPrSchemeTagName        = "scheme"
-	RichTextRPrSchemeValAttrName    = "val"
-	RPhTagName                      = "rPh"
-	RPhSbAttrName                   = "sb"
-	RPhEbAttrName                   = "eb"
-	PhoneticPrTagName               = "phoneticPr"
-	PhoneticPrFontIdAttrName        = "fontId"
-	PhoneticPrTypeAttrName          = "type"
-	PhoneticPrAlignmentAttrName     = "alignment"
-	ExtLstTagName                   = "extLst"
+	PlainTextTagName                   = "t"
+	RichTextRunTagName                 = "r"
+	RichTextRunRPrTagName              = "rPr"
+	RichTextRunRPrRFontTagName         = "rFont"
+	RichTextRunRPrRFontValAttrName     = "val"
+	RichTextRunRPrCharsetTagName       = "charset"
+	RichTextRunRPrCharsetValAttrName   = "val"
+	RichTextRunRPrFamilyTagName        = "family"
+	RichTextRunRPrFamilyValAttrName    = "val"
+	RichTextRunRPrBTagName             = "b"
+	RichTextRunRPrBValAttrName         = "val"
+	RichTextRunRPrITagName             = "i"
+	RichTextRunRPrIValAttrName         = "val"
+	RichTextRunRPrStrikeTagName        = "strike"
+	RichTextRunRPrStrikeValAttrName    = "val"
+	RichTextRunRPrOutlineTagName       = "outline"
+	RichTextRunRPrOutlineValAttrName   = "val"
+	RichTextRunRPrShadowTagName        = "shadow"
+	RichTextRunRPrShadowValAttrName    = "val"
+	RichTextRunRPrCondenseTagName      = "condense"
+	RichTextRunRPrCondenseValAttrName  = "val"
+	RichTextRunRPrExtendTagName        = "extend"
+	RichTextRunRPrExtendValAttrName    = "val"
+	RichTextRunRPrColorTagName         = "color"
+	RichTextRunRPrColorAutoAttrName    = "auto"
+	RichTextRunRPrColorIndexedAttrName = "indexed"
+	RichTextRunRPrColorRgbAttrName     = "rgb"
+	RichTextRunRPrColorThemeAttrName   = "theme"
+	RichTextRunRPrColorTintAttrName    = "tint"
+	RichTextRunRPrSzTagName            = "sz"
+	RichTextRunRPrSzValAttrName        = "val"
+	RichTextRunRPrUTagName             = "u"
+	RichTextRunRPrUValAttrName         = "val"
+	RichTextRunRPrVertAlignTagName     = "vertAlign"
+	RichTextRunRPrVertAlignValAttrName = "val"
+	RichTextRunRPrSchemeTagName        = "scheme"
+	RichTextRunRPrSchemeValAttrName    = "val"
+	RPhTagName                         = "rPh"
+	RPhSbAttrName                      = "sb"
+	RPhEbAttrName                      = "eb"
+	PhoneticPrTagName                  = "phoneticPr"
+	PhoneticPrFontIdAttrName           = "fontId"
+	PhoneticPrTypeAttrName             = "type"
+	PhoneticPrAlignmentAttrName        = "alignment"
+	ExtLstTagName                      = "extLst"
 )
 
 func (xo *PlainText) Name() string {
@@ -264,19 +264,19 @@ func (xo *PlainText) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichText) Name() string {
-	return RichTextTagName
+func (xo *RichTextRun) Name() string {
+	return RichTextRunTagName
 }
 
-func (xo *RichText) NameSpace() string {
+func (xo *RichTextRun) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichText) SetNameSpace(nameSpace string) {
+func (xo *RichTextRun) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichText) Attributes() []xml.Attr {
+func (xo *RichTextRun) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -285,7 +285,7 @@ func (xo *RichText) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichText) GetAttribute(name xml.Name) string {
+func (xo *RichTextRun) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -295,7 +295,7 @@ func (xo *RichText) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichText) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRun) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -306,7 +306,7 @@ func (xo *RichText) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichText) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRun) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -320,31 +320,31 @@ func (xo *RichText) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichText) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRun) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichText) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRun) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichText) HasCharData() bool {
+func (xo *RichTextRun) HasCharData() bool {
 	return false
 }
 
-func (xo *RichText) CharData() string {
+func (xo *RichTextRun) CharData() string {
 	return ""
 }
 
-func (xo *RichText) SetCharData(charData string) {
+func (xo *RichTextRun) SetCharData(charData string) {
 }
 
-func (xo *RichText) HasChildren() bool {
+func (xo *RichTextRun) HasChildren() bool {
 	return true
 }
 
-func (xo *RichText) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrTagName}
+func (xo *RichTextRun) ReadNamedChildren() []*NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrTagName}
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -368,10 +368,10 @@ func (xo *RichText) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *RichText) NewChild(name xml.Name) Element {
+func (xo *RichTextRun) NewChild(name xml.Name) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrTagName}:
-		cxo := &RichTextRPr{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrTagName}:
+		cxo := &RichTextRunRPr{}
 		xo.rPr = cxo
 		return cxo
 	case xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}:
@@ -383,47 +383,47 @@ func (xo *RichText) NewChild(name xml.Name) Element {
 	}
 }
 
-func (xo *RichText) RPr() *RichTextRPr {
+func (xo *RichTextRun) RPr() *RichTextRunRPr {
 	return xo.rPr
 }
 
-func (xo *RichText) NewRPr() *RichTextRPr {
-	cxo := &RichTextRPr{nameSpace: xo.nameSpace}
+func (xo *RichTextRun) NewRPr() *RichTextRunRPr {
+	cxo := &RichTextRunRPr{nameSpace: xo.nameSpace}
 	xo.rPr = cxo
 	return cxo
 }
 
-func (xo *RichText) DeleteRPr() {
+func (xo *RichTextRun) DeleteRPr() {
 	xo.rPr = nil
 }
 
-func (xo *RichText) PlainText() *PlainText {
+func (xo *RichTextRun) PlainText() *PlainText {
 	return xo.plainText
 }
 
-func (xo *RichText) NewPlainText() *PlainText {
+func (xo *RichTextRun) NewPlainText() *PlainText {
 	cxo := &PlainText{nameSpace: xo.nameSpace}
 	xo.plainText = cxo
 	return cxo
 }
 
-func (xo *RichText) DeletePlainText() {
+func (xo *RichTextRun) DeletePlainText() {
 	xo.plainText = nil
 }
 
-func (xo *RichTextRPr) Name() string {
-	return RichTextRPrTagName
+func (xo *RichTextRunRPr) Name() string {
+	return RichTextRunRPrTagName
 }
 
-func (xo *RichTextRPr) NameSpace() string {
+func (xo *RichTextRunRPr) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPr) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPr) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPr) Attributes() []xml.Attr {
+func (xo *RichTextRunRPr) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -432,7 +432,7 @@ func (xo *RichTextRPr) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPr) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPr) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -442,7 +442,7 @@ func (xo *RichTextRPr) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPr) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPr) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -453,7 +453,7 @@ func (xo *RichTextRPr) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPr) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPr) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -467,31 +467,31 @@ func (xo *RichTextRPr) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPr) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPr) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPr) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPr) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPr) HasCharData() bool {
+func (xo *RichTextRunRPr) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPr) CharData() string {
+func (xo *RichTextRunRPr) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPr) SetCharData(charData string) {
+func (xo *RichTextRunRPr) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPr) HasChildren() bool {
+func (xo *RichTextRunRPr) HasChildren() bool {
 	return true
 }
 
-func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrRFontTagName}
+func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
+	name0 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrRFontTagName}
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -500,7 +500,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrCharsetTagName}
+	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrCharsetTagName}
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -509,7 +509,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrFamilyTagName}
+	name2 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrFamilyTagName}
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -518,7 +518,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name3 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrBTagName}
+	name3 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrBTagName}
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
@@ -527,7 +527,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name4 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrITagName}
+	name4 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrITagName}
 	ch4 := make(chan Element)
 	go func() {
 		defer close(ch4)
@@ -536,7 +536,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name5 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrStrikeTagName}
+	name5 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrStrikeTagName}
 	ch5 := make(chan Element)
 	go func() {
 		defer close(ch5)
@@ -545,7 +545,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name6 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrOutlineTagName}
+	name6 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrOutlineTagName}
 	ch6 := make(chan Element)
 	go func() {
 		defer close(ch6)
@@ -554,7 +554,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name7 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrShadowTagName}
+	name7 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrShadowTagName}
 	ch7 := make(chan Element)
 	go func() {
 		defer close(ch7)
@@ -563,7 +563,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name8 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrCondenseTagName}
+	name8 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrCondenseTagName}
 	ch8 := make(chan Element)
 	go func() {
 		defer close(ch8)
@@ -572,7 +572,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name9 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrExtendTagName}
+	name9 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrExtendTagName}
 	ch9 := make(chan Element)
 	go func() {
 		defer close(ch9)
@@ -581,7 +581,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name10 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrColorTagName}
+	name10 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrColorTagName}
 	ch10 := make(chan Element)
 	go func() {
 		defer close(ch10)
@@ -590,7 +590,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name11 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrSzTagName}
+	name11 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrSzTagName}
 	ch11 := make(chan Element)
 	go func() {
 		defer close(ch11)
@@ -599,7 +599,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name12 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrUTagName}
+	name12 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrUTagName}
 	ch12 := make(chan Element)
 	go func() {
 		defer close(ch12)
@@ -608,7 +608,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name13 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrVertAlignTagName}
+	name13 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrVertAlignTagName}
 	ch13 := make(chan Element)
 	go func() {
 		defer close(ch13)
@@ -617,7 +617,7 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name14 := xml.Name{Space: xo.nameSpace, Local: RichTextRPrSchemeTagName}
+	name14 := xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrSchemeTagName}
 	ch14 := make(chan Element)
 	go func() {
 		defer close(ch14)
@@ -645,66 +645,66 @@ func (xo *RichTextRPr) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *RichTextRPr) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPr) NewChild(name xml.Name) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrRFontTagName}:
-		cxo := &RichTextRPrRFont{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrRFontTagName}:
+		cxo := &RichTextRunRPrRFont{}
 		xo.rFont = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrCharsetTagName}:
-		cxo := &RichTextRPrCharset{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrCharsetTagName}:
+		cxo := &RichTextRunRPrCharset{}
 		xo.charset = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrFamilyTagName}:
-		cxo := &RichTextRPrFamily{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrFamilyTagName}:
+		cxo := &RichTextRunRPrFamily{}
 		xo.family = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrBTagName}:
-		cxo := &RichTextRPrB{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrBTagName}:
+		cxo := &RichTextRunRPrB{}
 		xo.b = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrITagName}:
-		cxo := &RichTextRPrI{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrITagName}:
+		cxo := &RichTextRunRPrI{}
 		xo.i = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrStrikeTagName}:
-		cxo := &RichTextRPrStrike{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrStrikeTagName}:
+		cxo := &RichTextRunRPrStrike{}
 		xo.strike = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrOutlineTagName}:
-		cxo := &RichTextRPrOutline{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrOutlineTagName}:
+		cxo := &RichTextRunRPrOutline{}
 		xo.outline = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrShadowTagName}:
-		cxo := &RichTextRPrShadow{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrShadowTagName}:
+		cxo := &RichTextRunRPrShadow{}
 		xo.shadow = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrCondenseTagName}:
-		cxo := &RichTextRPrCondense{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrCondenseTagName}:
+		cxo := &RichTextRunRPrCondense{}
 		xo.condense = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrExtendTagName}:
-		cxo := &RichTextRPrExtend{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrExtendTagName}:
+		cxo := &RichTextRunRPrExtend{}
 		xo.extend = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrColorTagName}:
-		cxo := &RichTextRPrColor{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrColorTagName}:
+		cxo := &RichTextRunRPrColor{}
 		xo.color = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrSzTagName}:
-		cxo := &RichTextRPrSz{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrSzTagName}:
+		cxo := &RichTextRunRPrSz{}
 		xo.sz = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrUTagName}:
-		cxo := &RichTextRPrU{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrUTagName}:
+		cxo := &RichTextRunRPrU{}
 		xo.u = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrVertAlignTagName}:
-		cxo := &RichTextRPrVertAlign{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrVertAlignTagName}:
+		cxo := &RichTextRunRPrVertAlign{}
 		xo.vertAlign = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRPrSchemeTagName}:
-		cxo := &RichTextRPrScheme{}
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunRPrSchemeTagName}:
+		cxo := &RichTextRunRPrScheme{}
 		xo.scheme = cxo
 		return cxo
 	default:
@@ -712,229 +712,229 @@ func (xo *RichTextRPr) NewChild(name xml.Name) Element {
 	}
 }
 
-func (xo *RichTextRPr) RFont() *RichTextRPrRFont {
+func (xo *RichTextRunRPr) RFont() *RichTextRunRPrRFont {
 	return xo.rFont
 }
 
-func (xo *RichTextRPr) NewRFont() *RichTextRPrRFont {
-	cxo := &RichTextRPrRFont{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewRFont() *RichTextRunRPrRFont {
+	cxo := &RichTextRunRPrRFont{nameSpace: xo.nameSpace}
 	xo.rFont = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteRFont() {
+func (xo *RichTextRunRPr) DeleteRFont() {
 	xo.rFont = nil
 }
 
-func (xo *RichTextRPr) Charset() *RichTextRPrCharset {
+func (xo *RichTextRunRPr) Charset() *RichTextRunRPrCharset {
 	return xo.charset
 }
 
-func (xo *RichTextRPr) NewCharset() *RichTextRPrCharset {
-	cxo := &RichTextRPrCharset{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewCharset() *RichTextRunRPrCharset {
+	cxo := &RichTextRunRPrCharset{nameSpace: xo.nameSpace}
 	xo.charset = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteCharset() {
+func (xo *RichTextRunRPr) DeleteCharset() {
 	xo.charset = nil
 }
 
-func (xo *RichTextRPr) Family() *RichTextRPrFamily {
+func (xo *RichTextRunRPr) Family() *RichTextRunRPrFamily {
 	return xo.family
 }
 
-func (xo *RichTextRPr) NewFamily() *RichTextRPrFamily {
-	cxo := &RichTextRPrFamily{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewFamily() *RichTextRunRPrFamily {
+	cxo := &RichTextRunRPrFamily{nameSpace: xo.nameSpace}
 	xo.family = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteFamily() {
+func (xo *RichTextRunRPr) DeleteFamily() {
 	xo.family = nil
 }
 
-func (xo *RichTextRPr) B() *RichTextRPrB {
+func (xo *RichTextRunRPr) B() *RichTextRunRPrB {
 	return xo.b
 }
 
-func (xo *RichTextRPr) NewB() *RichTextRPrB {
-	cxo := &RichTextRPrB{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewB() *RichTextRunRPrB {
+	cxo := &RichTextRunRPrB{nameSpace: xo.nameSpace}
 	xo.b = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteB() {
+func (xo *RichTextRunRPr) DeleteB() {
 	xo.b = nil
 }
 
-func (xo *RichTextRPr) I() *RichTextRPrI {
+func (xo *RichTextRunRPr) I() *RichTextRunRPrI {
 	return xo.i
 }
 
-func (xo *RichTextRPr) NewI() *RichTextRPrI {
-	cxo := &RichTextRPrI{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewI() *RichTextRunRPrI {
+	cxo := &RichTextRunRPrI{nameSpace: xo.nameSpace}
 	xo.i = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteI() {
+func (xo *RichTextRunRPr) DeleteI() {
 	xo.i = nil
 }
 
-func (xo *RichTextRPr) Strike() *RichTextRPrStrike {
+func (xo *RichTextRunRPr) Strike() *RichTextRunRPrStrike {
 	return xo.strike
 }
 
-func (xo *RichTextRPr) NewStrike() *RichTextRPrStrike {
-	cxo := &RichTextRPrStrike{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewStrike() *RichTextRunRPrStrike {
+	cxo := &RichTextRunRPrStrike{nameSpace: xo.nameSpace}
 	xo.strike = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteStrike() {
+func (xo *RichTextRunRPr) DeleteStrike() {
 	xo.strike = nil
 }
 
-func (xo *RichTextRPr) Outline() *RichTextRPrOutline {
+func (xo *RichTextRunRPr) Outline() *RichTextRunRPrOutline {
 	return xo.outline
 }
 
-func (xo *RichTextRPr) NewOutline() *RichTextRPrOutline {
-	cxo := &RichTextRPrOutline{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewOutline() *RichTextRunRPrOutline {
+	cxo := &RichTextRunRPrOutline{nameSpace: xo.nameSpace}
 	xo.outline = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteOutline() {
+func (xo *RichTextRunRPr) DeleteOutline() {
 	xo.outline = nil
 }
 
-func (xo *RichTextRPr) Shadow() *RichTextRPrShadow {
+func (xo *RichTextRunRPr) Shadow() *RichTextRunRPrShadow {
 	return xo.shadow
 }
 
-func (xo *RichTextRPr) NewShadow() *RichTextRPrShadow {
-	cxo := &RichTextRPrShadow{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewShadow() *RichTextRunRPrShadow {
+	cxo := &RichTextRunRPrShadow{nameSpace: xo.nameSpace}
 	xo.shadow = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteShadow() {
+func (xo *RichTextRunRPr) DeleteShadow() {
 	xo.shadow = nil
 }
 
-func (xo *RichTextRPr) Condense() *RichTextRPrCondense {
+func (xo *RichTextRunRPr) Condense() *RichTextRunRPrCondense {
 	return xo.condense
 }
 
-func (xo *RichTextRPr) NewCondense() *RichTextRPrCondense {
-	cxo := &RichTextRPrCondense{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewCondense() *RichTextRunRPrCondense {
+	cxo := &RichTextRunRPrCondense{nameSpace: xo.nameSpace}
 	xo.condense = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteCondense() {
+func (xo *RichTextRunRPr) DeleteCondense() {
 	xo.condense = nil
 }
 
-func (xo *RichTextRPr) Extend() *RichTextRPrExtend {
+func (xo *RichTextRunRPr) Extend() *RichTextRunRPrExtend {
 	return xo.extend
 }
 
-func (xo *RichTextRPr) NewExtend() *RichTextRPrExtend {
-	cxo := &RichTextRPrExtend{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewExtend() *RichTextRunRPrExtend {
+	cxo := &RichTextRunRPrExtend{nameSpace: xo.nameSpace}
 	xo.extend = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteExtend() {
+func (xo *RichTextRunRPr) DeleteExtend() {
 	xo.extend = nil
 }
 
-func (xo *RichTextRPr) Color() *RichTextRPrColor {
+func (xo *RichTextRunRPr) Color() *RichTextRunRPrColor {
 	return xo.color
 }
 
-func (xo *RichTextRPr) NewColor() *RichTextRPrColor {
-	cxo := &RichTextRPrColor{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewColor() *RichTextRunRPrColor {
+	cxo := &RichTextRunRPrColor{nameSpace: xo.nameSpace}
 	xo.color = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteColor() {
+func (xo *RichTextRunRPr) DeleteColor() {
 	xo.color = nil
 }
 
-func (xo *RichTextRPr) Sz() *RichTextRPrSz {
+func (xo *RichTextRunRPr) Sz() *RichTextRunRPrSz {
 	return xo.sz
 }
 
-func (xo *RichTextRPr) NewSz() *RichTextRPrSz {
-	cxo := &RichTextRPrSz{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewSz() *RichTextRunRPrSz {
+	cxo := &RichTextRunRPrSz{nameSpace: xo.nameSpace}
 	xo.sz = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteSz() {
+func (xo *RichTextRunRPr) DeleteSz() {
 	xo.sz = nil
 }
 
-func (xo *RichTextRPr) U() *RichTextRPrU {
+func (xo *RichTextRunRPr) U() *RichTextRunRPrU {
 	return xo.u
 }
 
-func (xo *RichTextRPr) NewU() *RichTextRPrU {
-	cxo := &RichTextRPrU{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewU() *RichTextRunRPrU {
+	cxo := &RichTextRunRPrU{nameSpace: xo.nameSpace}
 	xo.u = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteU() {
+func (xo *RichTextRunRPr) DeleteU() {
 	xo.u = nil
 }
 
-func (xo *RichTextRPr) VertAlign() *RichTextRPrVertAlign {
+func (xo *RichTextRunRPr) VertAlign() *RichTextRunRPrVertAlign {
 	return xo.vertAlign
 }
 
-func (xo *RichTextRPr) NewVertAlign() *RichTextRPrVertAlign {
-	cxo := &RichTextRPrVertAlign{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewVertAlign() *RichTextRunRPrVertAlign {
+	cxo := &RichTextRunRPrVertAlign{nameSpace: xo.nameSpace}
 	xo.vertAlign = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteVertAlign() {
+func (xo *RichTextRunRPr) DeleteVertAlign() {
 	xo.vertAlign = nil
 }
 
-func (xo *RichTextRPr) Scheme() *RichTextRPrScheme {
+func (xo *RichTextRunRPr) Scheme() *RichTextRunRPrScheme {
 	return xo.scheme
 }
 
-func (xo *RichTextRPr) NewScheme() *RichTextRPrScheme {
-	cxo := &RichTextRPrScheme{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewScheme() *RichTextRunRPrScheme {
+	cxo := &RichTextRunRPrScheme{nameSpace: xo.nameSpace}
 	xo.scheme = cxo
 	return cxo
 }
 
-func (xo *RichTextRPr) DeleteScheme() {
+func (xo *RichTextRunRPr) DeleteScheme() {
 	xo.scheme = nil
 }
 
-func (xo *RichTextRPrRFont) Name() string {
-	return RichTextRPrRFontTagName
+func (xo *RichTextRunRPrRFont) Name() string {
+	return RichTextRunRPrRFontTagName
 }
 
-func (xo *RichTextRPrRFont) NameSpace() string {
+func (xo *RichTextRunRPrRFont) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrRFont) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrRFont) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrRFont) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrRFont) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -943,7 +943,7 @@ func (xo *RichTextRPrRFont) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrRFont) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrRFont) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -953,7 +953,7 @@ func (xo *RichTextRPrRFont) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrRFont) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrRFont) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -964,7 +964,7 @@ func (xo *RichTextRPrRFont) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrRFont) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrRFont) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -978,65 +978,65 @@ func (xo *RichTextRPrRFont) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrRFont) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrRFont) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrRFont) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrRFont) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrRFont) GetVal() string {
-	name := xml.Name{Local: RichTextRPrRFontValAttrName}
+func (xo *RichTextRunRPrRFont) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrRFontValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrRFont) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrRFontValAttrName}
+func (xo *RichTextRunRPrRFont) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrRFontValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrRFont) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrRFontValAttrName}
+func (xo *RichTextRunRPrRFont) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrRFontValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrRFont) HasCharData() bool {
+func (xo *RichTextRunRPrRFont) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrRFont) CharData() string {
+func (xo *RichTextRunRPrRFont) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrRFont) SetCharData(charData string) {
+func (xo *RichTextRunRPrRFont) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrRFont) HasChildren() bool {
+func (xo *RichTextRunRPrRFont) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrRFont) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrRFont) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrRFont) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrRFont) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrCharset) Name() string {
-	return RichTextRPrCharsetTagName
+func (xo *RichTextRunRPrCharset) Name() string {
+	return RichTextRunRPrCharsetTagName
 }
 
-func (xo *RichTextRPrCharset) NameSpace() string {
+func (xo *RichTextRunRPrCharset) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrCharset) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrCharset) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrCharset) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrCharset) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1045,7 +1045,7 @@ func (xo *RichTextRPrCharset) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrCharset) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrCharset) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1055,7 +1055,7 @@ func (xo *RichTextRPrCharset) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrCharset) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrCharset) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1066,7 +1066,7 @@ func (xo *RichTextRPrCharset) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrCharset) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrCharset) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1080,65 +1080,65 @@ func (xo *RichTextRPrCharset) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrCharset) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrCharset) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrCharset) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrCharset) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrCharset) GetVal() string {
-	name := xml.Name{Local: RichTextRPrCharsetValAttrName}
+func (xo *RichTextRunRPrCharset) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrCharsetValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrCharset) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrCharsetValAttrName}
+func (xo *RichTextRunRPrCharset) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrCharsetValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrCharset) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrCharsetValAttrName}
+func (xo *RichTextRunRPrCharset) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrCharsetValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrCharset) HasCharData() bool {
+func (xo *RichTextRunRPrCharset) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrCharset) CharData() string {
+func (xo *RichTextRunRPrCharset) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrCharset) SetCharData(charData string) {
+func (xo *RichTextRunRPrCharset) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrCharset) HasChildren() bool {
+func (xo *RichTextRunRPrCharset) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrCharset) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrCharset) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrCharset) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrCharset) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrFamily) Name() string {
-	return RichTextRPrFamilyTagName
+func (xo *RichTextRunRPrFamily) Name() string {
+	return RichTextRunRPrFamilyTagName
 }
 
-func (xo *RichTextRPrFamily) NameSpace() string {
+func (xo *RichTextRunRPrFamily) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrFamily) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrFamily) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrFamily) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrFamily) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1147,7 +1147,7 @@ func (xo *RichTextRPrFamily) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrFamily) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrFamily) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1157,7 +1157,7 @@ func (xo *RichTextRPrFamily) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrFamily) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrFamily) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1168,7 +1168,7 @@ func (xo *RichTextRPrFamily) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrFamily) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrFamily) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1182,65 +1182,65 @@ func (xo *RichTextRPrFamily) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrFamily) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrFamily) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrFamily) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrFamily) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrFamily) GetVal() string {
-	name := xml.Name{Local: RichTextRPrFamilyValAttrName}
+func (xo *RichTextRunRPrFamily) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrFamilyValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrFamily) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrFamilyValAttrName}
+func (xo *RichTextRunRPrFamily) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrFamilyValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrFamily) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrFamilyValAttrName}
+func (xo *RichTextRunRPrFamily) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrFamilyValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrFamily) HasCharData() bool {
+func (xo *RichTextRunRPrFamily) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrFamily) CharData() string {
+func (xo *RichTextRunRPrFamily) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrFamily) SetCharData(charData string) {
+func (xo *RichTextRunRPrFamily) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrFamily) HasChildren() bool {
+func (xo *RichTextRunRPrFamily) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrFamily) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrFamily) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrFamily) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrFamily) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrB) Name() string {
-	return RichTextRPrBTagName
+func (xo *RichTextRunRPrB) Name() string {
+	return RichTextRunRPrBTagName
 }
 
-func (xo *RichTextRPrB) NameSpace() string {
+func (xo *RichTextRunRPrB) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrB) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrB) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrB) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrB) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1249,7 +1249,7 @@ func (xo *RichTextRPrB) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrB) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrB) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1259,7 +1259,7 @@ func (xo *RichTextRPrB) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrB) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrB) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1270,7 +1270,7 @@ func (xo *RichTextRPrB) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrB) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrB) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1284,65 +1284,65 @@ func (xo *RichTextRPrB) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrB) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrB) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrB) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrB) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrB) GetVal() string {
-	name := xml.Name{Local: RichTextRPrBValAttrName}
+func (xo *RichTextRunRPrB) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrBValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrB) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrBValAttrName}
+func (xo *RichTextRunRPrB) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrBValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrB) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrBValAttrName}
+func (xo *RichTextRunRPrB) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrBValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrB) HasCharData() bool {
+func (xo *RichTextRunRPrB) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrB) CharData() string {
+func (xo *RichTextRunRPrB) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrB) SetCharData(charData string) {
+func (xo *RichTextRunRPrB) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrB) HasChildren() bool {
+func (xo *RichTextRunRPrB) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrB) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrB) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrB) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrB) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrI) Name() string {
-	return RichTextRPrITagName
+func (xo *RichTextRunRPrI) Name() string {
+	return RichTextRunRPrITagName
 }
 
-func (xo *RichTextRPrI) NameSpace() string {
+func (xo *RichTextRunRPrI) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrI) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrI) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrI) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrI) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1351,7 +1351,7 @@ func (xo *RichTextRPrI) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrI) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrI) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1361,7 +1361,7 @@ func (xo *RichTextRPrI) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrI) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrI) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1372,7 +1372,7 @@ func (xo *RichTextRPrI) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrI) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrI) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1386,65 +1386,65 @@ func (xo *RichTextRPrI) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrI) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrI) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrI) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrI) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrI) GetVal() string {
-	name := xml.Name{Local: RichTextRPrIValAttrName}
+func (xo *RichTextRunRPrI) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrIValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrI) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrIValAttrName}
+func (xo *RichTextRunRPrI) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrIValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrI) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrIValAttrName}
+func (xo *RichTextRunRPrI) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrIValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrI) HasCharData() bool {
+func (xo *RichTextRunRPrI) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrI) CharData() string {
+func (xo *RichTextRunRPrI) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrI) SetCharData(charData string) {
+func (xo *RichTextRunRPrI) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrI) HasChildren() bool {
+func (xo *RichTextRunRPrI) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrI) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrI) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrI) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrI) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrStrike) Name() string {
-	return RichTextRPrStrikeTagName
+func (xo *RichTextRunRPrStrike) Name() string {
+	return RichTextRunRPrStrikeTagName
 }
 
-func (xo *RichTextRPrStrike) NameSpace() string {
+func (xo *RichTextRunRPrStrike) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrStrike) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrStrike) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrStrike) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrStrike) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1453,7 +1453,7 @@ func (xo *RichTextRPrStrike) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrStrike) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrStrike) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1463,7 +1463,7 @@ func (xo *RichTextRPrStrike) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrStrike) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrStrike) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1474,7 +1474,7 @@ func (xo *RichTextRPrStrike) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrStrike) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrStrike) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1488,65 +1488,65 @@ func (xo *RichTextRPrStrike) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrStrike) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrStrike) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrStrike) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrStrike) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrStrike) GetVal() string {
-	name := xml.Name{Local: RichTextRPrStrikeValAttrName}
+func (xo *RichTextRunRPrStrike) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrStrikeValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrStrike) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrStrikeValAttrName}
+func (xo *RichTextRunRPrStrike) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrStrikeValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrStrike) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrStrikeValAttrName}
+func (xo *RichTextRunRPrStrike) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrStrikeValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrStrike) HasCharData() bool {
+func (xo *RichTextRunRPrStrike) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrStrike) CharData() string {
+func (xo *RichTextRunRPrStrike) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrStrike) SetCharData(charData string) {
+func (xo *RichTextRunRPrStrike) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrStrike) HasChildren() bool {
+func (xo *RichTextRunRPrStrike) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrStrike) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrStrike) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrStrike) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrStrike) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrOutline) Name() string {
-	return RichTextRPrOutlineTagName
+func (xo *RichTextRunRPrOutline) Name() string {
+	return RichTextRunRPrOutlineTagName
 }
 
-func (xo *RichTextRPrOutline) NameSpace() string {
+func (xo *RichTextRunRPrOutline) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrOutline) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrOutline) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrOutline) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrOutline) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1555,7 +1555,7 @@ func (xo *RichTextRPrOutline) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrOutline) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrOutline) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1565,7 +1565,7 @@ func (xo *RichTextRPrOutline) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrOutline) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrOutline) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1576,7 +1576,7 @@ func (xo *RichTextRPrOutline) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrOutline) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrOutline) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1590,65 +1590,65 @@ func (xo *RichTextRPrOutline) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrOutline) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrOutline) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrOutline) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrOutline) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrOutline) GetVal() string {
-	name := xml.Name{Local: RichTextRPrOutlineValAttrName}
+func (xo *RichTextRunRPrOutline) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrOutlineValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrOutline) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrOutlineValAttrName}
+func (xo *RichTextRunRPrOutline) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrOutlineValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrOutline) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrOutlineValAttrName}
+func (xo *RichTextRunRPrOutline) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrOutlineValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrOutline) HasCharData() bool {
+func (xo *RichTextRunRPrOutline) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrOutline) CharData() string {
+func (xo *RichTextRunRPrOutline) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrOutline) SetCharData(charData string) {
+func (xo *RichTextRunRPrOutline) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrOutline) HasChildren() bool {
+func (xo *RichTextRunRPrOutline) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrOutline) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrOutline) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrOutline) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrOutline) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrShadow) Name() string {
-	return RichTextRPrShadowTagName
+func (xo *RichTextRunRPrShadow) Name() string {
+	return RichTextRunRPrShadowTagName
 }
 
-func (xo *RichTextRPrShadow) NameSpace() string {
+func (xo *RichTextRunRPrShadow) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrShadow) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrShadow) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrShadow) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrShadow) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1657,7 +1657,7 @@ func (xo *RichTextRPrShadow) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrShadow) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrShadow) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1667,7 +1667,7 @@ func (xo *RichTextRPrShadow) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrShadow) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrShadow) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1678,7 +1678,7 @@ func (xo *RichTextRPrShadow) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrShadow) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrShadow) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1692,65 +1692,65 @@ func (xo *RichTextRPrShadow) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrShadow) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrShadow) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrShadow) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrShadow) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrShadow) GetVal() string {
-	name := xml.Name{Local: RichTextRPrShadowValAttrName}
+func (xo *RichTextRunRPrShadow) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrShadowValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrShadow) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrShadowValAttrName}
+func (xo *RichTextRunRPrShadow) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrShadowValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrShadow) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrShadowValAttrName}
+func (xo *RichTextRunRPrShadow) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrShadowValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrShadow) HasCharData() bool {
+func (xo *RichTextRunRPrShadow) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrShadow) CharData() string {
+func (xo *RichTextRunRPrShadow) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrShadow) SetCharData(charData string) {
+func (xo *RichTextRunRPrShadow) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrShadow) HasChildren() bool {
+func (xo *RichTextRunRPrShadow) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrShadow) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrShadow) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrShadow) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrShadow) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrCondense) Name() string {
-	return RichTextRPrCondenseTagName
+func (xo *RichTextRunRPrCondense) Name() string {
+	return RichTextRunRPrCondenseTagName
 }
 
-func (xo *RichTextRPrCondense) NameSpace() string {
+func (xo *RichTextRunRPrCondense) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrCondense) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrCondense) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrCondense) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrCondense) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1759,7 +1759,7 @@ func (xo *RichTextRPrCondense) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrCondense) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrCondense) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1769,7 +1769,7 @@ func (xo *RichTextRPrCondense) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrCondense) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrCondense) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1780,7 +1780,7 @@ func (xo *RichTextRPrCondense) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrCondense) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrCondense) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1794,65 +1794,65 @@ func (xo *RichTextRPrCondense) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrCondense) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrCondense) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrCondense) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrCondense) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrCondense) GetVal() string {
-	name := xml.Name{Local: RichTextRPrCondenseValAttrName}
+func (xo *RichTextRunRPrCondense) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrCondenseValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrCondense) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrCondenseValAttrName}
+func (xo *RichTextRunRPrCondense) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrCondenseValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrCondense) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrCondenseValAttrName}
+func (xo *RichTextRunRPrCondense) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrCondenseValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrCondense) HasCharData() bool {
+func (xo *RichTextRunRPrCondense) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrCondense) CharData() string {
+func (xo *RichTextRunRPrCondense) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrCondense) SetCharData(charData string) {
+func (xo *RichTextRunRPrCondense) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrCondense) HasChildren() bool {
+func (xo *RichTextRunRPrCondense) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrCondense) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrCondense) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrCondense) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrCondense) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrExtend) Name() string {
-	return RichTextRPrExtendTagName
+func (xo *RichTextRunRPrExtend) Name() string {
+	return RichTextRunRPrExtendTagName
 }
 
-func (xo *RichTextRPrExtend) NameSpace() string {
+func (xo *RichTextRunRPrExtend) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrExtend) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrExtend) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrExtend) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrExtend) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1861,7 +1861,7 @@ func (xo *RichTextRPrExtend) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrExtend) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrExtend) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1871,7 +1871,7 @@ func (xo *RichTextRPrExtend) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrExtend) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrExtend) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1882,7 +1882,7 @@ func (xo *RichTextRPrExtend) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrExtend) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrExtend) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1896,65 +1896,65 @@ func (xo *RichTextRPrExtend) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrExtend) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrExtend) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrExtend) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrExtend) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrExtend) GetVal() string {
-	name := xml.Name{Local: RichTextRPrExtendValAttrName}
+func (xo *RichTextRunRPrExtend) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrExtendValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrExtend) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrExtendValAttrName}
+func (xo *RichTextRunRPrExtend) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrExtendValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrExtend) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrExtendValAttrName}
+func (xo *RichTextRunRPrExtend) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrExtendValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrExtend) HasCharData() bool {
+func (xo *RichTextRunRPrExtend) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrExtend) CharData() string {
+func (xo *RichTextRunRPrExtend) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrExtend) SetCharData(charData string) {
+func (xo *RichTextRunRPrExtend) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrExtend) HasChildren() bool {
+func (xo *RichTextRunRPrExtend) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrExtend) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrExtend) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrExtend) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrExtend) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrColor) Name() string {
-	return RichTextRPrColorTagName
+func (xo *RichTextRunRPrColor) Name() string {
+	return RichTextRunRPrColorTagName
 }
 
-func (xo *RichTextRPrColor) NameSpace() string {
+func (xo *RichTextRunRPrColor) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrColor) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrColor) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrColor) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrColor) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -1963,7 +1963,7 @@ func (xo *RichTextRPrColor) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrColor) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrColor) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -1973,7 +1973,7 @@ func (xo *RichTextRPrColor) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrColor) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrColor) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -1984,7 +1984,7 @@ func (xo *RichTextRPrColor) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrColor) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrColor) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -1998,125 +1998,125 @@ func (xo *RichTextRPrColor) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrColor) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrColor) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrColor) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrColor) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrColor) GetAuto() string {
-	name := xml.Name{Local: RichTextRPrColorAutoAttrName}
+func (xo *RichTextRunRPrColor) GetAuto() string {
+	name := xml.Name{Local: RichTextRunRPrColorAutoAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrColor) SetAuto(value string) {
-	name := xml.Name{Local: RichTextRPrColorAutoAttrName}
+func (xo *RichTextRunRPrColor) SetAuto(value string) {
+	name := xml.Name{Local: RichTextRunRPrColorAutoAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrColor) RemoveAuto() {
-	name := xml.Name{Local: RichTextRPrColorAutoAttrName}
+func (xo *RichTextRunRPrColor) RemoveAuto() {
+	name := xml.Name{Local: RichTextRunRPrColorAutoAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrColor) GetIndexed() string {
-	name := xml.Name{Local: RichTextRPrColorIndexedAttrName}
+func (xo *RichTextRunRPrColor) GetIndexed() string {
+	name := xml.Name{Local: RichTextRunRPrColorIndexedAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrColor) SetIndexed(value string) {
-	name := xml.Name{Local: RichTextRPrColorIndexedAttrName}
+func (xo *RichTextRunRPrColor) SetIndexed(value string) {
+	name := xml.Name{Local: RichTextRunRPrColorIndexedAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrColor) RemoveIndexed() {
-	name := xml.Name{Local: RichTextRPrColorIndexedAttrName}
+func (xo *RichTextRunRPrColor) RemoveIndexed() {
+	name := xml.Name{Local: RichTextRunRPrColorIndexedAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrColor) GetRgb() string {
-	name := xml.Name{Local: RichTextRPrColorRgbAttrName}
+func (xo *RichTextRunRPrColor) GetRgb() string {
+	name := xml.Name{Local: RichTextRunRPrColorRgbAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrColor) SetRgb(value string) {
-	name := xml.Name{Local: RichTextRPrColorRgbAttrName}
+func (xo *RichTextRunRPrColor) SetRgb(value string) {
+	name := xml.Name{Local: RichTextRunRPrColorRgbAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrColor) RemoveRgb() {
-	name := xml.Name{Local: RichTextRPrColorRgbAttrName}
+func (xo *RichTextRunRPrColor) RemoveRgb() {
+	name := xml.Name{Local: RichTextRunRPrColorRgbAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrColor) GetTheme() string {
-	name := xml.Name{Local: RichTextRPrColorThemeAttrName}
+func (xo *RichTextRunRPrColor) GetTheme() string {
+	name := xml.Name{Local: RichTextRunRPrColorThemeAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrColor) SetTheme(value string) {
-	name := xml.Name{Local: RichTextRPrColorThemeAttrName}
+func (xo *RichTextRunRPrColor) SetTheme(value string) {
+	name := xml.Name{Local: RichTextRunRPrColorThemeAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrColor) RemoveTheme() {
-	name := xml.Name{Local: RichTextRPrColorThemeAttrName}
+func (xo *RichTextRunRPrColor) RemoveTheme() {
+	name := xml.Name{Local: RichTextRunRPrColorThemeAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrColor) GetTint() string {
-	name := xml.Name{Local: RichTextRPrColorTintAttrName}
+func (xo *RichTextRunRPrColor) GetTint() string {
+	name := xml.Name{Local: RichTextRunRPrColorTintAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrColor) SetTint(value string) {
-	name := xml.Name{Local: RichTextRPrColorTintAttrName}
+func (xo *RichTextRunRPrColor) SetTint(value string) {
+	name := xml.Name{Local: RichTextRunRPrColorTintAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrColor) RemoveTint() {
-	name := xml.Name{Local: RichTextRPrColorTintAttrName}
+func (xo *RichTextRunRPrColor) RemoveTint() {
+	name := xml.Name{Local: RichTextRunRPrColorTintAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrColor) HasCharData() bool {
+func (xo *RichTextRunRPrColor) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrColor) CharData() string {
+func (xo *RichTextRunRPrColor) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrColor) SetCharData(charData string) {
+func (xo *RichTextRunRPrColor) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrColor) HasChildren() bool {
+func (xo *RichTextRunRPrColor) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrColor) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrColor) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrColor) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrColor) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrSz) Name() string {
-	return RichTextRPrSzTagName
+func (xo *RichTextRunRPrSz) Name() string {
+	return RichTextRunRPrSzTagName
 }
 
-func (xo *RichTextRPrSz) NameSpace() string {
+func (xo *RichTextRunRPrSz) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrSz) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrSz) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrSz) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrSz) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -2125,7 +2125,7 @@ func (xo *RichTextRPrSz) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrSz) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrSz) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -2135,7 +2135,7 @@ func (xo *RichTextRPrSz) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrSz) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrSz) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -2146,7 +2146,7 @@ func (xo *RichTextRPrSz) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrSz) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrSz) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -2160,65 +2160,65 @@ func (xo *RichTextRPrSz) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrSz) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrSz) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrSz) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrSz) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrSz) GetVal() string {
-	name := xml.Name{Local: RichTextRPrSzValAttrName}
+func (xo *RichTextRunRPrSz) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrSzValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrSz) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrSzValAttrName}
+func (xo *RichTextRunRPrSz) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrSzValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrSz) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrSzValAttrName}
+func (xo *RichTextRunRPrSz) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrSzValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrSz) HasCharData() bool {
+func (xo *RichTextRunRPrSz) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrSz) CharData() string {
+func (xo *RichTextRunRPrSz) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrSz) SetCharData(charData string) {
+func (xo *RichTextRunRPrSz) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrSz) HasChildren() bool {
+func (xo *RichTextRunRPrSz) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrSz) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrSz) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrSz) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrSz) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrU) Name() string {
-	return RichTextRPrUTagName
+func (xo *RichTextRunRPrU) Name() string {
+	return RichTextRunRPrUTagName
 }
 
-func (xo *RichTextRPrU) NameSpace() string {
+func (xo *RichTextRunRPrU) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrU) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrU) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrU) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrU) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -2227,7 +2227,7 @@ func (xo *RichTextRPrU) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrU) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrU) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -2237,7 +2237,7 @@ func (xo *RichTextRPrU) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrU) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrU) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -2248,7 +2248,7 @@ func (xo *RichTextRPrU) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrU) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrU) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -2262,65 +2262,65 @@ func (xo *RichTextRPrU) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrU) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrU) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrU) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrU) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrU) GetVal() string {
-	name := xml.Name{Local: RichTextRPrUValAttrName}
+func (xo *RichTextRunRPrU) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrUValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrU) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrUValAttrName}
+func (xo *RichTextRunRPrU) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrUValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrU) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrUValAttrName}
+func (xo *RichTextRunRPrU) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrUValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrU) HasCharData() bool {
+func (xo *RichTextRunRPrU) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrU) CharData() string {
+func (xo *RichTextRunRPrU) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrU) SetCharData(charData string) {
+func (xo *RichTextRunRPrU) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrU) HasChildren() bool {
+func (xo *RichTextRunRPrU) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrU) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrU) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrU) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrU) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrVertAlign) Name() string {
-	return RichTextRPrVertAlignTagName
+func (xo *RichTextRunRPrVertAlign) Name() string {
+	return RichTextRunRPrVertAlignTagName
 }
 
-func (xo *RichTextRPrVertAlign) NameSpace() string {
+func (xo *RichTextRunRPrVertAlign) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrVertAlign) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrVertAlign) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrVertAlign) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrVertAlign) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -2329,7 +2329,7 @@ func (xo *RichTextRPrVertAlign) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrVertAlign) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrVertAlign) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -2339,7 +2339,7 @@ func (xo *RichTextRPrVertAlign) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrVertAlign) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrVertAlign) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -2350,7 +2350,7 @@ func (xo *RichTextRPrVertAlign) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrVertAlign) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrVertAlign) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -2364,65 +2364,65 @@ func (xo *RichTextRPrVertAlign) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrVertAlign) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrVertAlign) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrVertAlign) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrVertAlign) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrVertAlign) GetVal() string {
-	name := xml.Name{Local: RichTextRPrVertAlignValAttrName}
+func (xo *RichTextRunRPrVertAlign) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrVertAlignValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrVertAlign) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrVertAlignValAttrName}
+func (xo *RichTextRunRPrVertAlign) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrVertAlignValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrVertAlign) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrVertAlignValAttrName}
+func (xo *RichTextRunRPrVertAlign) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrVertAlignValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrVertAlign) HasCharData() bool {
+func (xo *RichTextRunRPrVertAlign) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrVertAlign) CharData() string {
+func (xo *RichTextRunRPrVertAlign) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrVertAlign) SetCharData(charData string) {
+func (xo *RichTextRunRPrVertAlign) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrVertAlign) HasChildren() bool {
+func (xo *RichTextRunRPrVertAlign) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrVertAlign) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrVertAlign) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrVertAlign) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrVertAlign) NewChild(name xml.Name) Element {
 	return nil
 }
 
-func (xo *RichTextRPrScheme) Name() string {
-	return RichTextRPrSchemeTagName
+func (xo *RichTextRunRPrScheme) Name() string {
+	return RichTextRunRPrSchemeTagName
 }
 
-func (xo *RichTextRPrScheme) NameSpace() string {
+func (xo *RichTextRunRPrScheme) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRPrScheme) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrScheme) SetNameSpace(nameSpace string) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RichTextRPrScheme) Attributes() []xml.Attr {
+func (xo *RichTextRunRPrScheme) Attributes() []xml.Attr {
 	attrs := make([]xml.Attr, len(xo.attrs))
 	for i, attr := range xo.attrs {
 		attrs[i] = *attr
@@ -2431,7 +2431,7 @@ func (xo *RichTextRPrScheme) Attributes() []xml.Attr {
 	return attrs
 }
 
-func (xo *RichTextRPrScheme) GetAttribute(name xml.Name) string {
+func (xo *RichTextRunRPrScheme) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -2441,7 +2441,7 @@ func (xo *RichTextRPrScheme) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *RichTextRPrScheme) SetAttribute(name xml.Name, value string) {
+func (xo *RichTextRunRPrScheme) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -2452,7 +2452,7 @@ func (xo *RichTextRPrScheme) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *RichTextRPrScheme) RemoveAttribute(name xml.Name) {
+func (xo *RichTextRunRPrScheme) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -2466,49 +2466,49 @@ func (xo *RichTextRPrScheme) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *RichTextRPrScheme) SetNameSpaceAttribute(value string) {
+func (xo *RichTextRunRPrScheme) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *RichTextRPrScheme) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *RichTextRunRPrScheme) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *RichTextRPrScheme) GetVal() string {
-	name := xml.Name{Local: RichTextRPrSchemeValAttrName}
+func (xo *RichTextRunRPrScheme) GetVal() string {
+	name := xml.Name{Local: RichTextRunRPrSchemeValAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *RichTextRPrScheme) SetVal(value string) {
-	name := xml.Name{Local: RichTextRPrSchemeValAttrName}
+func (xo *RichTextRunRPrScheme) SetVal(value string) {
+	name := xml.Name{Local: RichTextRunRPrSchemeValAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *RichTextRPrScheme) RemoveVal() {
-	name := xml.Name{Local: RichTextRPrSchemeValAttrName}
+func (xo *RichTextRunRPrScheme) RemoveVal() {
+	name := xml.Name{Local: RichTextRunRPrSchemeValAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *RichTextRPrScheme) HasCharData() bool {
+func (xo *RichTextRunRPrScheme) HasCharData() bool {
 	return false
 }
 
-func (xo *RichTextRPrScheme) CharData() string {
+func (xo *RichTextRunRPrScheme) CharData() string {
 	return ""
 }
 
-func (xo *RichTextRPrScheme) SetCharData(charData string) {
+func (xo *RichTextRunRPrScheme) SetCharData(charData string) {
 }
 
-func (xo *RichTextRPrScheme) HasChildren() bool {
+func (xo *RichTextRunRPrScheme) HasChildren() bool {
 	return false
 }
 
-func (xo *RichTextRPrScheme) ReadNamedChildren() []*NamedChannel {
+func (xo *RichTextRunRPrScheme) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RichTextRPrScheme) NewChild(name xml.Name) Element {
+func (xo *RichTextRunRPrScheme) NewChild(name xml.Name) Element {
 	return nil
 }
 

@@ -12,12 +12,12 @@ type Sst struct {
 }
 
 type SstSi struct {
-	nameSpace  string
-	attrs      []*xml.Attr
-	plainText  *PlainText
-	richTexts  []*RichText
-	rPhs       []*RPh
-	phoneticPr *PhoneticPr
+	nameSpace    string
+	attrs        []*xml.Attr
+	plainText    *PlainText
+	richTextRuns []*RichTextRun
+	rPhs         []*RPh
+	phoneticPr   *PhoneticPr
 }
 
 const (
@@ -186,8 +186,8 @@ func (xo *Sst) NewSi() *SstSi {
 	return cxo
 }
 
-func (xo *Sst) DeleteSi(i int) {
-	xo.sis = append(xo.sis[:i], xo.sis[i+1:]...)
+func (xo *Sst) DeleteSis() {
+	xo.sis = nil
 }
 
 func (xo *Sst) ExtLst() *ExtLst {
@@ -293,11 +293,11 @@ func (xo *SstSi) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextTagName}
+	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
-		for _, cxo := range xo.richTexts {
+		for _, cxo := range xo.richTextRuns {
 			ch1 <- cxo
 		}
 	}()
@@ -334,9 +334,9 @@ func (xo *SstSi) NewChild(name xml.Name) Element {
 		cxo := &PlainText{}
 		xo.plainText = cxo
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextTagName}:
-		cxo := &RichText{}
-		xo.richTexts = append(xo.richTexts, cxo)
+	case xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}:
+		cxo := &RichTextRun{}
+		xo.richTextRuns = append(xo.richTextRuns, cxo)
 		return cxo
 	case xml.Name{Space: xo.nameSpace, Local: RPhTagName}:
 		cxo := &RPh{}
@@ -365,18 +365,18 @@ func (xo *SstSi) DeletePlainText() {
 	xo.plainText = nil
 }
 
-func (xo *SstSi) RichTexts() []*RichText {
-	return xo.richTexts
+func (xo *SstSi) RichTextRuns() []*RichTextRun {
+	return xo.richTextRuns
 }
 
-func (xo *SstSi) NewRichText() *RichText {
-	cxo := &RichText{nameSpace: xo.nameSpace}
-	xo.richTexts = append(xo.richTexts, cxo)
+func (xo *SstSi) NewRichTextRun() *RichTextRun {
+	cxo := &RichTextRun{nameSpace: xo.nameSpace}
+	xo.richTextRuns = append(xo.richTextRuns, cxo)
 	return cxo
 }
 
-func (xo *SstSi) DeleteRichText(i int) {
-	xo.richTexts = append(xo.richTexts[:i], xo.richTexts[i+1:]...)
+func (xo *SstSi) DeleteRichTextRuns() {
+	xo.richTextRuns = nil
 }
 
 func (xo *SstSi) RPhs() []*RPh {
@@ -389,8 +389,8 @@ func (xo *SstSi) NewRPh() *RPh {
 	return cxo
 }
 
-func (xo *SstSi) DeleteRPh(i int) {
-	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
+func (xo *SstSi) DeleteRPhs() {
+	xo.rPhs = nil
 }
 
 func (xo *SstSi) PhoneticPr() *PhoneticPr {

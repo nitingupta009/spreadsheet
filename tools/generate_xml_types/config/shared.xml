@@ -1,6 +1,6 @@
 <elements>
   <element name="PlainText" tag="t" chardata="1"/>
-  <element name="RichText" tag="r">
+  <element name="RichTextRun" tag="r">
     <element tag="rPr">
       <element tag="rFont">
         <attribute name="val"/>

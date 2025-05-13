@@ -9,16 +9,45 @@ import (
 )
 
 type RichText struct {
-	xo *types.RichText
+	xo richTextType
+}
+
+type richTextType interface {
+	PlainText() *types.PlainText
+	NewPlainText() *types.PlainText
+	DeletePlainText()
+	RichTextRuns() []*types.RichTextRun
+	NewRichTextRun() *types.RichTextRun
+	DeleteRichTextRuns()
+	RPhs() []*types.RPh
+	NewRPh() *types.RPh
+	DeleteRPhs()
+	PhoneticPr() *types.PhoneticPr
+	NewPhoneticPr() *types.PhoneticPr
+	DeletePhoneticPr()
+}
+
+type RichTextRun struct {
+	xo *types.RichTextRun
+}
+
+type PhoneticRun struct {
+	xo *types.RPh
+}
+
+type PhoneticPr struct {
+	xo *types.PhoneticPr
 }
 
 type Color struct {
-	xo *types.RichTextRPrColor
+	xo *types.RichTextRunRPrColor
 }
 
 type Underline string
 type VerticalAlign string
 type FontScheme string
+type CharType string
+type Alignment string
 
 const (
 	UnderlineSingle           Underline = "single"
@@ -40,104 +69,205 @@ const (
 	FontSchemeMinor FontScheme = "minor"
 )
 
+const (
+	CharTypeHalfWidthKatakana CharType = "halfwidthKatakana"
+	CharTypeFullWidthKatakana CharType = "fullwidthKatakana"
+	CharTypeHiragana          CharType = "Hiragana"
+	CharTypeNoConversion      CharType = "noConversion"
+)
+
+const (
+	AlignmentNoControl   Alignment = "noControl"
+	AlignmentLeft        Alignment = "left"
+	AlignmentCenter      Alignment = "center"
+	AlignmentDistributed Alignment = "distributed"
+)
+
 var (
 	underlineValues     = [5]Underline{UnderlineSingle, UnderlineDouble, UnderlineSingleAccounting, UnderlineDoubleAccounting, UnderlineNone}
 	verticalAlignValues = [3]VerticalAlign{VerticalAlignBaseline, VerticalAlignSuperScript, VerticalAlignSubScript}
 	fontSchemeValues    = [3]FontScheme{FontSchemeNone, FontSchemeMajor, FontSchemeMinor}
+	charTypeValues      = [4]CharType{CharTypeHalfWidthKatakana, CharTypeFullWidthKatakana, CharTypeHiragana, CharTypeNoConversion}
+	alignmentValues     = [4]Alignment{AlignmentNoControl, AlignmentLeft, AlignmentCenter, AlignmentDistributed}
 )
 
-func NewRichText(str string) *RichText {
-	rt := &RichText{xo: &types.RichText{}}
-	pt := rt.xo.NewPlainText()
+func (rt *RichText) String() string {
+	if rt == nil || rt.xo == nil {
+		return ""
+	}
+
+	if runs := rt.xo.RichTextRuns(); len(runs) > 0 {
+		var builder strings.Builder
+		for _, run := range runs {
+			if pt := run.PlainText(); pt != nil {
+				builder.WriteString(pt.CharData())
+			}
+		}
+
+		return builder.String()
+	}
+
+	if pt := rt.xo.PlainText(); pt != nil {
+		return pt.CharData()
+	}
+
+	return ""
+}
+
+func (rt *RichText) SetPlainText(str string) {
+	if rt == nil || rt.xo == nil {
+		return
+	}
+
+	rt.xo.DeleteRichTextRuns()
+	pt := rt.xo.PlainText()
+	if pt == nil {
+		pt = rt.xo.NewPlainText()
+	}
+
 	pt.SetCharData(str)
-	return rt
+}
+
+func (rt *RichText) RichTextRuns() []*RichTextRun {
+	if rt == nil || rt.xo == nil {
+		return nil
+	}
+
+	runs := rt.xo.RichTextRuns()
+	rtrs := make([]*RichTextRun, len(runs))
+	for i := 0; i < len(runs); i++ {
+		rtrs[i] = &RichTextRun{xo: runs[i]}
+	}
+
+	return rtrs
+}
+
+func (rt *RichText) NewRichTextRun(str string) *RichTextRun {
+	if rt == nil || rt.xo == nil {
+		return nil
+	}
+
+	rt.xo.DeletePlainText()
+	rtr := &RichTextRun{xo: rt.xo.NewRichTextRun()}
+	pt := rtr.xo.NewPlainText()
+	pt.SetCharData(str)
+	return rtr
+}
+
+func (rt *RichText) PhoneticRuns() []*PhoneticRun {
+	if rt == nil || rt.xo == nil {
+		return nil
+	}
+
+	runs := rt.xo.RPhs()
+	phrs := make([]*PhoneticRun, len(runs))
+	for i := 0; i < len(runs); i++ {
+		phrs[i] = &PhoneticRun{xo: runs[i]}
+	}
+
+	return phrs
+}
+
+func (rt *RichText) NewPhoneticRun(start, end uint, str string) *PhoneticRun {
+	if rt == nil || rt.xo == nil {
+		return nil
+	}
+
+	if end <= start || str == "" {
+		return nil
+	}
+
+	var lastEnd uint
+	if runs := rt.xo.RPhs(); len(runs) > 0 {
+		if eb := runs[len(runs)-1].GetEb(); eb != "" {
+			var value uint
+			if n, err := fmt.Sscanf(eb, "%d", &value); n == 1 && err == nil {
+				lastEnd = value
+			}
+		}
+	}
+
+	if start < lastEnd {
+		return nil
+	}
+
+	if chars := []rune(rt.String()); int(end) > len(chars) {
+		return nil
+	}
+
+	phr := &PhoneticRun{xo: rt.xo.NewRPh()}
+	phr.xo.SetSb(fmt.Sprintf("%d", start))
+	phr.xo.SetEb(fmt.Sprintf("%d", end))
+	pt := phr.xo.NewPlainText()
+	pt.SetCharData(str)
+	return phr
+}
+
+func (rt *RichText) RemovePhoneticRuns() {
+	if rt == nil || rt.xo == nil {
+		return
+	}
+
+	rt.xo.DeleteRPhs()
+}
+
+func (rt *RichText) PhoneticPr() *PhoneticPr {
+	if rt == nil || rt.xo == nil {
+		return nil
+	}
+
+	if phoneticPr := rt.xo.PhoneticPr(); phoneticPr != nil {
+		return &PhoneticPr{xo: phoneticPr}
+	}
+
+	return nil
+}
+
+func (rt *RichText) NewPhoneticPr(fontId uint) *PhoneticPr {
+	if rt == nil || rt.xo == nil {
+		return nil
+	}
+
+	phpr := &PhoneticPr{xo: rt.xo.NewPhoneticPr()}
+	phpr.SetFontId(fontId)
+	return phpr
+}
+
+func (rt *RichText) RemovePhoneticPr() {
+	if rt == nil || rt.xo == nil {
+		return
+	}
+
+	rt.xo.DeletePhoneticPr()
 }
 
 func (rt *RichText) hash() string {
 	h := fnv.New128a()
-	if fontName := rt.FontName(); fontName != "" {
-		fmt.Fprintf(h, "%s", fontName)
+	if pt := rt.xo.PlainText(); pt != nil {
+		fmt.Fprintf(h, "%s", pt.CharData())
 	}
 
-	if charset, ok := rt.Charset(); ok {
-		fmt.Fprintf(h, "%d", charset)
+	for _, rtr := range rt.RichTextRuns() {
+		fmt.Fprintf(h, "%s", rtr.hash())
 	}
 
-	if fontFamily, ok := rt.FontFamily(); ok {
-		fmt.Fprintf(h, "%d", fontFamily)
+	for _, phr := range rt.PhoneticRuns() {
+		fmt.Fprintf(h, "%s", phr.hash())
 	}
 
-	if rt.Bold() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if rt.Italic() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if rt.Strike() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if rt.Outline() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if rt.Shadow() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if rt.Condense() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if rt.Extend() {
-		fmt.Fprintf(h, "%d", 1)
-	} else {
-		fmt.Fprintf(h, "%d", 0)
-	}
-
-	if color := rt.Color(); color != nil {
-		fmt.Fprintf(h, "%s", color.hash())
-	}
-
-	if fontSize := rt.FontSize(); fontSize > 0.0 {
-		fmt.Fprintf(h, "%g", fontSize)
-	}
-
-	if underline := rt.Underline(); underline != UnderlineNone {
-		fmt.Fprintf(h, "%s", underline)
-	}
-
-	if verticalAlign := rt.VerticalAlign(); verticalAlign != VerticalAlignBaseline {
-		fmt.Fprintf(h, "%s", verticalAlign)
-	}
-
-	if fontScheme := rt.FontScheme(); fontScheme != FontSchemeNone {
-		fmt.Fprintf(h, "%s", fontScheme)
+	if phpr := rt.PhoneticPr(); phpr != nil {
+		fmt.Fprintf(h, "%s", phpr.hash())
 	}
 
 	return string(h.Sum(nil))
 }
 
-func (rt *RichText) FontName() string {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) FontName() string {
+	if rtr == nil || rtr.xo == nil {
 		return ""
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if rFont := rPr.RFont(); rFont != nil {
 			return rFont.GetVal()
 		}
@@ -146,18 +276,18 @@ func (rt *RichText) FontName() string {
 	return ""
 }
 
-func (rt *RichText) SetFontName(fontName string) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetFontName(fontName string) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && fontName == "" {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if fontName == "" {
@@ -173,12 +303,12 @@ func (rt *RichText) SetFontName(fontName string) {
 	rFont.SetVal(fontName)
 }
 
-func (rt *RichText) Charset() (uint8, bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Charset() (uint8, bool) {
+	if rtr == nil || rtr.xo == nil {
 		return 0, false
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if charset := rPr.Charset(); charset != nil {
 			if val := charset.GetVal(); val != "" {
 				var value uint8
@@ -192,18 +322,18 @@ func (rt *RichText) Charset() (uint8, bool) {
 	return 0, false
 }
 
-func (rt *RichText) SetCharset(value uint8, remove bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetCharset(value uint8, remove bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && remove {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if remove {
@@ -219,12 +349,12 @@ func (rt *RichText) SetCharset(value uint8, remove bool) {
 	charset.SetVal(fmt.Sprintf("%d", value))
 }
 
-func (rt *RichText) FontFamily() (uint8, bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) FontFamily() (uint8, bool) {
+	if rtr == nil || rtr.xo == nil {
 		return 0, false
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if family := rPr.Family(); family != nil {
 			if val := family.GetVal(); val != "" {
 				var value uint8
@@ -238,18 +368,18 @@ func (rt *RichText) FontFamily() (uint8, bool) {
 	return 0, false
 }
 
-func (rt *RichText) SetFontFamily(value uint8, remove bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetFontFamily(value uint8, remove bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && remove {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if remove {
@@ -265,12 +395,12 @@ func (rt *RichText) SetFontFamily(value uint8, remove bool) {
 	family.SetVal(fmt.Sprintf("%d", value))
 }
 
-func (rt *RichText) Bold() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Bold() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -287,18 +417,18 @@ func (rt *RichText) Bold() bool {
 	return true
 }
 
-func (rt *RichText) SetBold(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetBold(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -314,12 +444,12 @@ func (rt *RichText) SetBold(value bool) {
 	b.RemoveVal()
 }
 
-func (rt *RichText) Italic() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Italic() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -336,18 +466,18 @@ func (rt *RichText) Italic() bool {
 	return true
 }
 
-func (rt *RichText) SetItalic(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetItalic(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -363,12 +493,12 @@ func (rt *RichText) SetItalic(value bool) {
 	i.RemoveVal()
 }
 
-func (rt *RichText) Strike() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Strike() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -385,18 +515,18 @@ func (rt *RichText) Strike() bool {
 	return true
 }
 
-func (rt *RichText) SetStrike(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetStrike(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -412,12 +542,12 @@ func (rt *RichText) SetStrike(value bool) {
 	strike.RemoveVal()
 }
 
-func (rt *RichText) Outline() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Outline() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -434,18 +564,18 @@ func (rt *RichText) Outline() bool {
 	return true
 }
 
-func (rt *RichText) SetOutline(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetOutline(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -461,12 +591,12 @@ func (rt *RichText) SetOutline(value bool) {
 	outline.RemoveVal()
 }
 
-func (rt *RichText) Shadow() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Shadow() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -483,18 +613,18 @@ func (rt *RichText) Shadow() bool {
 	return true
 }
 
-func (rt *RichText) SetShadow(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetShadow(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -510,12 +640,12 @@ func (rt *RichText) SetShadow(value bool) {
 	shadow.RemoveVal()
 }
 
-func (rt *RichText) Condense() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Condense() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -532,18 +662,18 @@ func (rt *RichText) Condense() bool {
 	return true
 }
 
-func (rt *RichText) SetCondense(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetCondense(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -559,12 +689,12 @@ func (rt *RichText) SetCondense(value bool) {
 	condense.RemoveVal()
 }
 
-func (rt *RichText) Extend() bool {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Extend() bool {
+	if rtr == nil || rtr.xo == nil {
 		return false
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return false
 	}
@@ -581,18 +711,18 @@ func (rt *RichText) Extend() bool {
 	return true
 }
 
-func (rt *RichText) SetExtend(value bool) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetExtend(value bool) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && !value {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if !value {
@@ -608,12 +738,12 @@ func (rt *RichText) SetExtend(value bool) {
 	extend.RemoveVal()
 }
 
-func (rt *RichText) Color() *Color {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Color() *Color {
+	if rtr == nil || rtr.xo == nil {
 		return nil
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if color := rPr.Color(); color != nil {
 			return &Color{xo: color}
 		}
@@ -622,35 +752,35 @@ func (rt *RichText) Color() *Color {
 	return nil
 }
 
-func (rt *RichText) NewColor() *Color {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) NewColor() *Color {
+	if rtr == nil || rtr.xo == nil {
 		return nil
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	return &Color{xo: rPr.NewColor()}
 }
 
-func (rt *RichText) RemoveColor() {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) RemoveColor() {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		rPr.DeleteColor()
 	}
 }
 
-func (rt *RichText) FontSize() float64 {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) FontSize() float64 {
+	if rtr == nil || rtr.xo == nil {
 		return 0.0
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if sz := rPr.Sz(); sz != nil {
 			if val := sz.GetVal(); val != "" {
 				var value float64
@@ -664,18 +794,18 @@ func (rt *RichText) FontSize() float64 {
 	return 0.0
 }
 
-func (rt *RichText) SetFontSize(value float64) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetFontSize(value float64) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil || value <= 0.0 {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if value <= 0.0 {
@@ -691,12 +821,12 @@ func (rt *RichText) SetFontSize(value float64) {
 	sz.SetVal(fmt.Sprintf("%g", value))
 }
 
-func (rt *RichText) Underline() Underline {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) Underline() Underline {
+	if rtr == nil || rtr.xo == nil {
 		return UnderlineNone
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil {
 		return UnderlineNone
 	}
@@ -709,8 +839,8 @@ func (rt *RichText) Underline() Underline {
 	return Underline(u.GetVal()).clean()
 }
 
-func (rt *RichText) SetUnderline(value Underline) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetUnderline(value Underline) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
@@ -718,13 +848,13 @@ func (rt *RichText) SetUnderline(value Underline) {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && value == UnderlineNone {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if value == UnderlineNone {
@@ -745,12 +875,12 @@ func (rt *RichText) SetUnderline(value Underline) {
 	u.SetVal(string(value))
 }
 
-func (rt *RichText) VerticalAlign() VerticalAlign {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) VerticalAlign() VerticalAlign {
+	if rtr == nil || rtr.xo == nil {
 		return VerticalAlignBaseline
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if vertAlign := rPr.VertAlign(); vertAlign != nil {
 			return VerticalAlign(vertAlign.GetVal()).clean()
 		}
@@ -759,8 +889,8 @@ func (rt *RichText) VerticalAlign() VerticalAlign {
 	return VerticalAlignBaseline
 }
 
-func (rt *RichText) SetVericalAlign(value VerticalAlign) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetVericalAlign(value VerticalAlign) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
@@ -768,13 +898,13 @@ func (rt *RichText) SetVericalAlign(value VerticalAlign) {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && value == VerticalAlignBaseline {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if value == VerticalAlignBaseline {
@@ -790,12 +920,12 @@ func (rt *RichText) SetVericalAlign(value VerticalAlign) {
 	vertAlign.SetVal(string(value))
 }
 
-func (rt *RichText) FontScheme() FontScheme {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) FontScheme() FontScheme {
+	if rtr == nil || rtr.xo == nil {
 		return FontSchemeNone
 	}
 
-	if rPr := rt.xo.RPr(); rPr != nil {
+	if rPr := rtr.xo.RPr(); rPr != nil {
 		if scheme := rPr.Scheme(); scheme != nil {
 			return FontScheme(scheme.GetVal()).clean()
 		}
@@ -804,8 +934,8 @@ func (rt *RichText) FontScheme() FontScheme {
 	return FontSchemeNone
 }
 
-func (rt *RichText) SetFontScheme(value FontScheme) {
-	if rt == nil || rt.xo == nil {
+func (rtr *RichTextRun) SetFontScheme(value FontScheme) {
+	if rtr == nil || rtr.xo == nil {
 		return
 	}
 
@@ -813,13 +943,13 @@ func (rt *RichText) SetFontScheme(value FontScheme) {
 		return
 	}
 
-	rPr := rt.xo.RPr()
+	rPr := rtr.xo.RPr()
 	if rPr == nil && value == FontSchemeNone {
 		return
 	}
 
 	if rPr == nil {
-		rPr = rt.xo.NewRPr()
+		rPr = rtr.xo.NewRPr()
 	}
 
 	if value == FontSchemeNone {
@@ -835,30 +965,218 @@ func (rt *RichText) SetFontScheme(value FontScheme) {
 	scheme.SetVal(string(value))
 }
 
-func (color *Color) hash() string {
-	h := fnv.New32a()
-	if auto, ok := color.Auto(); ok {
-		if auto {
-			fmt.Fprintf(h, "%d", 1)
-		} else {
-			fmt.Fprintf(h, "%d", 0)
+func (rtr *RichTextRun) hash() string {
+	h := fnv.New128a()
+	if fontName := rtr.FontName(); fontName != "" {
+		fmt.Fprintf(h, "%s", fontName)
+	}
+
+	if charset, ok := rtr.Charset(); ok {
+		fmt.Fprintf(h, "%d", charset)
+	}
+
+	if fontFamily, ok := rtr.FontFamily(); ok {
+		fmt.Fprintf(h, "%d", fontFamily)
+	}
+
+	if rtr.Bold() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rtr.Italic() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rtr.Strike() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rtr.Outline() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rtr.Shadow() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rtr.Condense() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if rtr.Extend() {
+		fmt.Fprintf(h, "%d", 1)
+	} else {
+		fmt.Fprintf(h, "%d", 0)
+	}
+
+	if color := rtr.Color(); color != nil {
+		fmt.Fprintf(h, "%s", color.hash())
+	}
+
+	if fontSize := rtr.FontSize(); fontSize > 0.0 {
+		fmt.Fprintf(h, "%g", fontSize)
+	}
+
+	if underline := rtr.Underline(); underline != UnderlineNone {
+		fmt.Fprintf(h, "%s", underline)
+	}
+
+	if verticalAlign := rtr.VerticalAlign(); verticalAlign != VerticalAlignBaseline {
+		fmt.Fprintf(h, "%s", verticalAlign)
+	}
+
+	if fontScheme := rtr.FontScheme(); fontScheme != FontSchemeNone {
+		fmt.Fprintf(h, "%s", fontScheme)
+	}
+
+	return string(h.Sum(nil))
+}
+
+func (phr *PhoneticRun) Start() (uint, bool) {
+	if phr == nil || phr.xo == nil {
+		return 0, false
+	}
+
+	if sb := phr.xo.GetSb(); sb != "" {
+		var value uint
+		if n, err := fmt.Sscanf(sb, "%d", &value); n == 1 && err == nil {
+			return value, true
 		}
 	}
 
-	if index, ok := color.Index(); ok {
-		fmt.Fprintf(h, "%d", index)
+	return 0, false
+}
+
+func (phr *PhoneticRun) End() (uint, bool) {
+	if phr == nil || phr.xo == nil {
+		return 0, false
 	}
 
-	if rgb, ok := color.RGB(); ok {
-		fmt.Fprintf(h, "%d", rgb)
+	if eb := phr.xo.GetEb(); eb != "" {
+		var value uint
+		if n, err := fmt.Sscanf(eb, "%d", &value); n == 1 && err == nil {
+			return value, true
+		}
 	}
 
-	if theme, ok := color.Theme(); ok {
-		fmt.Fprintf(h, "%d", theme)
+	return 0, false
+}
+
+func (phr *PhoneticRun) String() string {
+	if phr == nil || phr.xo == nil {
+		return ""
 	}
 
-	if tint := color.Tint(); tint != 0.0 {
-		fmt.Fprintf(h, "%g", tint)
+	if pt := phr.xo.PlainText(); pt != nil {
+		return pt.CharData()
+	}
+
+	return ""
+}
+
+func (phr *PhoneticRun) hash() string {
+	h := fnv.New32a()
+	if start, ok := phr.Start(); ok {
+		fmt.Fprintf(h, "%d", start)
+	}
+
+	if end, ok := phr.End(); ok {
+		fmt.Fprintf(h, "%d", end)
+	}
+
+	if str := phr.String(); str != "" {
+		fmt.Fprintf(h, "%s", str)
+	}
+
+	return string(h.Sum(nil))
+}
+
+func (phpr *PhoneticPr) FontId() uint {
+	if phpr == nil || phpr.xo == nil {
+		return 0
+	}
+
+	if fontId := phpr.xo.GetFontId(); fontId != "" {
+		var value uint
+		if n, err := fmt.Sscanf(fontId, "%d", &value); n == 1 && err == nil {
+			return value
+		}
+	}
+
+	return 0
+}
+
+func (phpr *PhoneticPr) SetFontId(value uint) {
+	if phpr == nil || phpr.xo == nil {
+		return
+	}
+
+	phpr.xo.SetFontId(fmt.Sprintf("%d", value))
+}
+
+func (phpr *PhoneticPr) CharType() CharType {
+	if phpr == nil || phpr.xo == nil {
+		return CharTypeFullWidthKatakana
+	}
+
+	return CharType(phpr.xo.GetType()).clean()
+}
+
+func (phpr *PhoneticPr) SetCharType(value CharType) {
+	if phpr == nil || phpr.xo == nil {
+		return
+	}
+
+	if value == CharTypeFullWidthKatakana {
+		phpr.xo.RemoveType()
+		return
+	}
+
+	phpr.xo.SetType(string(value))
+}
+
+func (phpr *PhoneticPr) Alignment() Alignment {
+	if phpr == nil || phpr.xo == nil {
+		return AlignmentLeft
+	}
+
+	return Alignment(phpr.xo.GetAlignment()).clean()
+}
+
+func (phpr *PhoneticPr) SetAlignment(value Alignment) {
+	if phpr == nil || phpr.xo == nil {
+		return
+	}
+
+	if value == AlignmentLeft {
+		phpr.xo.RemoveAlignment()
+		return
+	}
+
+	phpr.xo.SetAlignment(string(value))
+}
+
+func (phpr *PhoneticPr) hash() string {
+	h := fnv.New32a()
+	fmt.Fprintf(h, "%d", phpr.FontId())
+	if charType := phpr.CharType(); charType != CharTypeFullWidthKatakana {
+		fmt.Fprintf(h, "%s", phpr.CharType())
+	}
+
+	if alignment := phpr.Alignment(); alignment != AlignmentLeft {
+		fmt.Fprintf(h, "%s", phpr.Alignment())
 	}
 
 	return string(h.Sum(nil))
@@ -1017,6 +1335,35 @@ func (color *Color) SetTint(value float64) {
 	color.xo.SetTint(fmt.Sprintf("%g", value))
 }
 
+func (color *Color) hash() string {
+	h := fnv.New32a()
+	if auto, ok := color.Auto(); ok {
+		if auto {
+			fmt.Fprintf(h, "%d", 1)
+		} else {
+			fmt.Fprintf(h, "%d", 0)
+		}
+	}
+
+	if index, ok := color.Index(); ok {
+		fmt.Fprintf(h, "%d", index)
+	}
+
+	if rgb, ok := color.RGB(); ok {
+		fmt.Fprintf(h, "%d", rgb)
+	}
+
+	if theme, ok := color.Theme(); ok {
+		fmt.Fprintf(h, "%d", theme)
+	}
+
+	if tint := color.Tint(); tint != 0.0 {
+		fmt.Fprintf(h, "%g", tint)
+	}
+
+	return string(h.Sum(nil))
+}
+
 func (value Underline) clean() Underline {
 	for _, v := range underlineValues {
 		if value == v {
@@ -1045,4 +1392,24 @@ func (value FontScheme) clean() FontScheme {
 	}
 
 	return FontSchemeNone
+}
+
+func (value CharType) clean() CharType {
+	for _, v := range charTypeValues {
+		if value == v {
+			return value
+		}
+	}
+
+	return CharTypeFullWidthKatakana
+}
+
+func (value Alignment) clean() Alignment {
+	for _, v := range alignmentValues {
+		if value == v {
+			return value
+		}
+	}
+
+	return AlignmentLeft
 }

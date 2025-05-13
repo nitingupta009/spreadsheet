@@ -2,7 +2,6 @@ package spreadsheet
 
 import (
 	"fmt"
-	"hash/fnv"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -75,8 +74,8 @@ func (wb *Workbook) readSharedStrings() error {
 func (sst *sharedStrings) buildSIMap() {
 	sst.siMap = make(map[string]int, sst.getUniqueCount())
 	for i, si := range sst.xo.Sis() {
-		siHash := sst.hash(si)
-		sst.siMap[siHash] = i
+		rt := &RichText{xo: si}
+		sst.siMap[rt.hash()] = i
 	}
 }
 
@@ -89,18 +88,4 @@ func (sst *sharedStrings) getUniqueCount() int {
 	}
 
 	return 0
-}
-
-func (sst *sharedStrings) hash(si *types.SstSi) string {
-	h := fnv.New128a()
-	if plainText := si.PlainText(); plainText != nil {
-		fmt.Fprintf(h, "%s", plainText.CharData())
-	}
-
-	for _, richText := range si.RichTexts() {
-		rt := &RichText{xo: richText}
-		fmt.Fprintf(h, "%s", rt.hash())
-	}
-
-	return string(h.Sum(nil))
 }

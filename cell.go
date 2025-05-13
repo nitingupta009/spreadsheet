@@ -73,8 +73,47 @@ func (cell *Cell) Type() CellType {
 	return CellTypeNumber
 }
 
-func (cell *Cell) SetType(t CellType) {
-	cell.xo.SetT(string(t))
+func (cell *Cell) String() string {
+	if cell == nil || cell.xo == nil {
+		return ""
+	}
+
+	if cell.Type() == CellTypeInlineStr {
+		is := cell.xo.Is()
+		if is == nil {
+			return ""
+		}
+
+		rt := &RichText{xo: is}
+		return rt.String()
+	}
+
+	v := cell.xo.V()
+	if v == nil {
+		return ""
+	}
+
+	str := v.CharData()
+	if str == "" {
+		return ""
+	}
+
+	if cell.Type() == CellTypeSharedStr {
+		var index int
+		if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
+			sst := cell.row.ws.wb.sst
+			rt := sst.getSiAt(index)
+			if rt == nil {
+				return ""
+			}
+
+			return rt.String()
+		}
+
+		return ""
+	}
+
+	return str
 }
 
 func NewCellRange(first, last *CellRef) *CellRange {

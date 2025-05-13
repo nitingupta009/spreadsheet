@@ -71,6 +71,14 @@ func (wb *Workbook) readSharedStrings() error {
 	return nil
 }
 
+func (sst *sharedStrings) getSiAt(index int) *RichText {
+	if sis := sst.xo.Sis(); index >= 0 && index < len(sis) {
+		return &RichText{xo: sis[index]}
+	}
+
+	return nil
+}
+
 func (sst *sharedStrings) buildSIMap() {
 	sst.siMap = make(map[string]int, sst.getUniqueCount())
 	for i, si := range sst.xo.Sis() {

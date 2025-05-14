@@ -4,6 +4,8 @@ import (
 	"archive/zip"
 	"fmt"
 	"io"
+	"os"
+	"path/filepath"
 
 	"github.com/nitingupta009/spreadsheet/internal/tmpfile"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -64,6 +66,69 @@ func (spr *Spreadsheet) Workbook() *Workbook {
 	}
 
 	return spr.wb
+}
+
+func (spr *Spreadsheet) SavePath() string {
+	if spr == nil {
+		return ""
+	}
+
+	return spr.path
+}
+
+func (spr *Spreadsheet) SetSavePath(savePath string) {
+	if spr == nil {
+		return
+	}
+
+	spr.path = savePath
+}
+
+func (spr *Spreadsheet) SaveAndClose() error {
+	if spr == nil || spr.wb == nil {
+		return nil
+	}
+
+	if spr.path == "" {
+		return fmt.Errorf("save path not set")
+	}
+
+	tmpF, err := os.CreateTemp(filepath.Dir(spr.path), ".*")
+	if err != nil {
+		return err
+	}
+
+	defer os.Remove(tmpF.Name())
+
+	if err := spr.WriteTo(tmpF); err != nil {
+		return err
+	}
+
+	if err := tmpF.Close(); err != nil {
+		return err
+	}
+
+	if err := spr.Close(); err != nil {
+		return err
+	}
+
+	sprF, err := os.Create(spr.path)
+	if err != nil {
+		return err
+	}
+
+	tmpF, err = os.Open(tmpF.Name())
+	if err != nil {
+		return err
+	}
+
+	defer tmpF.Close()
+
+	if _, err := io.Copy(sprF, tmpF); err != nil {
+		return err
+	}
+
+	return sprF.Close()
 }
 
 func (spr *Spreadsheet) WriteTo(w io.Writer) error {

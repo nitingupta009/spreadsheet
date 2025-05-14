@@ -36,7 +36,6 @@ func (spr *Spreadsheet) newWorkbook() {
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
 	spr.addPartFile(wbPath, wb.xo)
 	wb.rels = spr.newRels(wbPath)
-	wb.newSharedStrings()
 }
 
 func (spr *Spreadsheet) readWorkbook() error {
@@ -85,10 +84,6 @@ func (spr *Spreadsheet) readWorkbook() error {
 	}
 
 	wb.rels = rels
-
-	if err := wb.readSharedStrings(); err != nil {
-		return err
-	}
 
 	if err := wb.readWorksheets(); err != nil {
 		return err
@@ -161,4 +156,16 @@ func (wb *Workbook) nextSheetId() int {
 func (wb *Workbook) nextSheetPath() string {
 	wb.maxSheetPathIndex += 1
 	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
+}
+
+func (wb *Workbook) getSst() *sharedStrings {
+	if wb.sst != nil {
+		return wb.sst
+	}
+
+	if err := wb.readSharedStrings(); err != nil || wb.sst == nil {
+		wb.newSharedStrings()
+	}
+
+	return wb.sst
 }

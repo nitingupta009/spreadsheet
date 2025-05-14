@@ -8,7 +8,7 @@ import (
 )
 
 type Row struct {
-	ws         *Worksheet
+	sst        *sharedStrings
 	xo         *types.WorksheetSheetDataRow
 	lastColNum int
 }
@@ -25,13 +25,8 @@ type RowWriter struct {
 	lastRowNum int
 }
 
-func (ws *Worksheet) NewRow(rowNum int) *Row {
-	if ws == nil || ws.xo == nil {
-		return nil
-	}
-
-	row := &Row{ws: ws, xo: &types.WorksheetSheetDataRow{}}
-	row.xo.SetNameSpace(ws.xo.NameSpace())
+func (ws *Worksheet) newRow(rowNum int) *Row {
+	row := &Row{sst: ws.wb.getSst(), xo: &types.WorksheetSheetDataRow{}}
 	row.xo.SetR(fmt.Sprintf("%d", rowNum))
 	return row
 }
@@ -72,7 +67,7 @@ func (row *Row) nextColNum() int {
 	return row.lastColNum
 }
 
-func (rr *RowReader) ReadRow() <-chan *Row {
+func (rr *RowReader) Read() <-chan *Row {
 	ch := make(chan *Row)
 	go rr.read(ch)
 	return ch
@@ -109,10 +104,10 @@ func (rr *RowReader) read(ch chan<- *Row) {
 	xr := xml.NewReader(rc)
 	lastRowNum := 0
 	for rowXO := range xr.ReadRows() {
-		row := &Row{ws: rr.ws, xo: rowXO}
+		row := &Row{sst: rr.ws.wb.getSst(), xo: rowXO}
 		rowNum := row.Number()
 		for n := lastRowNum + 1; n < rowNum; n++ {
-			ch <- rr.ws.NewRow(n)
+			ch <- rr.ws.newRow(n)
 		}
 
 		ch <- row
@@ -129,14 +124,26 @@ func (rr *RowReader) read(ch chan<- *Row) {
 	if rr.ws.cellRange != nil && rr.ws.cellRange.last != nil {
 		rowNum := rr.ws.cellRange.last.rowNum
 		for n := lastRowNum + 1; n < rowNum; n++ {
-			ch <- rr.ws.NewRow(n)
+			ch <- rr.ws.newRow(n)
 		}
 	}
 }
 
+func (rw *RowWriter) NewRow() *Row {
+	if rw == nil || rw.rowCh == nil {
+		return nil
+	}
+
+	return rw.ws.newRow(rw.lastRowNum + 1)
+}
+
 func (rw *RowWriter) WriteRow(row *Row) error {
-	if rw == nil || rw.rowCh == nil || rw.resultCh == nil {
+	if rw == nil || rw.rowCh == nil {
 		return fmt.Errorf("malformed row writer")
+	}
+
+	if row == nil || row.xo == nil {
+		return fmt.Errorf("malformed row")
 	}
 
 	row.xo.SetR(fmt.Sprintf("%d", rw.lastRowNum+1))

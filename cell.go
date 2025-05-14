@@ -101,8 +101,7 @@ func (cell *Cell) String() string {
 	if cell.Type() == CellTypeSharedStr {
 		var index int
 		if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
-			sst := cell.row.ws.wb.sst
-			rt := sst.getSiAt(index)
+			rt := cell.row.sst.getRichTextAt(index)
 			if rt == nil {
 				return ""
 			}

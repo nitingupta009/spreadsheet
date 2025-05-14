@@ -71,7 +71,7 @@ func (wb *Workbook) readSharedStrings() error {
 	return nil
 }
 
-func (sst *sharedStrings) getSiAt(index int) *RichText {
+func (sst *sharedStrings) getRichTextAt(index int) *RichText {
 	if sis := sst.xo.Sis(); index >= 0 && index < len(sis) {
 		return &RichText{xo: sis[index]}
 	}

@@ -1,6 +1,8 @@
 package tmpfile
 
 import (
+	"fmt"
+	"math/rand"
 	"os"
 	"path/filepath"
 )
@@ -11,14 +13,14 @@ type Manager struct {
 	oldPaths []string
 }
 
-const defaultDirName = "tmp_manager"
+const (
+	dirNamePrefix = "spreadsheet"
+	randLetters   = "abcdefghijklmnopqrstuvwxyz"
+	randLength    = 8
+)
 
-func NewManager(dirName string) *Manager {
-	if dirName == "" {
-		dirName = defaultDirName
-	}
-
-	dirPath := filepath.Join(os.TempDir(), dirName)
+func NewManager() *Manager {
+	dirPath := filepath.Join(os.TempDir(), fmt.Sprintf("%s_%s", dirNamePrefix, randomString()))
 	return &Manager{dirPath: dirPath, pathMap: map[string]string{}}
 }
 
@@ -36,10 +38,14 @@ func (manager *Manager) Set(key string, path string) {
 	}
 
 	manager.pathMap[key] = path
-	manager.Clean()
+	manager.clean()
 }
 
-func (manager *Manager) Clean() {
+func (manager *Manager) CleanAll() {
+	os.RemoveAll(manager.dirPath)
+}
+
+func (manager *Manager) clean() {
 	var oldPaths []string
 	for _, oldPath := range manager.oldPaths {
 		if _, err := os.Stat(oldPath); err == nil {
@@ -52,6 +58,12 @@ func (manager *Manager) Clean() {
 	manager.oldPaths = oldPaths
 }
 
-func (manager *Manager) CleanAll() {
-	os.RemoveAll(manager.dirPath)
+func randomString() string {
+	b := make([]byte, randLength)
+	for i := 0; i < randLength; i++ {
+		n := rand.Intn(len(randLetters))
+		b[i] = randLetters[n]
+	}
+
+	return string(b)
 }

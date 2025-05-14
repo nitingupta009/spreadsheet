@@ -20,10 +20,8 @@ type Spreadsheet struct {
 	tmpManager  *tmpfile.Manager
 }
 
-const tmpDirName = "spreadsheet"
-
 func New() *Spreadsheet {
-	spr := &Spreadsheet{partFileMap: map[string]*partFile{}, tmpManager: tmpfile.NewManager(tmpDirName)}
+	spr := &Spreadsheet{partFileMap: map[string]*partFile{}, tmpManager: tmpfile.NewManager()}
 	spr.newContentTypes()
 	spr.newPkgRels()
 	spr.newWorkbook()
@@ -36,7 +34,7 @@ func Open(filePath string) (*Spreadsheet, error) {
 		return nil, err
 	}
 
-	spr := &Spreadsheet{path: filePath, zr: zr, tmpManager: tmpfile.NewManager(tmpDirName)}
+	spr := &Spreadsheet{path: filePath, zr: zr, tmpManager: tmpfile.NewManager()}
 	spr.partFiles = make([]*partFile, len(zr.File))
 	spr.partFileMap = make(map[string]*partFile, len(zr.File))
 	for i, zf := range zr.File {

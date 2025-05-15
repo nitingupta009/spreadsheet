@@ -91,7 +91,7 @@ var (
 	alignmentValues     = [4]Alignment{AlignmentNoControl, AlignmentLeft, AlignmentCenter, AlignmentDistributed}
 )
 
-func (rt *RichText) String() string {
+func (rt *RichText) Text() string {
 	if rt == nil || rt.xo == nil {
 		return ""
 	}
@@ -142,16 +142,13 @@ func (rt *RichText) RichTextRuns() []*RichTextRun {
 	return rtrs
 }
 
-func (rt *RichText) NewRichTextRun(str string) *RichTextRun {
+func (rt *RichText) NewRichTextRun() *RichTextRun {
 	if rt == nil || rt.xo == nil {
 		return nil
 	}
 
 	rt.xo.DeletePlainText()
-	rtr := &RichTextRun{xo: rt.xo.NewRichTextRun()}
-	pt := rtr.xo.NewPlainText()
-	pt.SetCharData(str)
-	return rtr
+	return &RichTextRun{xo: rt.xo.NewRichTextRun()}
 }
 
 func (rt *RichText) PhoneticRuns() []*PhoneticRun {
@@ -191,7 +188,7 @@ func (rt *RichText) NewPhoneticRun(start, end uint, str string) *PhoneticRun {
 		return nil
 	}
 
-	if chars := []rune(rt.String()); int(end) > len(chars) {
+	if chars := []rune(rt.Text()); int(end) > len(chars) {
 		return nil
 	}
 
@@ -223,13 +220,13 @@ func (rt *RichText) PhoneticPr() *PhoneticPr {
 	return nil
 }
 
-func (rt *RichText) NewPhoneticPr(fontId uint) *PhoneticPr {
+func (rt *RichText) NewPhoneticPr() *PhoneticPr {
 	if rt == nil || rt.xo == nil {
 		return nil
 	}
 
 	phpr := &PhoneticPr{xo: rt.xo.NewPhoneticPr()}
-	phpr.SetFontId(fontId)
+	phpr.SetFontId(0)
 	return phpr
 }
 
@@ -239,6 +236,31 @@ func (rt *RichText) RemovePhoneticPr() {
 	}
 
 	rt.xo.DeletePhoneticPr()
+}
+
+func (rt *RichText) copyFrom(rtFrom *RichText) {
+	rt.xo.DeletePlainText()
+	if ptFrom := rtFrom.xo.PlainText(); ptFrom != nil {
+		pt := rt.xo.NewPlainText()
+		pt.SetCharData(ptFrom.CharData())
+	}
+
+	rt.xo.DeleteRichTextRuns()
+	for _, rtrFrom := range rtFrom.RichTextRuns() {
+		rtr := rt.NewRichTextRun()
+		rtr.copyFrom(rtrFrom)
+	}
+
+	rt.RemovePhoneticRuns()
+	for _, phrFrom := range rtFrom.PhoneticRuns() {
+		rt.NewPhoneticRun(phrFrom.Start(), phrFrom.End(), phrFrom.Text())
+	}
+
+	rt.RemovePhoneticPr()
+	if phprFrom := rtFrom.PhoneticPr(); phprFrom != nil {
+		phpr := rt.NewPhoneticPr()
+		phpr.copyFrom(phprFrom)
+	}
 }
 
 func (rt *RichText) hash() string {
@@ -260,6 +282,31 @@ func (rt *RichText) hash() string {
 	}
 
 	return string(h.Sum(nil))
+}
+
+func (rtr *RichTextRun) Text() string {
+	if rtr == nil || rtr.xo == nil {
+		return ""
+	}
+
+	if t := rtr.xo.PlainText(); t != nil {
+		return t.CharData()
+	}
+
+	return ""
+}
+
+func (rtr *RichTextRun) SetText(str string) {
+	if rtr == nil || rtr.xo == nil {
+		return
+	}
+
+	t := rtr.xo.PlainText()
+	if t == nil {
+		t = rtr.xo.NewPlainText()
+	}
+
+	t.SetCharData(str)
 }
 
 func (rtr *RichTextRun) FontName() string {
@@ -889,7 +936,7 @@ func (rtr *RichTextRun) VerticalAlign() VerticalAlign {
 	return VerticalAlignBaseline
 }
 
-func (rtr *RichTextRun) SetVericalAlign(value VerticalAlign) {
+func (rtr *RichTextRun) SetVerticalAlign(value VerticalAlign) {
 	if rtr == nil || rtr.xo == nil {
 		return
 	}
@@ -965,8 +1012,47 @@ func (rtr *RichTextRun) SetFontScheme(value FontScheme) {
 	scheme.SetVal(string(value))
 }
 
+func (rtr *RichTextRun) copyFrom(rtrFrom *RichTextRun) {
+	rtr.SetText(rtrFrom.Text())
+	rtr.SetFontName(rtrFrom.FontName())
+	if charset, ok := rtrFrom.Charset(); ok {
+		rtr.SetCharset(charset, false)
+	} else {
+		rtr.SetCharset(0, true)
+	}
+
+	if family, ok := rtrFrom.FontFamily(); ok {
+		rtr.SetFontFamily(family, false)
+	} else {
+		rtr.SetFontFamily(0, true)
+	}
+
+	rtr.SetBold(rtrFrom.Bold())
+	rtr.SetItalic(rtrFrom.Italic())
+	rtr.SetStrike(rtrFrom.Strike())
+	rtr.SetOutline(rtrFrom.Outline())
+	rtr.SetShadow(rtrFrom.Shadow())
+	rtr.SetCondense(rtrFrom.Condense())
+	rtr.SetExtend(rtrFrom.Extend())
+	if colorFrom := rtrFrom.Color(); colorFrom != nil {
+		color := rtr.NewColor()
+		color.copyFrom(colorFrom)
+	} else {
+		rtr.RemoveColor()
+	}
+
+	rtr.SetFontSize(rtrFrom.FontSize())
+	rtr.SetUnderline(rtrFrom.Underline())
+	rtr.SetVerticalAlign(rtrFrom.VerticalAlign())
+	rtr.SetFontScheme(rtrFrom.FontScheme())
+}
+
 func (rtr *RichTextRun) hash() string {
 	h := fnv.New128a()
+	if str := rtr.Text(); str != "" {
+		fmt.Fprintf(h, "%s", str)
+	}
+
 	if fontName := rtr.FontName(); fontName != "" {
 		fmt.Fprintf(h, "%s", fontName)
 	}
@@ -1044,37 +1130,37 @@ func (rtr *RichTextRun) hash() string {
 	return string(h.Sum(nil))
 }
 
-func (phr *PhoneticRun) Start() (uint, bool) {
+func (phr *PhoneticRun) Start() uint {
 	if phr == nil || phr.xo == nil {
-		return 0, false
+		return 0
 	}
 
 	if sb := phr.xo.GetSb(); sb != "" {
 		var value uint
 		if n, err := fmt.Sscanf(sb, "%d", &value); n == 1 && err == nil {
-			return value, true
+			return value
 		}
 	}
 
-	return 0, false
+	return 0
 }
 
-func (phr *PhoneticRun) End() (uint, bool) {
+func (phr *PhoneticRun) End() uint {
 	if phr == nil || phr.xo == nil {
-		return 0, false
+		return 0
 	}
 
 	if eb := phr.xo.GetEb(); eb != "" {
 		var value uint
 		if n, err := fmt.Sscanf(eb, "%d", &value); n == 1 && err == nil {
-			return value, true
+			return value
 		}
 	}
 
-	return 0, false
+	return 0
 }
 
-func (phr *PhoneticRun) String() string {
+func (phr *PhoneticRun) Text() string {
 	if phr == nil || phr.xo == nil {
 		return ""
 	}
@@ -1088,18 +1174,9 @@ func (phr *PhoneticRun) String() string {
 
 func (phr *PhoneticRun) hash() string {
 	h := fnv.New32a()
-	if start, ok := phr.Start(); ok {
-		fmt.Fprintf(h, "%d", start)
-	}
-
-	if end, ok := phr.End(); ok {
-		fmt.Fprintf(h, "%d", end)
-	}
-
-	if str := phr.String(); str != "" {
-		fmt.Fprintf(h, "%s", str)
-	}
-
+	fmt.Fprintf(h, "%d", phr.Start())
+	fmt.Fprintf(h, "%d", phr.End())
+	fmt.Fprintf(h, "%s", phr.Text())
 	return string(h.Sum(nil))
 }
 
@@ -1166,6 +1243,12 @@ func (phpr *PhoneticPr) SetAlignment(value Alignment) {
 	}
 
 	phpr.xo.SetAlignment(string(value))
+}
+
+func (phpr *PhoneticPr) copyFrom(phprFrom *PhoneticPr) {
+	phpr.SetFontId(phprFrom.FontId())
+	phpr.SetCharType(phprFrom.CharType())
+	phpr.SetAlignment(phprFrom.Alignment())
 }
 
 func (phpr *PhoneticPr) hash() string {
@@ -1333,6 +1416,34 @@ func (color *Color) SetTint(value float64) {
 	}
 
 	color.xo.SetTint(fmt.Sprintf("%g", value))
+}
+
+func (color *Color) copyFrom(colorFrom *Color) {
+	if auto, ok := colorFrom.Auto(); ok {
+		color.SetAuto(auto, false)
+	} else {
+		color.SetAuto(false, true)
+	}
+
+	if index, ok := colorFrom.Index(); ok {
+		color.SetIndex(index, false)
+	} else {
+		color.SetIndex(0, true)
+	}
+
+	if rgb, ok := colorFrom.RGB(); ok {
+		color.SetRGB(rgb, false)
+	} else {
+		color.SetRGB(0, true)
+	}
+
+	if theme, ok := colorFrom.Theme(); ok {
+		color.SetTheme(theme, false)
+	} else {
+		color.SetTheme(0, true)
+	}
+
+	color.SetTint(colorFrom.Tint())
 }
 
 func (color *Color) hash() string {

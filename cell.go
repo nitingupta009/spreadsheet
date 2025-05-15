@@ -42,6 +42,8 @@ const (
 	cellRefAbsSymbol   = "$"
 )
 
+var cellTypeValues = [6]CellType{CellTypeBool, CellTypeNumber, CellTypeError, CellTypeSharedStr, CellTypeFormulaStr, CellTypeInlineStr}
+
 func (row *Row) NewCell() *Cell {
 	if row == nil || row.xo == nil {
 		return nil
@@ -67,13 +69,13 @@ func (cell *Cell) Type() CellType {
 	}
 
 	if t := cell.xo.GetT(); t != "" {
-		return CellType(t)
+		return CellType(t).clean()
 	}
 
 	return CellTypeNumber
 }
 
-func (cell *Cell) String() string {
+func (cell *Cell) Text() string {
 	if cell == nil || cell.xo == nil {
 		return ""
 	}
@@ -85,7 +87,7 @@ func (cell *Cell) String() string {
 		}
 
 		rt := &RichText{xo: is}
-		return rt.String()
+		return rt.Text()
 	}
 
 	v := cell.xo.V()
@@ -101,18 +103,52 @@ func (cell *Cell) String() string {
 	if cell.Type() == CellTypeSharedStr {
 		var index int
 		if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
-			rt := cell.row.sst.getRichTextAt(index)
-			if rt == nil {
-				return ""
+			if rt := cell.row.sst.getRichTextAt(index); rt != nil {
+				return rt.Text()
 			}
-
-			return rt.String()
 		}
 
 		return ""
 	}
 
 	return str
+}
+
+func (cell *Cell) RichText() *RichText {
+	if cell == nil || cell.xo == nil {
+		return nil
+	}
+
+	switch cell.Type() {
+	case CellTypeInlineStr:
+		if is := cell.xo.Is(); is != nil {
+			return &RichText{xo: is}
+		}
+	case CellTypeSharedStr:
+		if v := cell.xo.V(); v != nil {
+			if str := v.CharData(); str != "" {
+				var index int
+				if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
+					if rtFrom := cell.row.sst.getRichTextAt(index); rtFrom != nil {
+						rt := cell.NewRichText()
+						rt.copyFrom(rtFrom)
+						return rt
+					}
+				}
+			}
+		}
+	}
+
+	return nil
+}
+
+func (cell *Cell) NewRichText() *RichText {
+	if cell == nil || cell.xo == nil {
+		return nil
+	}
+
+	cell.xo.SetT(string(CellTypeInlineStr))
+	return &RichText{xo: cell.xo.NewIs()}
 }
 
 func NewCellRange(first, last *CellRef) *CellRange {
@@ -253,4 +289,14 @@ func (cellRef *CellRef) String() string {
 	default:
 		return fmt.Sprintf("%s%d", colStr, cellRef.rowNum)
 	}
+}
+
+func (value CellType) clean() CellType {
+	for _, v := range cellTypeValues {
+		if value == v {
+			return value
+		}
+	}
+
+	return CellTypeNumber
 }

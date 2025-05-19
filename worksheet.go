@@ -109,3 +109,19 @@ func (ws *Worksheet) Name() string {
 
 	return ws.sheet.GetName()
 }
+
+func (ws *Worksheet) setDimension(cellRange *CellRange) {
+	ws.cellRange = cellRange
+	ref := cellRange.String()
+	if ref == "" {
+		ws.xo.DeleteDimension()
+		return
+	}
+
+	dimension := ws.xo.Dimension()
+	if dimension == nil {
+		dimension = ws.xo.NewDimension()
+	}
+
+	dimension.SetRef(ref)
+}

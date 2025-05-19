@@ -19,10 +19,10 @@ type RowReader struct {
 }
 
 type RowWriter struct {
-	ws         *Worksheet
-	rowCh      chan types.Element
-	resultCh   chan error
-	lastRowNum int
+	ws        *Worksheet
+	rowCh     chan types.Element
+	resultCh  chan error
+	cellRange *CellRange
 }
 
 func (ws *Worksheet) newRow(rowNum int) *Row {
@@ -44,7 +44,13 @@ func (ws *Worksheet) NewRowWriter() *RowWriter {
 		return nil
 	}
 
-	rw := &RowWriter{ws: ws, rowCh: make(chan types.Element), resultCh: make(chan error)}
+	rw := &RowWriter{
+		ws:        ws,
+		rowCh:     make(chan types.Element),
+		resultCh:  make(chan error),
+		cellRange: &CellRange{&CellRef{}, &CellRef{}},
+	}
+
 	go rw.write()
 	return rw
 }
@@ -60,6 +66,17 @@ func (row *Row) Number() int {
 	}
 
 	return n
+}
+
+func (row *Row) Cells() []*Cell {
+	cs := row.xo.Cs()
+	cells := make([]*Cell, len(cs))
+	for i, c := range cs {
+		cellRef := NewCellRefFromString(c.GetR())
+		cells[i] = &Cell{row: row, xo: c, r: cellRef}
+	}
+
+	return cells
 }
 
 func (row *Row) nextColNum() int {
@@ -134,7 +151,7 @@ func (rw *RowWriter) NewRow() *Row {
 		return nil
 	}
 
-	return rw.ws.newRow(rw.lastRowNum + 1)
+	return rw.ws.newRow(rw.cellRange.last.rowNum + 1)
 }
 
 func (rw *RowWriter) WriteRow(row *Row) error {
@@ -146,12 +163,32 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 		return fmt.Errorf("malformed row")
 	}
 
+	var colStart, colEnd int
+	for i, cell := range row.Cells() {
+		if cell.empty() {
+			continue
+		}
+
+		colEnd = i + 1
+		if colStart < 1 {
+			colStart = colEnd
+		}
+	}
+
+	if rw.cellRange.first.colNum > colStart {
+		rw.cellRange.first.colNum = colStart
+	}
+
+	rw.cellRange.last.rowNum += 1
+	if rw.cellRange.last.colNum < colEnd {
+		rw.cellRange.last.colNum = colEnd
+	}
+
 	row.xo.SetNameSpace(rw.ws.xo.NameSpace(), true)
-	row.xo.SetR(fmt.Sprintf("%d", rw.lastRowNum+1))
+	row.xo.SetR(fmt.Sprintf("%d", rw.cellRange.last.rowNum))
 
 	select {
 	case rw.rowCh <- row.xo:
-		rw.lastRowNum += 1
 		return nil
 	case err := <-rw.resultCh:
 		return err
@@ -204,6 +241,7 @@ func (rw *RowWriter) write() {
 		rw.resultCh <- err
 	}
 
+	rw.ws.setDimension(rw.cellRange)
 	pf.tmpPath = f.Name()
 	tmpManager.Set(pf.path, f.Name())
 	rw.resultCh <- nil

@@ -151,6 +151,14 @@ func (cell *Cell) NewRichText() *RichText {
 	return &RichText{xo: cell.xo.NewIs()}
 }
 
+func (cell *Cell) empty() bool {
+	if cell.xo.F() == nil && cell.xo.V() == nil && cell.xo.Is() == nil {
+		return true
+	}
+
+	return false
+}
+
 func NewCellRange(first, last *CellRef) *CellRange {
 	return &CellRange{first, last}
 }

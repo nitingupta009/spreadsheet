@@ -143,7 +143,7 @@ func (xr *Reader) readRowElems(ch chan<- *types.WorksheetSheetDataRow) {
 }
 
 func (xr *Reader) readElem(elem types.Element, startElem *xml.StartElement) error {
-	elem.SetNameSpace(startElem.Name.Space)
+	elem.SetNameSpace(startElem.Name.Space, false)
 	for _, attr := range startElem.Attr {
 		elem.SetAttribute(attr.Name, attr.Value)
 	}

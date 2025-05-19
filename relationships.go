@@ -28,7 +28,7 @@ const (
 
 func (spr *Spreadsheet) newPkgRels() {
 	rels := &relationships{xo: &types.Relationships{}}
-	rels.xo.SetNameSpace(relsNameSpace)
+	rels.xo.SetNameSpace(relsNameSpace, false)
 	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
@@ -38,7 +38,7 @@ func (spr *Spreadsheet) newPkgRels() {
 func (spr *Spreadsheet) newRels(filePath string) *relationships {
 	dirPath, relsPath := buildRelsPath(filePath)
 	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath}
-	rels.xo.SetNameSpace(spr.rels.xo.NameSpace())
+	rels.xo.SetNameSpace(spr.rels.xo.NameSpace(), false)
 	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
 	spr.addPartFile(relsPath, rels.xo)
 	return rels

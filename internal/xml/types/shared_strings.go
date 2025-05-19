@@ -35,8 +35,19 @@ func (xo *Sst) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *Sst) SetNameSpace(nameSpace string) {
+func (xo *Sst) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.sis {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.extLst; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *Sst) Attributes() []xml.Attr {
@@ -216,8 +227,27 @@ func (xo *SstSi) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *SstSi) SetNameSpace(nameSpace string) {
+func (xo *SstSi) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.plainText; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	for _, cxo := range xo.richTextRuns {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	for _, cxo := range xo.rPhs {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.phoneticPr; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *SstSi) Attributes() []xml.Attr {

@@ -124,8 +124,23 @@ func (xo *Worksheet) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *Worksheet) SetNameSpace(nameSpace string) {
+func (xo *Worksheet) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.dimension; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.sheetData; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.tableParts; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *Worksheet) Attributes() []xml.Attr {
@@ -299,7 +314,7 @@ func (xo *WorksheetDimension) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetDimension) SetNameSpace(nameSpace string) {
+func (xo *WorksheetDimension) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -401,7 +416,7 @@ func (xo *WorksheetSheetData) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetSheetData) SetNameSpace(nameSpace string) {
+func (xo *WorksheetSheetData) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -501,8 +516,19 @@ func (xo *WorksheetSheetDataRow) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetSheetDataRow) SetNameSpace(nameSpace string) {
+func (xo *WorksheetSheetDataRow) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.cs {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.extLst; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *WorksheetSheetDataRow) Attributes() []xml.Attr {
@@ -832,8 +858,27 @@ func (xo *WorksheetSheetDataRowC) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetSheetDataRowC) SetNameSpace(nameSpace string) {
+func (xo *WorksheetSheetDataRowC) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.f; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.v; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.is; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.extLst; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *WorksheetSheetDataRowC) Attributes() []xml.Attr {
@@ -1125,7 +1170,7 @@ func (xo *WorksheetSheetDataRowCF) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetSheetDataRowCF) SetNameSpace(nameSpace string) {
+func (xo *WorksheetSheetDataRowCF) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1392,7 +1437,7 @@ func (xo *WorksheetSheetDataRowCV) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetSheetDataRowCV) SetNameSpace(nameSpace string) {
+func (xo *WorksheetSheetDataRowCV) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1480,8 +1525,27 @@ func (xo *WorksheetSheetDataRowCIs) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetSheetDataRowCIs) SetNameSpace(nameSpace string) {
+func (xo *WorksheetSheetDataRowCIs) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.plainText; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	for _, cxo := range xo.richTextRuns {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	for _, cxo := range xo.rPhs {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.phoneticPr; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *WorksheetSheetDataRowCIs) Attributes() []xml.Attr {
@@ -1691,8 +1755,15 @@ func (xo *WorksheetTableParts) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetTableParts) SetNameSpace(nameSpace string) {
+func (xo *WorksheetTableParts) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.tableParts {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *WorksheetTableParts) Attributes() []xml.Attr {
@@ -1829,7 +1900,7 @@ func (xo *WorksheetTablePartsTablePart) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorksheetTablePartsTablePart) SetNameSpace(nameSpace string) {
+func (xo *WorksheetTablePartsTablePart) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 

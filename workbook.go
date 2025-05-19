@@ -27,7 +27,7 @@ const (
 
 func (spr *Spreadsheet) newWorkbook() {
 	wb := &Workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*Worksheet{}}
-	wb.xo.SetNameSpace(wbNameSpace)
+	wb.xo.SetNameSpace(wbNameSpace, false)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
 	wb.xo.NewSheets()

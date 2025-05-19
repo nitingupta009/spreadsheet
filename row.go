@@ -146,6 +146,7 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 		return fmt.Errorf("malformed row")
 	}
 
+	row.xo.SetNameSpace(rw.ws.xo.NameSpace(), true)
 	row.xo.SetR(fmt.Sprintf("%d", rw.lastRowNum+1))
 
 	select {

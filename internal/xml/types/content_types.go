@@ -39,8 +39,19 @@ func (xo *ContentTypes) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *ContentTypes) SetNameSpace(nameSpace string) {
+func (xo *ContentTypes) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.defaults {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	for _, cxo := range xo.overrides {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *ContentTypes) Attributes() []xml.Attr {
@@ -194,7 +205,7 @@ func (xo *ContentTypesDefault) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *ContentTypesDefault) SetNameSpace(nameSpace string) {
+func (xo *ContentTypesDefault) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -311,7 +322,7 @@ func (xo *ContentTypesOverride) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *ContentTypesOverride) SetNameSpace(nameSpace string) {
+func (xo *ContentTypesOverride) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 

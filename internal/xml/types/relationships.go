@@ -34,8 +34,15 @@ func (xo *Relationships) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *Relationships) SetNameSpace(nameSpace string) {
+func (xo *Relationships) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.relationships {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *Relationships) Attributes() []xml.Attr {
@@ -157,7 +164,7 @@ func (xo *RelationshipsRelationship) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RelationshipsRelationship) SetNameSpace(nameSpace string) {
+func (xo *RelationshipsRelationship) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 

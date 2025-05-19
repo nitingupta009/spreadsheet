@@ -20,7 +20,7 @@ const (
 
 func (spr *Spreadsheet) newContentTypes() {
 	cTypes := &contentTypes{xo: &types.ContentTypes{}}
-	cTypes.xo.SetNameSpace(cTypesNameSpace)
+	cTypes.xo.SetNameSpace(cTypesNameSpace, false)
 	cTypes.xo.SetNameSpaceAttribute(cTypesNameSpace)
 	cTypes.setDefault(xml.Ext, xml.ContentType, false)
 	spr.cTypes = cTypes

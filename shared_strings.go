@@ -23,7 +23,7 @@ const (
 
 func (wb *Workbook) newSharedStrings() {
 	sst := &sharedStrings{wb: wb, xo: &types.Sst{}, siMap: map[string]int{}}
-	sst.xo.SetNameSpace(sstNameSpace)
+	sst.xo.SetNameSpace(sstNameSpace, false)
 	sst.xo.SetNameSpaceAttribute(sstNameSpace)
 	wb.sst = sst
 	wb.rels.add(sstRelType, sstPath, false)

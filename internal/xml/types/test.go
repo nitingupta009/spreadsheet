@@ -51,8 +51,19 @@ func (xo *Test) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *Test) SetNameSpace(nameSpace string) {
+func (xo *Test) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.item1; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.item2; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *Test) Attributes() []xml.Attr {
@@ -198,8 +209,15 @@ func (xo *TestItem1) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *TestItem1) SetNameSpace(nameSpace string) {
+func (xo *TestItem1) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.subItems {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *TestItem1) Attributes() []xml.Attr {
@@ -366,7 +384,7 @@ func (xo *TestItem1SubItem) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *TestItem1SubItem) SetNameSpace(nameSpace string) {
+func (xo *TestItem1SubItem) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -454,7 +472,7 @@ func (xo *TestItem2) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *TestItem2) SetNameSpace(nameSpace string) {
+func (xo *TestItem2) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 

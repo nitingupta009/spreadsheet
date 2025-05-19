@@ -184,7 +184,7 @@ func (xo *PlainText) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *PlainText) SetNameSpace(nameSpace string) {
+func (xo *PlainText) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -272,8 +272,19 @@ func (xo *RichTextRun) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRun) SetNameSpace(nameSpace string) {
+func (xo *RichTextRun) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.rPr; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.plainText; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *RichTextRun) Attributes() []xml.Attr {
@@ -419,8 +430,71 @@ func (xo *RichTextRunRPr) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPr) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPr) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.rFont; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.charset; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.family; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.b; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.i; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.strike; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.outline; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.shadow; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.condense; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.extend; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.sz; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.u; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.vertAlign; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.scheme; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *RichTextRunRPr) Attributes() []xml.Attr {
@@ -930,7 +1004,7 @@ func (xo *RichTextRunRPrRFont) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrRFont) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrRFont) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1032,7 +1106,7 @@ func (xo *RichTextRunRPrCharset) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrCharset) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrCharset) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1134,7 +1208,7 @@ func (xo *RichTextRunRPrFamily) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrFamily) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrFamily) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1236,7 +1310,7 @@ func (xo *RichTextRunRPrB) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrB) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrB) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1338,7 +1412,7 @@ func (xo *RichTextRunRPrI) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrI) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrI) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1440,7 +1514,7 @@ func (xo *RichTextRunRPrStrike) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrStrike) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrStrike) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1542,7 +1616,7 @@ func (xo *RichTextRunRPrOutline) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrOutline) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrOutline) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1644,7 +1718,7 @@ func (xo *RichTextRunRPrShadow) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrShadow) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrShadow) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1746,7 +1820,7 @@ func (xo *RichTextRunRPrCondense) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrCondense) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrCondense) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1848,7 +1922,7 @@ func (xo *RichTextRunRPrExtend) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrExtend) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrExtend) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -1950,7 +2024,7 @@ func (xo *RichTextRunRPrColor) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrColor) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrColor) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -2112,7 +2186,7 @@ func (xo *RichTextRunRPrSz) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrSz) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrSz) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -2214,7 +2288,7 @@ func (xo *RichTextRunRPrU) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrU) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrU) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -2316,7 +2390,7 @@ func (xo *RichTextRunRPrVertAlign) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrVertAlign) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrVertAlign) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -2418,7 +2492,7 @@ func (xo *RichTextRunRPrScheme) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RichTextRunRPrScheme) SetNameSpace(nameSpace string) {
+func (xo *RichTextRunRPrScheme) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -2520,8 +2594,15 @@ func (xo *RPh) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *RPh) SetNameSpace(nameSpace string) {
+func (xo *RPh) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.plainText; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *RPh) Attributes() []xml.Attr {
@@ -2669,7 +2750,7 @@ func (xo *PhoneticPr) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *PhoneticPr) SetNameSpace(nameSpace string) {
+func (xo *PhoneticPr) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -2801,7 +2882,7 @@ func (xo *ExtLst) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *ExtLst) SetNameSpace(nameSpace string) {
+func (xo *ExtLst) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 

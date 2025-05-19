@@ -71,8 +71,19 @@ func (xo *Workbook) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *Workbook) SetNameSpace(nameSpace string) {
+func (xo *Workbook) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.sheets; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.definedNames; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *Workbook) Attributes() []xml.Attr {
@@ -218,8 +229,15 @@ func (xo *WorkbookSheets) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorkbookSheets) SetNameSpace(nameSpace string) {
+func (xo *WorkbookSheets) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.sheets {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *WorkbookSheets) Attributes() []xml.Attr {
@@ -341,7 +359,7 @@ func (xo *WorkbookSheetsSheet) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorkbookSheetsSheet) SetNameSpace(nameSpace string) {
+func (xo *WorkbookSheetsSheet) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
@@ -488,8 +506,15 @@ func (xo *WorkbookDefinedNames) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorkbookDefinedNames) SetNameSpace(nameSpace string) {
+func (xo *WorkbookDefinedNames) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.definedNames {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
 }
 
 func (xo *WorkbookDefinedNames) Attributes() []xml.Attr {
@@ -611,7 +636,7 @@ func (xo *WorkbookDefinedNamesDefinedName) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *WorkbookDefinedNamesDefinedName) SetNameSpace(nameSpace string) {
+func (xo *WorkbookDefinedNamesDefinedName) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 

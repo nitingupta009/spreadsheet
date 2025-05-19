@@ -7,7 +7,7 @@ import (
 type Element interface {
 	Name() string
 	NameSpace() string
-	SetNameSpace(string)
+	SetNameSpace(string, bool)
 	Attributes() []xml.Attr
 	SetAttribute(xml.Name, string)
 	HasCharData() bool

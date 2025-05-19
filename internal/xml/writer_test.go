@@ -13,7 +13,7 @@ func TestWriterWrite(t *testing.T) {
 	defaultNS := "name-space"
 	prefixNS := "name-space/r"
 	elem := &types.Test{}
-	elem.SetNameSpace(defaultNS)
+	elem.SetNameSpace(defaultNS, false)
 	elem.SetNameSpaceAttribute(defaultNS)
 	elem.SetAttribute(xml.Name{Space: "xmlns", Local: "r"}, prefixNS)
 

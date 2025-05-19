@@ -183,6 +183,14 @@ func writeConstants(w io.Writer, name string, elem *element) {
 }
 
 func writeMethods(w io.Writer, name string, elem *element) {
+	hasNormalChildren := false
+	for _, child := range elem.Children {
+		if !child.Async {
+			hasNormalChildren = true
+			break
+		}
+	}
+
 	writeLine(w, "func (xo *%s) Name() string {", name)
 	writeLine(w, "\treturn %sTagName", name)
 	writeLine(w, "}")
@@ -193,8 +201,31 @@ func writeMethods(w io.Writer, name string, elem *element) {
 	writeLine(w, "}")
 
 	writeLine(w, "")
-	writeLine(w, "func (xo *%s) SetNameSpace(nameSpace string) {", name)
+	writeLine(w, "func (xo *%s) SetNameSpace(nameSpace string, recursive bool) {", name)
 	writeLine(w, "\txo.nameSpace = nameSpace")
+	if hasNormalChildren {
+		writeLine(w, "\tif !recursive {")
+		writeLine(w, "\t\treturn")
+		writeLine(w, "\t}")
+		for _, child := range elem.Children {
+			if child.Async {
+				continue
+			}
+
+			childLowerName := lowerName(child)
+			writeLine(w, "")
+			if child.Multiple {
+				writeLine(w, "\tfor _, cxo := range xo.%ss {", childLowerName)
+				writeLine(w, "\t\tcxo.SetNameSpace(nameSpace, recursive)")
+				writeLine(w, "\t}")
+			} else {
+				writeLine(w, "\tif cxo := xo.%s; cxo != nil {", childLowerName)
+				writeLine(w, "\t\tcxo.SetNameSpace(nameSpace, recursive)")
+				writeLine(w, "\t}")
+			}
+		}
+	}
+
 	writeLine(w, "}")
 
 	writeLine(w, "")
@@ -376,14 +407,6 @@ func writeMethods(w io.Writer, name string, elem *element) {
 
 	writeLine(w, "")
 	writeLine(w, "func (xo *%s) NewChild(name xml.Name) Element {", name)
-	hasNormalChildren := false
-	for _, child := range elem.Children {
-		if !child.Async {
-			hasNormalChildren = true
-			break
-		}
-	}
-
 	if hasNormalChildren {
 		writeLine(w, "\tswitch name {")
 		for _, child := range elem.Children {

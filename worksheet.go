@@ -26,7 +26,7 @@ const (
 
 func (wb *Workbook) newWorksheet(name string) {
 	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}}
-	ws.xo.SetNameSpace(wb.xo.NameSpace())
+	ws.xo.SetNameSpace(wb.xo.NameSpace(), false)
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
 	ws.xo.NewSheetData()
 	wb.wsMap[name] = ws

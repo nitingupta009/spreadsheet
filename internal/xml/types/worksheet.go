@@ -802,6 +802,10 @@ func (xo *WorksheetSheetDataRow) NewC() *WorksheetSheetDataRowC {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRow) DeleteC(i int) {
+	xo.cs = append(xo.cs[:i], xo.cs[i+1:]...)
+}
+
 func (xo *WorksheetSheetDataRow) DeleteCs() {
 	xo.cs = nil
 }
@@ -1639,6 +1643,10 @@ func (xo *WorksheetSheetDataRowCIs) NewRichTextRun() *RichTextRun {
 	return cxo
 }
 
+func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRun(i int) {
+	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
+}
+
 func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRuns() {
 	xo.richTextRuns = nil
 }
@@ -1651,6 +1659,10 @@ func (xo *WorksheetSheetDataRowCIs) NewRPh() *RPh {
 	cxo := &RPh{nameSpace: xo.nameSpace}
 	xo.rPhs = append(xo.rPhs, cxo)
 	return cxo
+}
+
+func (xo *WorksheetSheetDataRowCIs) DeleteRPh(i int) {
+	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
 }
 
 func (xo *WorksheetSheetDataRowCIs) DeleteRPhs() {
@@ -1799,6 +1811,10 @@ func (xo *WorksheetTableParts) NewTablePart() *WorksheetTablePartsTablePart {
 	cxo := &WorksheetTablePartsTablePart{nameSpace: xo.nameSpace}
 	xo.tableParts = append(xo.tableParts, cxo)
 	return cxo
+}
+
+func (xo *WorksheetTableParts) DeleteTablePart(i int) {
+	xo.tableParts = append(xo.tableParts[:i], xo.tableParts[i+1:]...)
 }
 
 func (xo *WorksheetTableParts) DeleteTableParts() {

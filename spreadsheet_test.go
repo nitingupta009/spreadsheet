@@ -17,7 +17,7 @@ func TestSpreadsheetNew(t *testing.T) {
 	spr := New()
 	spr.SetSavePath(f.Name())
 	wb := spr.Workbook()
-	ws, err := wb.AddWorksheet("test_sheet")
+	ws, err := wb.NewWorksheet("test_sheet")
 	assert.Nil(t, err)
 	assert.NotNil(t, ws)
 	assert.Equal(t, "test_sheet", ws.Name())

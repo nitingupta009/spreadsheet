@@ -160,6 +160,10 @@ func (xo *ContentTypes) NewDefault() *ContentTypesDefault {
 	return cxo
 }
 
+func (xo *ContentTypes) DeleteDefault(i int) {
+	xo.defaults = append(xo.defaults[:i], xo.defaults[i+1:]...)
+}
+
 func (xo *ContentTypes) DeleteDefaults() {
 	xo.defaults = nil
 }
@@ -172,6 +176,10 @@ func (xo *ContentTypes) NewOverride() *ContentTypesOverride {
 	cxo := &ContentTypesOverride{nameSpace: xo.nameSpace}
 	xo.overrides = append(xo.overrides, cxo)
 	return cxo
+}
+
+func (xo *ContentTypes) DeleteOverride(i int) {
+	xo.overrides = append(xo.overrides[:i], xo.overrides[i+1:]...)
 }
 
 func (xo *ContentTypes) DeleteOverrides() {

@@ -98,10 +98,11 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 func (wb *Workbook) readWorksheets() error {
 	sheets := wb.xo.Sheets()
-	for _, sheet := range sheets.Sheets() {
+	for i, sheet := range sheets.Sheets() {
 		rId := sheet.GetId(wb.rels.xo.NameSpace())
 		wsPath := wb.rels.getTargetForId(rId)
 		if wsPath == "" {
+			sheets.DeleteSheet(i)
 			continue
 		}
 
@@ -127,8 +128,8 @@ func (wb *Workbook) readWorksheets() error {
 	return nil
 }
 
-func (wb *Workbook) AddWorksheet(name string) (*Worksheet, error) {
-	if wb == nil || wb.wsMap == nil {
+func (wb *Workbook) NewWorksheet(name string) (*Worksheet, error) {
+	if wb == nil || wb.xo == nil {
 		return nil, fmt.Errorf("malformed workbook")
 	}
 
@@ -146,6 +147,19 @@ func (wb *Workbook) Worksheet(name string) *Worksheet {
 	}
 
 	return wb.wsMap[name]
+}
+
+func (wb *Workbook) WorksheetNames() []string {
+	if wb == nil {
+		return nil
+	}
+
+	names := make([]string, 0, len(wb.wsMap))
+	for name := range wb.wsMap {
+		names = append(names, name)
+	}
+
+	return names
 }
 
 func (wb *Workbook) nextSheetId() int {

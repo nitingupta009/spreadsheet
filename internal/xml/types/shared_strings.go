@@ -197,12 +197,12 @@ func (xo *Sst) NewSi() *SstSi {
 	return cxo
 }
 
-func (xo *Sst) DeleteSi(i int) {
-	xo.sis = append(xo.sis[:i], xo.sis[i+1:]...)
+func (xo *Sst) UpdateSis(cxos []*SstSi) {
+	xo.sis = cxos
 }
 
-func (xo *Sst) DeleteSis() {
-	xo.sis = nil
+func (xo *Sst) DeleteSi(i int) {
+	xo.sis = append(xo.sis[:i], xo.sis[i+1:]...)
 }
 
 func (xo *Sst) ExtLst() *ExtLst {
@@ -409,12 +409,12 @@ func (xo *SstSi) NewRichTextRun() *RichTextRun {
 	return cxo
 }
 
-func (xo *SstSi) DeleteRichTextRun(i int) {
-	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
+func (xo *SstSi) UpdateRichTextRuns(cxos []*RichTextRun) {
+	xo.richTextRuns = cxos
 }
 
-func (xo *SstSi) DeleteRichTextRuns() {
-	xo.richTextRuns = nil
+func (xo *SstSi) DeleteRichTextRun(i int) {
+	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
 }
 
 func (xo *SstSi) RPhs() []*RPh {
@@ -427,12 +427,12 @@ func (xo *SstSi) NewRPh() *RPh {
 	return cxo
 }
 
-func (xo *SstSi) DeleteRPh(i int) {
-	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
+func (xo *SstSi) UpdateRPhs(cxos []*RPh) {
+	xo.rPhs = cxos
 }
 
-func (xo *SstSi) DeleteRPhs() {
-	xo.rPhs = nil
+func (xo *SstSi) DeleteRPh(i int) {
+	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
 }
 
 func (xo *SstSi) PhoneticPr() *PhoneticPr {

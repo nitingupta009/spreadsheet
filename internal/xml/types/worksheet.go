@@ -828,12 +828,12 @@ func (xo *WorksheetSheetDataRow) NewC() *WorksheetSheetDataRowC {
 	return cxo
 }
 
-func (xo *WorksheetSheetDataRow) DeleteC(i int) {
-	xo.cs = append(xo.cs[:i], xo.cs[i+1:]...)
+func (xo *WorksheetSheetDataRow) UpdateCs(cxos []*WorksheetSheetDataRowC) {
+	xo.cs = cxos
 }
 
-func (xo *WorksheetSheetDataRow) DeleteCs() {
-	xo.cs = nil
+func (xo *WorksheetSheetDataRow) DeleteC(i int) {
+	xo.cs = append(xo.cs[:i], xo.cs[i+1:]...)
 }
 
 func (xo *WorksheetSheetDataRow) ExtLst() *ExtLst {
@@ -1707,12 +1707,12 @@ func (xo *WorksheetSheetDataRowCIs) NewRichTextRun() *RichTextRun {
 	return cxo
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRun(i int) {
-	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
+func (xo *WorksheetSheetDataRowCIs) UpdateRichTextRuns(cxos []*RichTextRun) {
+	xo.richTextRuns = cxos
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRuns() {
-	xo.richTextRuns = nil
+func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRun(i int) {
+	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
 }
 
 func (xo *WorksheetSheetDataRowCIs) RPhs() []*RPh {
@@ -1725,12 +1725,12 @@ func (xo *WorksheetSheetDataRowCIs) NewRPh() *RPh {
 	return cxo
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRPh(i int) {
-	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
+func (xo *WorksheetSheetDataRowCIs) UpdateRPhs(cxos []*RPh) {
+	xo.rPhs = cxos
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRPhs() {
-	xo.rPhs = nil
+func (xo *WorksheetSheetDataRowCIs) DeleteRPh(i int) {
+	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
 }
 
 func (xo *WorksheetSheetDataRowCIs) PhoneticPr() *PhoneticPr {
@@ -1884,12 +1884,12 @@ func (xo *WorksheetTableParts) NewTablePart() *WorksheetTablePartsTablePart {
 	return cxo
 }
 
-func (xo *WorksheetTableParts) DeleteTablePart(i int) {
-	xo.tableParts = append(xo.tableParts[:i], xo.tableParts[i+1:]...)
+func (xo *WorksheetTableParts) UpdateTableParts(cxos []*WorksheetTablePartsTablePart) {
+	xo.tableParts = cxos
 }
 
-func (xo *WorksheetTableParts) DeleteTableParts() {
-	xo.tableParts = nil
+func (xo *WorksheetTableParts) DeleteTablePart(i int) {
+	xo.tableParts = append(xo.tableParts[:i], xo.tableParts[i+1:]...)
 }
 
 func (xo *WorksheetTablePartsTablePart) Name() string {

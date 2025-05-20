@@ -18,10 +18,10 @@ type richTextType interface {
 	DeletePlainText()
 	RichTextRuns() []*types.RichTextRun
 	NewRichTextRun() *types.RichTextRun
-	DeleteRichTextRuns()
+	UpdateRichTextRuns([]*types.RichTextRun)
 	RPhs() []*types.RPh
 	NewRPh() *types.RPh
-	DeleteRPhs()
+	UpdateRPhs([]*types.RPh)
 	PhoneticPr() *types.PhoneticPr
 	NewPhoneticPr() *types.PhoneticPr
 	DeletePhoneticPr()
@@ -119,7 +119,7 @@ func (rt *RichText) SetPlainText(str string) {
 		return
 	}
 
-	rt.xo.DeleteRichTextRuns()
+	rt.xo.UpdateRichTextRuns(nil)
 	pt := rt.xo.PlainText()
 	if pt == nil {
 		pt = rt.xo.NewPlainText()
@@ -149,6 +149,10 @@ func (rt *RichText) NewRichTextRun() *RichTextRun {
 
 	rt.xo.DeletePlainText()
 	return &RichTextRun{xo: rt.xo.NewRichTextRun()}
+}
+
+func (rt *RichText) RemoveRichTextRuns() {
+	rt.SetPlainText("")
 }
 
 func (rt *RichText) PhoneticRuns() []*PhoneticRun {
@@ -205,7 +209,7 @@ func (rt *RichText) RemovePhoneticRuns() {
 		return
 	}
 
-	rt.xo.DeleteRPhs()
+	rt.xo.UpdateRPhs(nil)
 }
 
 func (rt *RichText) PhoneticPr() *PhoneticPr {
@@ -245,7 +249,7 @@ func (rt *RichText) copyFrom(rtFrom *RichText) {
 		pt.SetCharData(ptFrom.CharData())
 	}
 
-	rt.xo.DeleteRichTextRuns()
+	rt.xo.UpdateRichTextRuns(nil)
 	for _, rtrFrom := range rtFrom.RichTextRuns() {
 		rtr := rt.NewRichTextRun()
 		rtr.copyFrom(rtrFrom)

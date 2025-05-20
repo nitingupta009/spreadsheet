@@ -49,9 +49,8 @@ func (row *Row) NewCell() *Cell {
 		return nil
 	}
 
-	cellRef := &CellRef{row.Number(), row.nextColNum(), false, false}
-	cell := &Cell{row: row, xo: row.xo.NewC(), r: cellRef}
-	cell.xo.SetR(cellRef.String())
+	cell := row.newCell(row.Number(), len(row.cells)+1)
+	row.cells = append(row.cells, cell)
 	return cell
 }
 
@@ -153,7 +152,7 @@ func (cell *Cell) NewRichText() *RichText {
 	return &RichText{xo: cell.xo.NewIs()}
 }
 
-func (cell *Cell) empty() bool {
+func (cell *Cell) isEmpty() bool {
 	if cell.xo.F() == nil && cell.xo.V() == nil && cell.xo.Is() == nil {
 		return true
 	}

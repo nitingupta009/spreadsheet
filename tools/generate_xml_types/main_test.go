@@ -530,12 +530,12 @@ func (xo *TestItem3) NewSubItem() *TestItem3SubItem {
 	return cxo
 }
 
-func (xo *TestItem3) DeleteSubItem(i int) {
-	xo.subItems = append(xo.subItems[:i], xo.subItems[i+1:]...)
+func (xo *TestItem3) UpdateSubItems(cxos []*TestItem3SubItem) {
+	xo.subItems = cxos
 }
 
-func (xo *TestItem3) DeleteSubItems() {
-	xo.subItems = nil
+func (xo *TestItem3) DeleteSubItem(i int) {
+	xo.subItems = append(xo.subItems[:i], xo.subItems[i+1:]...)
 }
 
 func (xo *TestItem3SubItem) Name() string {

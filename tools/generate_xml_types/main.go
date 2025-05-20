@@ -468,13 +468,13 @@ func writeMethods(w io.Writer, name string, elem *element) {
 			writeLine(w, "}")
 
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Delete%s(i int) {", name, childName)
-			writeLine(w, "\txo.%ss = append(xo.%ss[:i], xo.%ss[i+1:]...)", childLowerName, childLowerName, childLowerName)
+			writeLine(w, "func (xo *%s) Update%ss(cxos []*%s) {", name, childName, childTypeName)
+			writeLine(w, "\txo.%ss = cxos", childLowerName)
 			writeLine(w, "}")
 
 			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Delete%ss() {", name, childName)
-			writeLine(w, "\txo.%ss = nil", childLowerName)
+			writeLine(w, "func (xo *%s) Delete%s(i int) {", name, childName)
+			writeLine(w, "\txo.%ss = append(xo.%ss[:i], xo.%ss[i+1:]...)", childLowerName, childLowerName, childLowerName)
 			writeLine(w, "}")
 		default:
 			writeLine(w, "")
@@ -522,7 +522,7 @@ func writeCommonTypes() {
 	writeLine(f, "type Element interface {")
 	writeLine(f, "\tName() string")
 	writeLine(f, "\tNameSpace() string")
-	writeLine(f, "\tSetNameSpace(string)")
+	writeLine(f, "\tSetNameSpace(string, bool)")
 	writeLine(f, "\tAttributes() []xml.Attr")
 	writeLine(f, "\tSetAttribute(xml.Name, string)")
 	writeLine(f, "\tHasCharData() bool")

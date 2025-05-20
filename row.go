@@ -8,9 +8,9 @@ import (
 )
 
 type Row struct {
-	sst        *sharedStrings
-	xo         *types.WorksheetSheetDataRow
-	lastColNum int
+	sst   *sharedStrings
+	xo    *types.WorksheetSheetDataRow
+	cells []*Cell
 }
 
 type RowReader struct {
@@ -64,19 +64,50 @@ func (row *Row) Number() int {
 }
 
 func (row *Row) Cells() []*Cell {
-	cs := row.xo.Cs()
-	cells := make([]*Cell, len(cs))
-	for i, c := range cs {
-		cellRef := NewCellRefFromString(c.GetR())
-		cells[i] = &Cell{row: row, xo: c, r: cellRef}
-	}
-
-	return cells
+	return row.cells
 }
 
-func (row *Row) nextColNum() int {
-	row.lastColNum += 1
-	return row.lastColNum
+func (row *Row) buildCells(lastColNum int) {
+	rowNum := row.Number()
+	if lastColNum <= 0 {
+		if spans := row.xo.GetSpans(); spans != "" {
+			var first, last int
+			if n, err := fmt.Sscanf(spans, "%d:%d", &first, &last); n == 2 && err == nil {
+				lastColNum = last
+			}
+		}
+	}
+
+	cs := row.xo.Cs()
+	if lastColNum < len(cs) {
+		lastColNum = len(cs)
+	}
+
+	row.cells = make([]*Cell, 0, lastColNum)
+	for _, c := range cs {
+		cellRef := NewCellRefFromString(c.GetR())
+		if cellRef == nil {
+			cellRef = NewCellRef(rowNum, len(row.cells)+1, false, false)
+			c.SetR(cellRef.String())
+		}
+
+		for i := len(row.cells); i < cellRef.colNum-1; i++ {
+			row.cells = append(row.cells, row.newCell(rowNum, i+1))
+		}
+
+		row.cells = append(row.cells, &Cell{row: row, xo: c, r: cellRef})
+	}
+
+	for i := len(row.cells); i < lastColNum; i++ {
+		row.cells = append(row.cells, row.newCell(rowNum, i+1))
+	}
+}
+
+func (row *Row) newCell(rowNum, colNum int) *Cell {
+	cellRef := NewCellRef(rowNum, colNum, false, false)
+	cell := &Cell{row: row, xo: &types.WorksheetSheetDataRowC{}, r: cellRef}
+	cell.xo.SetR(cellRef.String())
+	return cell
 }
 
 func (rr *RowReader) Read() <-chan *Row {
@@ -113,10 +144,16 @@ func (rr *RowReader) read(ch chan<- *Row) {
 
 	defer rc.Close()
 
+	var lastColNum int
+	if cellRange := rr.ws.cellRange; cellRange != nil {
+		lastColNum = cellRange.last.ColNum()
+	}
+
 	xr := xml.NewReader(rc)
 	lastRowNum := 0
 	for rowXO := range xr.ReadRows() {
 		row := &Row{sst: rr.ws.wb.getSst(), xo: rowXO}
+		row.buildCells(lastColNum)
 		rowNum := row.Number()
 		for n := lastRowNum + 1; n < rowNum; n++ {
 			ch <- rr.ws.newRow(n)
@@ -162,8 +199,9 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 	rw.lastRowNum = rowNum
 
 	var colStart, colEnd int
+	var cs []*types.WorksheetSheetDataRowC
 	for i, cell := range row.Cells() {
-		if cell.empty() {
+		if cell.isEmpty() {
 			continue
 		}
 
@@ -171,6 +209,8 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 		if colStart < 1 {
 			colStart = colEnd
 		}
+
+		cs = append(cs, cell.xo)
 	}
 
 	if colEnd <= 0 {
@@ -190,8 +230,9 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 		rw.cellRange.last.colNum = colEnd
 	}
 
-	row.xo.SetNameSpace(rw.ws.xo.NameSpace(), true)
+	row.xo.UpdateCs(cs)
 	row.xo.SetR(fmt.Sprintf("%d", rowNum))
+	row.xo.SetNameSpace(rw.ws.xo.NameSpace(), true)
 
 	select {
 	case rw.rowCh <- row.xo:

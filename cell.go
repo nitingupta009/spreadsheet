@@ -148,6 +148,8 @@ func (cell *Cell) NewRichText() *RichText {
 	}
 
 	cell.xo.SetT(string(CellTypeInlineStr))
+	cell.xo.DeleteF()
+	cell.xo.DeleteV()
 	return &RichText{xo: cell.xo.NewIs()}
 }
 
@@ -197,15 +199,21 @@ func (cellRange *CellRange) String() string {
 
 func NewCellRef(rowNum, colNum int, isAbsRow, isAbsCol bool) *CellRef {
 	if rowNum < 1 || colNum < 1 {
-		return &CellRef{}
+		return nil
 	}
 
 	return &CellRef{rowNum, colNum, isAbsRow, isAbsCol}
 }
 
 func NewCellRefFromString(str string) *CellRef {
+	if str == "" {
+		return nil
+	}
+
 	isAbsCol := str[:1] == cellRefAbsSymbol
-	str = str[1:]
+	if isAbsCol {
+		str = str[1:]
+	}
 
 	var colStr, rowStr string
 	for pos, r := range str {
@@ -221,7 +229,7 @@ func NewCellRefFromString(str string) *CellRef {
 	mod := 1
 	for i := len(colLetters) - 1; i >= 0; i-- {
 		if !unicode.IsLetter(colLetters[i]) {
-			return &CellRef{}
+			return nil
 		}
 
 		letterN := int(unicode.ToUpper(colLetters[i]) - 'A' + 1)
@@ -230,15 +238,17 @@ func NewCellRefFromString(str string) *CellRef {
 	}
 
 	if colNum < 1 {
-		return &CellRef{}
+		return nil
 	}
 
 	isAbsRow := rowStr[:1] == cellRefAbsSymbol
-	rowStr = rowStr[1:]
+	if isAbsRow {
+		rowStr = rowStr[1:]
+	}
 
 	var rowNum int
 	if n, err := fmt.Sscan(rowStr, &rowNum); err != nil || n != 1 || rowNum < 1 {
-		return &CellRef{}
+		return nil
 	}
 
 	return &CellRef{rowNum, colNum, isAbsRow, isAbsCol}

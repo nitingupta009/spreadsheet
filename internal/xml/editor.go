@@ -332,10 +332,19 @@ func (xe *Editor) next() (*xml.StartElement, error) {
 }
 
 func (xe *Editor) skip() error {
-	if !xe.isNextEndElement() {
+	if xe.isNextEndElement() {
+		xe.updateNextResult()
+		return nil
+	}
+
+	if _, ok := xe.nextResult.token.(xml.StartElement); ok {
 		if err := xe.dec.Skip(); err != nil {
 			return err
 		}
+	}
+
+	if err := xe.dec.Skip(); err != nil {
+		return err
 	}
 
 	xe.updateNextResult()

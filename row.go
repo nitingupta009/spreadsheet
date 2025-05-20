@@ -19,10 +19,11 @@ type RowReader struct {
 }
 
 type RowWriter struct {
-	ws        *Worksheet
-	rowCh     chan types.Element
-	resultCh  chan error
-	cellRange *CellRange
+	ws         *Worksheet
+	rowCh      chan types.Element
+	resultCh   chan error
+	lastRowNum int
+	cellRange  *CellRange
 }
 
 func (ws *Worksheet) newRow(rowNum int) *Row {
@@ -44,13 +45,7 @@ func (ws *Worksheet) NewRowWriter() *RowWriter {
 		return nil
 	}
 
-	rw := &RowWriter{
-		ws:        ws,
-		rowCh:     make(chan types.Element),
-		resultCh:  make(chan error),
-		cellRange: &CellRange{&CellRef{}, &CellRef{}},
-	}
-
+	rw := &RowWriter{ws: ws, rowCh: make(chan types.Element), resultCh: make(chan error)}
 	go rw.write()
 	return rw
 }
@@ -147,21 +142,24 @@ func (rr *RowReader) read(ch chan<- *Row) {
 }
 
 func (rw *RowWriter) NewRow() *Row {
-	if rw == nil || rw.rowCh == nil {
+	if rw == nil || rw.ws == nil {
 		return nil
 	}
 
-	return rw.ws.newRow(rw.cellRange.last.rowNum + 1)
+	return rw.ws.newRow(rw.lastRowNum + 1)
 }
 
 func (rw *RowWriter) WriteRow(row *Row) error {
-	if rw == nil || rw.rowCh == nil {
+	if rw == nil || rw.ws == nil {
 		return fmt.Errorf("malformed row writer")
 	}
 
 	if row == nil || row.xo == nil {
 		return fmt.Errorf("malformed row")
 	}
+
+	rowNum := rw.lastRowNum + 1
+	rw.lastRowNum = rowNum
 
 	var colStart, colEnd int
 	for i, cell := range row.Cells() {
@@ -175,17 +173,25 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 		}
 	}
 
+	if colEnd <= 0 {
+		return nil
+	}
+
+	if rw.cellRange == nil {
+		rw.cellRange = NewCellRange(NewCellRef(rowNum, colStart, false, false), NewCellRef(rowNum, colEnd, false, false))
+	}
+
 	if rw.cellRange.first.colNum > colStart {
 		rw.cellRange.first.colNum = colStart
 	}
 
-	rw.cellRange.last.rowNum += 1
+	rw.cellRange.last.rowNum = rowNum
 	if rw.cellRange.last.colNum < colEnd {
 		rw.cellRange.last.colNum = colEnd
 	}
 
 	row.xo.SetNameSpace(rw.ws.xo.NameSpace(), true)
-	row.xo.SetR(fmt.Sprintf("%d", rw.cellRange.last.rowNum))
+	row.xo.SetR(fmt.Sprintf("%d", rowNum))
 
 	select {
 	case rw.rowCh <- row.xo:
@@ -196,7 +202,7 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 }
 
 func (rw *RowWriter) Close() error {
-	if rw == nil {
+	if rw == nil || rw.ws == nil {
 		return nil
 	}
 

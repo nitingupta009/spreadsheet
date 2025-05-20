@@ -4,7 +4,6 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
-	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
@@ -192,7 +191,7 @@ func (xr *Reader) next() (*xml.StartElement, error) {
 		case xml.EndElement:
 			return nil, io.EOF
 		case xml.CharData:
-			xr.charData = strings.TrimSpace(string(elem))
+			xr.charData = string(elem)
 		}
 	}
 }

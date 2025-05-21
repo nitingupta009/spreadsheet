@@ -161,15 +161,35 @@ func (cell *Cell) isEmpty() bool {
 }
 
 func NewCellRange(first, last *CellRef) *CellRange {
+	if first == nil || first.rowNum < 1 || first.colNum < 1 {
+		return nil
+	}
+
+	if last == nil || last.rowNum < 1 || last.colNum < 1 {
+		last = first
+	}
+
+	if first.rowNum > last.rowNum {
+		first.rowNum, last.rowNum = last.rowNum, first.rowNum
+	}
+
+	if first.colNum > last.colNum {
+		first.colNum, last.colNum = last.colNum, first.colNum
+	}
+
 	return &CellRange{first, last}
 }
 
 func NewCellRangeFromString(str string) *CellRange {
-	if subStrs := strings.Split(str, cellRangeDelimiter); len(subStrs) == 2 {
-		return &CellRange{NewCellRefFromString(subStrs[0]), NewCellRefFromString(subStrs[1])}
+	subStrs := strings.Split(str, cellRangeDelimiter)
+	switch len(subStrs) {
+	case 1:
+		return NewCellRange(NewCellRefFromString(subStrs[0]), nil)
+	case 2:
+		return NewCellRange(NewCellRefFromString(subStrs[0]), NewCellRefFromString(subStrs[1]))
+	default:
+		return nil
 	}
-
-	return &CellRange{}
 }
 
 func (cellRange *CellRange) FirstRef() *CellRef {
@@ -189,8 +209,16 @@ func (cellRange *CellRange) LastRef() *CellRef {
 }
 
 func (cellRange *CellRange) String() string {
-	if cellRange == nil || cellRange.first == nil || cellRange.last == nil {
+	if cellRange == nil || cellRange.first == nil {
 		return ""
+	}
+
+	if cellRange.first == cellRange.last {
+		return cellRange.first.String()
+	}
+
+	if str := cellRange.first.String(); str == cellRange.last.String() {
+		return str
 	}
 
 	return fmt.Sprintf("%s%s%s", cellRange.first.String(), cellRangeDelimiter, cellRange.last.String())

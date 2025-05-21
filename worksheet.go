@@ -25,9 +25,10 @@ const (
 )
 
 func (wb *Workbook) newWorksheet(name string) {
-	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}}
+	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}, cellRange: NewCellRangeFromString("A1")}
 	ws.xo.SetNameSpace(wb.xo.NameSpace(), false)
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
+	ws.xo.NewDimension().SetRef("A1")
 	ws.xo.NewSheetData()
 	wb.wsMap[name] = ws
 
@@ -74,10 +75,15 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 		return err
 	}
 
-	if dimension := ws.xo.Dimension(); dimension != nil {
-		if ref := dimension.GetRef(); ref != "" {
-			ws.cellRange = NewCellRangeFromString(ref)
-		}
+	dimension := ws.xo.Dimension()
+	if dimension == nil {
+		dimension = ws.xo.NewDimension()
+	}
+
+	ws.cellRange = NewCellRangeFromString(dimension.GetRef())
+	if ws.cellRange == nil {
+		ws.cellRange = NewCellRangeFromString("A1")
+		dimension.SetRef("A1")
 	}
 
 	if ws.xo.SheetData() == nil {
@@ -111,17 +117,10 @@ func (ws *Worksheet) Name() string {
 }
 
 func (ws *Worksheet) setDimension(cellRange *CellRange) {
+	if cellRange == nil {
+		cellRange = NewCellRangeFromString("A1")
+	}
+
 	ws.cellRange = cellRange
-	ref := cellRange.String()
-	if ref == "" {
-		ws.xo.DeleteDimension()
-		return
-	}
-
-	dimension := ws.xo.Dimension()
-	if dimension == nil {
-		dimension = ws.xo.NewDimension()
-	}
-
-	dimension.SetRef(ref)
+	ws.xo.Dimension().SetRef(cellRange.String())
 }

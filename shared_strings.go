@@ -8,9 +8,8 @@ import (
 )
 
 type sharedStrings struct {
-	wb    *Workbook
-	xo    *types.Sst
-	siMap map[string]int
+	wb *Workbook
+	xo *types.Sst
 }
 
 const (
@@ -22,7 +21,7 @@ const (
 )
 
 func (wb *Workbook) newSharedStrings() {
-	sst := &sharedStrings{wb: wb, xo: &types.Sst{}, siMap: map[string]int{}}
+	sst := &sharedStrings{wb: wb, xo: &types.Sst{}}
 	sst.xo.SetNameSpace(sstNameSpace, false)
 	sst.xo.SetNameSpaceAttribute(sstNameSpace)
 	wb.sst = sst
@@ -63,7 +62,6 @@ func (wb *Workbook) readSharedStrings() error {
 		return err
 	}
 
-	sst.buildSIMap()
 	wb.sst = sst
 	wb.spr.cTypes.setOverride(sstPath, sstContentType, false)
 	pf.xo = sst.xo
@@ -77,23 +75,4 @@ func (sst *sharedStrings) getRichTextAt(index int) *RichText {
 	}
 
 	return nil
-}
-
-func (sst *sharedStrings) buildSIMap() {
-	sst.siMap = make(map[string]int, sst.getUniqueCount())
-	for i, si := range sst.xo.Sis() {
-		rt := &RichText{xo: si}
-		sst.siMap[rt.hash()] = i
-	}
-}
-
-func (sst *sharedStrings) getUniqueCount() int {
-	if uniqueCountStr := sst.xo.GetUniqueCount(); uniqueCountStr != "" {
-		var uniqueCount int
-		if n, err := fmt.Sscanf(uniqueCountStr, "%d", &uniqueCount); n == 1 && err == nil {
-			return uniqueCount
-		}
-	}
-
-	return 0
 }

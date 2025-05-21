@@ -128,6 +128,98 @@ func (wb *Workbook) readWorksheets() error {
 	return nil
 }
 
+func (wb *Workbook) rebuildSharedParts() error {
+	var sstxo *types.Sst
+	var siIndexMap map[string]int
+	var uniqueCount, count int
+	if wb.sst != nil {
+		sstxo = &types.Sst{}
+		sstxo.SetNameSpace(wb.sst.xo.NameSpace(), false)
+		siIndexMap = make(map[string]int, len(wb.sst.xo.Sis()))
+	}
+
+	for _, ws := range wb.wsMap {
+		var spans string
+		if ws.cellRange != nil && ws.cellRange.first != nil && ws.cellRange.last != nil {
+			spans = fmt.Sprintf("%d:%d", ws.cellRange.first.colNum, ws.cellRange.last.colNum)
+		}
+
+		rw := ws.NewRowWriter()
+		for row := range ws.NewRowReader().Read() {
+			if spans != "" {
+				row.xo.SetSpans(spans)
+			}
+
+			if wb.sst != nil {
+				for _, cell := range row.Cells() {
+					switch cell.Type() {
+					case CellTypeInlineStr:
+						if is := cell.xo.Is(); is != nil {
+							rtFrom := &RichText{xo: is}
+							hash := rtFrom.hash()
+							index, ok := siIndexMap[hash]
+							if !ok {
+								rt := &RichText{xo: sstxo.NewSi()}
+								rt.copyFrom(rtFrom)
+								index = uniqueCount
+								siIndexMap[hash] = index
+								uniqueCount += 1
+							}
+
+							cell.xo.SetT(string(CellTypeSharedStr))
+							cell.xo.DeleteIs()
+							cell.xo.NewV().SetCharData(fmt.Sprintf("%d", index))
+							count += 1
+						}
+					case CellTypeSharedStr:
+						if v := cell.xo.V(); v != nil {
+							if str := v.CharData(); str != "" {
+								var index int
+								if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
+									rtFrom := wb.sst.getRichTextAt(index)
+									if rtFrom == nil {
+										v.SetCharData("")
+										continue
+									}
+
+									hash := rtFrom.hash()
+									index, ok := siIndexMap[hash]
+									if !ok {
+										rt := &RichText{xo: sstxo.NewSi()}
+										rt.copyFrom(rtFrom)
+										index = uniqueCount
+										siIndexMap[hash] = index
+										uniqueCount += 1
+									}
+
+									v.SetCharData(fmt.Sprintf("%d", index))
+									count += 1
+								}
+							}
+						}
+					}
+				}
+			}
+
+			if err := rw.WriteRow(row); err != nil {
+				return err
+			}
+		}
+
+		if err := rw.Close(); err != nil {
+			return err
+		}
+	}
+
+	if wb.sst != nil {
+		wb.sst.xo.UpdateSis(sstxo.Sis())
+		wb.sst.xo.SetUniqueCount(fmt.Sprintf("%d", uniqueCount))
+		wb.sst.xo.SetCount(fmt.Sprintf("%d", count))
+	}
+
+	return nil
+}
+
 func (wb *Workbook) NewWorksheet(name string) (*Worksheet, error) {
 	if wb == nil || wb.xo == nil {
 		return nil, fmt.Errorf("malformed workbook")

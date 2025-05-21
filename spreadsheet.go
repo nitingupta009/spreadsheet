@@ -136,6 +136,10 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 		return fmt.Errorf("malformed spreadsheet")
 	}
 
+	if err := spr.wb.rebuildSharedParts(); err != nil {
+		return err
+	}
+
 	if len(spr.wb.wsMap) == 0 {
 		spr.wb.newWorksheet("Sheet1")
 	}

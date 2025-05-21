@@ -74,7 +74,7 @@ func (cell *Cell) Type() CellType {
 	return CellTypeNumber
 }
 
-func (cell *Cell) Text() string {
+func (cell *Cell) String() string {
 	if cell == nil || cell.xo == nil {
 		return ""
 	}
@@ -111,6 +111,143 @@ func (cell *Cell) Text() string {
 	}
 
 	return str
+}
+
+func (cell *Cell) GetBoolValue() (bool, bool) {
+	if cell == nil || cell.xo == nil {
+		return false, false
+	}
+
+	if cell.Type() != CellTypeBool {
+		return false, false
+	}
+
+	v := cell.xo.V()
+	if v == nil {
+		return false, false
+	}
+
+	switch v.CharData() {
+	case "0":
+		return false, true
+	case "1":
+		return true, true
+	default:
+		return false, false
+	}
+}
+
+func (cell *Cell) SetBoolValue(value bool) {
+	if cell == nil || cell.xo == nil {
+		return
+	}
+
+	cell.xo.SetT(string(CellTypeBool))
+	cell.xo.RemoveS()
+	cell.xo.DeleteF()
+	cell.xo.DeleteIs()
+	v := cell.xo.V()
+	if v == nil {
+		v = cell.xo.NewV()
+	}
+
+	if value {
+		v.SetCharData("1")
+	} else {
+		v.SetCharData("0")
+	}
+}
+
+func (cell *Cell) GetIntValue() (int, bool) {
+	if cell == nil || cell.xo == nil {
+		return 0, false
+	}
+
+	if cell.Type() != CellTypeNumber {
+		return 0, false
+	}
+
+	v := cell.xo.V()
+	if v == nil {
+		return 0, false
+	}
+
+	var value int
+	if n, err := fmt.Sscanf(v.CharData(), "%d", &value); n == 1 && err == nil {
+		return value, true
+	}
+
+	return 0, false
+}
+
+func (cell *Cell) SetIntValue(value int) {
+	if cell == nil || cell.xo == nil {
+		return
+	}
+
+	cell.xo.SetT(string(CellTypeNumber))
+	cell.xo.DeleteF()
+	cell.xo.DeleteIs()
+	v := cell.xo.V()
+	if v == nil {
+		v = cell.xo.NewV()
+	}
+
+	v.SetCharData(fmt.Sprintf("%d", value))
+}
+
+func (cell *Cell) GetFloatValue() (float64, bool) {
+	if cell == nil || cell.xo == nil {
+		return 0.0, false
+	}
+
+	if cell.Type() != CellTypeNumber {
+		return 0.0, false
+	}
+
+	v := cell.xo.V()
+	if v == nil {
+		return 0.0, false
+	}
+
+	var value float64
+	if n, err := fmt.Sscanf(v.CharData(), "%g", &value); n == 1 && err == nil {
+		return value, true
+	}
+
+	return 0.0, false
+}
+
+func (cell *Cell) SetFloatValue(value float64) {
+	if cell == nil || cell.xo == nil {
+		return
+	}
+
+	cell.xo.SetT(string(CellTypeNumber))
+	cell.xo.DeleteF()
+	cell.xo.DeleteIs()
+	v := cell.xo.V()
+	if v == nil {
+		v = cell.xo.NewV()
+	}
+
+	v.SetCharData(fmt.Sprintf("%g", value))
+}
+
+func (cell *Cell) GetTextValue() (string, bool) {
+	if cell == nil || cell.xo == nil {
+		return "", false
+	}
+
+	if cellType := cell.Type(); cellType != CellTypeInlineStr && cellType != CellTypeSharedStr {
+		return "", false
+	}
+
+	return cell.RichText().Text(), true
+}
+
+func (cell *Cell) SetPlainText(str string) {
+	cell.NewRichText().SetPlainText(str)
 }
 
 func (cell *Cell) RichText() *RichText {

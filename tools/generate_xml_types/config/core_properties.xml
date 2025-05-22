@@ -1,0 +1,24 @@
+<elements>
+  <element tag="coreProperties">
+    <element tag="creator" chardata="1"/>
+    <element tag="created" chardata="1">
+      <attribute name="type" namespace="1"/>
+    </element>
+    <element tag="contentType" chardata="1"/>
+    <element tag="title" chardata="1"/>
+    <element tag="subject" chardata="1"/>
+    <element tag="description" chardata="1"/>
+    <element tag="identifier" chardata="1"/>
+    <element tag="language" chardata="1"/>
+    <element tag="version" chardata="1"/>
+    <element tag="revision" chardata="1"/>
+    <element tag="lastModifiedBy" chardata="1"/>
+    <element tag="modified" chardata="1">
+      <attribute name="type" namespace="1"/>
+    </element>
+    <element tag="contentStatus" chardata="1"/>
+    <element tag="category" chardata="1"/>
+    <element tag="keywords" chardata="1"/>
+    <element tag="lastPrinted" chardata="1"/>
+  </element>
+</elements>

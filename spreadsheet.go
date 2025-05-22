@@ -19,6 +19,7 @@ type Spreadsheet struct {
 	cTypes      *contentTypes
 	rels        *relationships
 	wb          *Workbook
+	cp          *CoreProperties
 	tmpManager  *tmpfile.Manager
 }
 
@@ -66,6 +67,22 @@ func (spr *Spreadsheet) Workbook() *Workbook {
 	}
 
 	return spr.wb
+}
+
+func (spr *Spreadsheet) CoreProperties() *CoreProperties {
+	if spr == nil || spr.wb == nil {
+		return nil
+	}
+
+	if spr.cp != nil {
+		return spr.cp
+	}
+
+	if err := spr.readCoreProperties(); err != nil {
+		spr.newCoreProperties()
+	}
+
+	return spr.cp
 }
 
 func (spr *Spreadsheet) SavePath() string {
@@ -142,6 +159,10 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 
 	if len(spr.wb.wsMap) == 0 {
 		spr.wb.newWorksheet("Sheet1")
+	}
+
+	if spr.cp == nil {
+		spr.CoreProperties()
 	}
 
 	zw := zip.NewWriter(w)

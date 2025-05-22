@@ -33,7 +33,7 @@ func (wb *Workbook) newSharedStrings() {
 func (wb *Workbook) readSharedStrings() error {
 	relType := wb.rels.getTypeWithSuffix(sstRelTypeSuffix)
 	if relType == "" {
-		return nil
+		return fmt.Errorf("sharedStrings type not found in workbook relationship")
 	}
 
 	sstPath := wb.rels.getTargetForType(relType)

@@ -269,7 +269,7 @@ func (wb *Workbook) getSst() *sharedStrings {
 		return wb.sst
 	}
 
-	if err := wb.readSharedStrings(); err != nil || wb.sst == nil {
+	if err := wb.readSharedStrings(); err != nil {
 		wb.newSharedStrings()
 	}
 

@@ -49,7 +49,8 @@ import (
 type Test struct {
 	nameSpace string
 	attrs []*xml.Attr
-	item1Ch chan Element
+	item1ReadCh chan *TestItem1
+	item1WriteCh chan Element
 	item2 *Item2
 	item3 *TestItem3
 }
@@ -114,13 +115,8 @@ func (xo *Test) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *Test) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *Test) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *Test) GetAttribute(name xml.Name) string {
@@ -189,7 +185,7 @@ func (xo *Test) CharData() string {
 	return ""
 }
 
-func(xo *Test) SetCharData(charData string) {
+func (xo *Test) SetCharData(charData string) {
 }
 
 func (xo *Test) HasChildren() bool {
@@ -197,14 +193,14 @@ func (xo *Test) HasChildren() bool {
 }
 
 func (xo *Test) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: TestItem1TagName}
-	ch0 := xo.item1Ch
+	name0 := TestItem1TagName
+	ch0 := xo.item1WriteCh
 	if ch0 == nil {
 		ch0 = make(chan Element)
 		close(ch0)
 	}
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: Item2TagName}
+	name1 := Item2TagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -213,7 +209,7 @@ func (xo *Test) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: TestItem3TagName}
+	name2 := TestItem3TagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -229,23 +225,48 @@ func (xo *Test) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *Test) NewChild(name xml.Name) Element {
+func (xo *Test) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: Item2TagName}:
-		cxo := &Item2{}
-		xo.item2 = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: TestItem3TagName}:
-		cxo := &TestItem3{}
-		xo.item3 = cxo
-		return cxo
-	default:
-		return nil
+	case Item2TagName:
+		return xo.item2
+	case TestItem3TagName:
+		return xo.item3
 	}
+
+	return nil
 }
 
-func (xo *Test) SetItem1Ch(ch chan Element) {
-	xo.item1Ch = ch
+func (xo *Test) NewChild(name string) Element {
+	switch name {
+	case Item2TagName:
+		xo.item2 = &Item2{}
+		return xo.item2
+	case TestItem3TagName:
+		xo.item3 = &TestItem3{}
+		return xo.item3
+	}
+
+	return nil
+}
+
+func (xo *Test) NewAsyncChild(name string) (Element, func()) {
+	switch name {
+	case TestItem1TagName:
+		if xo.item1ReadCh != nil {
+			cxo := &TestItem1{}
+			return cxo, func() { xo.item1ReadCh <- cxo }
+		}
+	}
+
+	return nil, nil
+}
+
+func (xo *Test) SetItem1ReadCh(ch chan *TestItem1) {
+	xo.item1ReadCh = ch
+}
+
+func (xo *Test) SetItem1WriteCh(ch chan Element) {
+	xo.item1WriteCh = ch
 }
 
 func (xo *Test) Item2() *Item2 {
@@ -288,13 +309,8 @@ func (xo *TestItem1) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *TestItem1) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *TestItem1) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *TestItem1) GetAttribute(name xml.Name) string {
@@ -393,7 +409,7 @@ func (xo *TestItem1) CharData() string {
 	return ""
 }
 
-func(xo *TestItem1) SetCharData(charData string) {
+func (xo *TestItem1) SetCharData(charData string) {
 }
 
 func (xo *TestItem1) HasChildren() bool {
@@ -404,8 +420,16 @@ func (xo *TestItem1) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *TestItem1) NewChild(name xml.Name) Element {
+func (xo *TestItem1) Child(name string) Element {
 	return nil
+}
+
+func (xo *TestItem1) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *TestItem1) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *TestItem3) Name() string {
@@ -427,13 +451,8 @@ func (xo *TestItem3) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *TestItem3) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *TestItem3) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *TestItem3) GetAttribute(name xml.Name) string {
@@ -487,7 +506,7 @@ func (xo *TestItem3) CharData() string {
 	return ""
 }
 
-func(xo *TestItem3) SetCharData(charData string) {
+func (xo *TestItem3) SetCharData(charData string) {
 }
 
 func (xo *TestItem3) HasChildren() bool {
@@ -495,7 +514,7 @@ func (xo *TestItem3) HasChildren() bool {
 }
 
 func (xo *TestItem3) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: TestItem3SubItemTagName}
+	name0 := TestItem3SubItemTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -509,15 +528,30 @@ func (xo *TestItem3) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *TestItem3) NewChild(name xml.Name) Element {
+func (xo *TestItem3) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: TestItem3SubItemTagName}:
+	case TestItem3SubItemTagName:
+		if len(xo.subItems) > 0 {
+			return xo.subItems[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *TestItem3) NewChild(name string) Element {
+	switch name {
+	case TestItem3SubItemTagName:
 		cxo := &TestItem3SubItem{}
 		xo.subItems = append(xo.subItems, cxo)
 		return cxo
-	default:
-		return nil
 	}
+
+	return nil
+}
+
+func (xo *TestItem3) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *TestItem3) SubItems() []*TestItem3SubItem {
@@ -550,13 +584,8 @@ func (xo *TestItem3SubItem) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *TestItem3SubItem) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *TestItem3SubItem) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *TestItem3SubItem) GetAttribute(name xml.Name) string {
@@ -610,7 +639,7 @@ func (xo *TestItem3SubItem) CharData() string {
 	return xo.charData
 }
 
-func(xo *TestItem3SubItem) SetCharData(charData string) {
+func (xo *TestItem3SubItem) SetCharData(charData string) {
 	xo.charData = charData
 }
 
@@ -622,8 +651,16 @@ func (xo *TestItem3SubItem) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *TestItem3SubItem) NewChild(name xml.Name) Element {
+func (xo *TestItem3SubItem) Child(name string) Element {
 	return nil
+}
+
+func (xo *TestItem3SubItem) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *TestItem3SubItem) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *OtherTest) Name() string {
@@ -638,13 +675,8 @@ func (xo *OtherTest) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *OtherTest) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *OtherTest) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *OtherTest) GetAttribute(name xml.Name) string {
@@ -698,7 +730,7 @@ func (xo *OtherTest) CharData() string {
 	return ""
 }
 
-func(xo *OtherTest) SetCharData(charData string) {
+func (xo *OtherTest) SetCharData(charData string) {
 }
 
 func (xo *OtherTest) HasChildren() bool {
@@ -709,8 +741,16 @@ func (xo *OtherTest) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *OtherTest) NewChild(name xml.Name) Element {
+func (xo *OtherTest) Child(name string) Element {
 	return nil
+}
+
+func (xo *OtherTest) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *OtherTest) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 `
 

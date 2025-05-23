@@ -8,18 +8,20 @@ type Element interface {
 	Name() string
 	NameSpace() string
 	SetNameSpace(string, bool)
-	Attributes() []xml.Attr
+	Attributes() []*xml.Attr
 	SetAttribute(xml.Name, string)
 	HasCharData() bool
 	CharData() string
 	SetCharData(string)
 	HasChildren() bool
 	ReadNamedChildren() []*NamedChannel
-	NewChild(xml.Name) Element
+	Child(string) Element
+	NewChild(string) Element
+	NewAsyncChild(string) (Element, func())
 }
 
 type NamedChannel struct {
-	Name    xml.Name
+	Name    string
 	Channel <-chan Element
 }
 

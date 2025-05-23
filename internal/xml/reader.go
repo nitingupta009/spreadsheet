@@ -11,7 +11,6 @@ import (
 type Reader struct {
 	dec      *xml.Decoder
 	charData string
-	err      error
 }
 
 func NewReader(r io.Reader) *Reader {
@@ -19,7 +18,7 @@ func NewReader(r io.Reader) *Reader {
 }
 
 func (xr *Reader) Read(elem types.Element) error {
-	if xr.dec == nil {
+	if xr == nil || xr.dec == nil {
 		return fmt.Errorf("malformed reader")
 	}
 
@@ -43,100 +42,71 @@ func (xr *Reader) Read(elem types.Element) error {
 	}
 }
 
-func (xr *Reader) ReadRows() <-chan *types.WorksheetSheetDataRow {
-	ch := make(chan *types.WorksheetSheetDataRow)
-	go func() {
-		defer close(ch)
+func (xr *Reader) ReadAsync(elem types.Element, names []string) error {
+	if xr == nil || xr.dec == nil {
+		return fmt.Errorf("malformed reader")
+	}
 
-		if xr.dec == nil {
-			xr.err = fmt.Errorf("malformed reader")
-			return
-		}
+	if len(names) < 1 {
+		return nil
+	}
 
-		xr.readWorksheetElem(ch)
-	}()
-
-	return ch
-}
-
-func (xr *Reader) Error() error {
-	return xr.err
-}
-
-func (xr *Reader) readWorksheetElem(ch chan<- *types.WorksheetSheetDataRow) {
 	for {
 		startElem, err := xr.next()
 		if err == io.EOF {
-			return
+			return nil
 		}
 
 		if err != nil {
-			xr.err = err
-			return
+			return err
 		}
 
-		if startElem.Name.Local == types.WorksheetTagName {
-			xr.readSheetDataElem(ch)
-			return
+		if startElem.Name.Local == elem.Name() {
+			return xr.readAsync(elem, names)
 		}
 
 		if err := xr.dec.Skip(); err != nil {
-			xr.err = err
-			return
+			return err
 		}
 	}
 }
 
-func (xr *Reader) readSheetDataElem(ch chan<- *types.WorksheetSheetDataRow) {
+func (xr *Reader) readAsync(elem types.Element, names []string) error {
 	for {
-		startElem, err := xr.next()
+		childElem, err := xr.next()
 		if err == io.EOF {
-			return
+			return nil
 		}
 
 		if err != nil {
-			xr.err = err
-			return
+			return err
 		}
 
-		if startElem.Name.Local == types.WorksheetSheetDataTagName {
-			xr.readRowElems(ch)
-			return
-		}
+		if childElem.Name.Local == names[0] {
+			if len(names) > 1 {
+				child := elem.Child(names[0])
+				if child == nil {
+					return nil
+				}
 
-		if err := xr.dec.Skip(); err != nil {
-			xr.err = err
-			return
-		}
-	}
-}
-
-func (xr *Reader) readRowElems(ch chan<- *types.WorksheetSheetDataRow) {
-	for {
-		startElem, err := xr.next()
-		if err == io.EOF {
-			return
-		}
-
-		if err != nil {
-			xr.err = err
-			return
-		}
-
-		if startElem.Name.Local == types.WorksheetSheetDataRowTagName {
-			rowElem := &types.WorksheetSheetDataRow{}
-			if err := xr.readElem(rowElem, startElem); err != nil {
-				xr.err = err
-				return
+				return xr.readAsync(child, names[1:])
 			}
 
-			ch <- rowElem
+			child, sendFunc := elem.NewAsyncChild(names[0])
+			if child == nil || sendFunc == nil {
+				return nil
+			}
+
+			if err := xr.readElem(child, childElem); err != nil {
+				return err
+			}
+
+			sendFunc()
 			continue
 		}
 
 		if err := xr.dec.Skip(); err != nil {
-			xr.err = err
-			return
+			return err
 		}
 	}
 }
@@ -157,7 +127,7 @@ func (xr *Reader) readElem(elem types.Element, startElem *xml.StartElement) erro
 			return err
 		}
 
-		if child := elem.NewChild(childElem.Name); child != nil {
+		if child := elem.NewChild(childElem.Name.Local); child != nil {
 			if err := xr.readElem(child, childElem); err != nil {
 				return err
 			}

@@ -18,9 +18,10 @@ type WorksheetDimension struct {
 }
 
 type WorksheetSheetData struct {
-	nameSpace string
-	attrs     []*xml.Attr
-	rowCh     chan Element
+	nameSpace  string
+	attrs      []*xml.Attr
+	rowReadCh  chan *WorksheetSheetDataRow
+	rowWriteCh chan Element
 }
 
 type WorksheetSheetDataRow struct {
@@ -143,13 +144,8 @@ func (xo *Worksheet) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *Worksheet) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *Worksheet) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *Worksheet) GetAttribute(name xml.Name) string {
@@ -211,7 +207,7 @@ func (xo *Worksheet) HasChildren() bool {
 }
 
 func (xo *Worksheet) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetDimensionTagName}
+	name0 := WorksheetDimensionTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -220,7 +216,7 @@ func (xo *Worksheet) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataTagName}
+	name1 := WorksheetSheetDataTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -229,7 +225,7 @@ func (xo *Worksheet) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTagName}
+	name2 := WorksheetTablePartsTagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -245,23 +241,37 @@ func (xo *Worksheet) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *Worksheet) NewChild(name xml.Name) Element {
+func (xo *Worksheet) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetDimensionTagName}:
-		cxo := &WorksheetDimension{}
-		xo.dimension = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataTagName}:
-		cxo := &WorksheetSheetData{}
-		xo.sheetData = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTagName}:
-		cxo := &WorksheetTableParts{}
-		xo.tableParts = cxo
-		return cxo
-	default:
-		return nil
+	case WorksheetDimensionTagName:
+		return xo.dimension
+	case WorksheetSheetDataTagName:
+		return xo.sheetData
+	case WorksheetTablePartsTagName:
+		return xo.tableParts
 	}
+
+	return nil
+}
+
+func (xo *Worksheet) NewChild(name string) Element {
+	switch name {
+	case WorksheetDimensionTagName:
+		xo.dimension = &WorksheetDimension{}
+		return xo.dimension
+	case WorksheetSheetDataTagName:
+		xo.sheetData = &WorksheetSheetData{}
+		return xo.sheetData
+	case WorksheetTablePartsTagName:
+		xo.tableParts = &WorksheetTableParts{}
+		return xo.tableParts
+	}
+
+	return nil
+}
+
+func (xo *Worksheet) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *Worksheet) Dimension() *WorksheetDimension {
@@ -318,13 +328,8 @@ func (xo *WorksheetDimension) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorksheetDimension) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetDimension) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetDimension) GetAttribute(name xml.Name) string {
@@ -404,8 +409,16 @@ func (xo *WorksheetDimension) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *WorksheetDimension) NewChild(name xml.Name) Element {
+func (xo *WorksheetDimension) Child(name string) Element {
 	return nil
+}
+
+func (xo *WorksheetDimension) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorksheetDimension) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetSheetData) Name() string {
@@ -420,13 +433,8 @@ func (xo *WorksheetSheetData) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorksheetSheetData) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetSheetData) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetSheetData) GetAttribute(name xml.Name) string {
@@ -488,8 +496,8 @@ func (xo *WorksheetSheetData) HasChildren() bool {
 }
 
 func (xo *WorksheetSheetData) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowTagName}
-	ch0 := xo.rowCh
+	name0 := WorksheetSheetDataRowTagName
+	ch0 := xo.rowWriteCh
 	if ch0 == nil {
 		ch0 = make(chan Element)
 		close(ch0)
@@ -500,12 +508,32 @@ func (xo *WorksheetSheetData) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorksheetSheetData) NewChild(name xml.Name) Element {
+func (xo *WorksheetSheetData) Child(name string) Element {
 	return nil
 }
 
-func (xo *WorksheetSheetData) SetRowCh(ch chan Element) {
-	xo.rowCh = ch
+func (xo *WorksheetSheetData) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorksheetSheetData) NewAsyncChild(name string) (Element, func()) {
+	switch name {
+	case WorksheetSheetDataRowTagName:
+		if xo.rowReadCh != nil {
+			cxo := &WorksheetSheetDataRow{}
+			return cxo, func() { xo.rowReadCh <- cxo }
+		}
+	}
+
+	return nil, nil
+}
+
+func (xo *WorksheetSheetData) SetRowReadCh(ch chan *WorksheetSheetDataRow) {
+	xo.rowReadCh = ch
+}
+
+func (xo *WorksheetSheetData) SetRowWriteCh(ch chan Element) {
+	xo.rowWriteCh = ch
 }
 
 func (xo *WorksheetSheetDataRow) Name() string {
@@ -531,13 +559,8 @@ func (xo *WorksheetSheetDataRow) SetNameSpace(nameSpace string, recursive bool) 
 	}
 }
 
-func (xo *WorksheetSheetDataRow) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetSheetDataRow) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetSheetDataRow) GetAttribute(name xml.Name) string {
@@ -779,7 +802,7 @@ func (xo *WorksheetSheetDataRow) HasChildren() bool {
 }
 
 func (xo *WorksheetSheetDataRow) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCTagName}
+	name0 := WorksheetSheetDataRowCTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -788,7 +811,7 @@ func (xo *WorksheetSheetDataRow) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: ExtLstTagName}
+	name1 := ExtLstTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -803,19 +826,35 @@ func (xo *WorksheetSheetDataRow) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorksheetSheetDataRow) NewChild(name xml.Name) Element {
+func (xo *WorksheetSheetDataRow) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCTagName}:
+	case WorksheetSheetDataRowCTagName:
+		if len(xo.cs) > 0 {
+			return xo.cs[0]
+		}
+	case ExtLstTagName:
+		return xo.extLst
+	}
+
+	return nil
+}
+
+func (xo *WorksheetSheetDataRow) NewChild(name string) Element {
+	switch name {
+	case WorksheetSheetDataRowCTagName:
 		cxo := &WorksheetSheetDataRowC{}
 		xo.cs = append(xo.cs, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: ExtLstTagName}:
-		cxo := &ExtLst{}
-		xo.extLst = cxo
-		return cxo
-	default:
-		return nil
+	case ExtLstTagName:
+		xo.extLst = &ExtLst{}
+		return xo.extLst
 	}
+
+	return nil
+}
+
+func (xo *WorksheetSheetDataRow) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetSheetDataRow) Cs() []*WorksheetSheetDataRowC {
@@ -881,13 +920,8 @@ func (xo *WorksheetSheetDataRowC) SetNameSpace(nameSpace string, recursive bool)
 	}
 }
 
-func (xo *WorksheetSheetDataRowC) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetSheetDataRowC) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetSheetDataRowC) GetAttribute(name xml.Name) string {
@@ -1039,7 +1073,7 @@ func (xo *WorksheetSheetDataRowC) HasChildren() bool {
 }
 
 func (xo *WorksheetSheetDataRowC) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCFTagName}
+	name0 := WorksheetSheetDataRowCFTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -1048,7 +1082,7 @@ func (xo *WorksheetSheetDataRowC) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCVTagName}
+	name1 := WorksheetSheetDataRowCVTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -1057,7 +1091,7 @@ func (xo *WorksheetSheetDataRowC) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCIsTagName}
+	name2 := WorksheetSheetDataRowCIsTagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -1066,7 +1100,7 @@ func (xo *WorksheetSheetDataRowC) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name3 := xml.Name{Space: xo.nameSpace, Local: ExtLstTagName}
+	name3 := ExtLstTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
@@ -1083,27 +1117,42 @@ func (xo *WorksheetSheetDataRowC) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorksheetSheetDataRowC) NewChild(name xml.Name) Element {
+func (xo *WorksheetSheetDataRowC) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCFTagName}:
-		cxo := &WorksheetSheetDataRowCF{}
-		xo.f = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCVTagName}:
-		cxo := &WorksheetSheetDataRowCV{}
-		xo.v = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetSheetDataRowCIsTagName}:
-		cxo := &WorksheetSheetDataRowCIs{}
-		xo.is = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: ExtLstTagName}:
-		cxo := &ExtLst{}
-		xo.extLst = cxo
-		return cxo
-	default:
-		return nil
+	case WorksheetSheetDataRowCFTagName:
+		return xo.f
+	case WorksheetSheetDataRowCVTagName:
+		return xo.v
+	case WorksheetSheetDataRowCIsTagName:
+		return xo.is
+	case ExtLstTagName:
+		return xo.extLst
 	}
+
+	return nil
+}
+
+func (xo *WorksheetSheetDataRowC) NewChild(name string) Element {
+	switch name {
+	case WorksheetSheetDataRowCFTagName:
+		xo.f = &WorksheetSheetDataRowCF{}
+		return xo.f
+	case WorksheetSheetDataRowCVTagName:
+		xo.v = &WorksheetSheetDataRowCV{}
+		return xo.v
+	case WorksheetSheetDataRowCIsTagName:
+		xo.is = &WorksheetSheetDataRowCIs{}
+		return xo.is
+	case ExtLstTagName:
+		xo.extLst = &ExtLst{}
+		return xo.extLst
+	}
+
+	return nil
+}
+
+func (xo *WorksheetSheetDataRowC) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetSheetDataRowC) F() *WorksheetSheetDataRowCF {
@@ -1174,13 +1223,8 @@ func (xo *WorksheetSheetDataRowCF) SetNameSpace(nameSpace string, recursive bool
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorksheetSheetDataRowCF) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetSheetDataRowCF) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetSheetDataRowCF) GetAttribute(name xml.Name) string {
@@ -1425,8 +1469,16 @@ func (xo *WorksheetSheetDataRowCF) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *WorksheetSheetDataRowCF) NewChild(name xml.Name) Element {
+func (xo *WorksheetSheetDataRowCF) Child(name string) Element {
 	return nil
+}
+
+func (xo *WorksheetSheetDataRowCF) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorksheetSheetDataRowCF) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetSheetDataRowCV) Name() string {
@@ -1441,13 +1493,8 @@ func (xo *WorksheetSheetDataRowCV) SetNameSpace(nameSpace string, recursive bool
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorksheetSheetDataRowCV) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetSheetDataRowCV) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetSheetDataRowCV) GetAttribute(name xml.Name) string {
@@ -1513,8 +1560,16 @@ func (xo *WorksheetSheetDataRowCV) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *WorksheetSheetDataRowCV) NewChild(name xml.Name) Element {
+func (xo *WorksheetSheetDataRowCV) Child(name string) Element {
 	return nil
+}
+
+func (xo *WorksheetSheetDataRowCV) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorksheetSheetDataRowCV) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetSheetDataRowCIs) Name() string {
@@ -1548,13 +1603,8 @@ func (xo *WorksheetSheetDataRowCIs) SetNameSpace(nameSpace string, recursive boo
 	}
 }
 
-func (xo *WorksheetSheetDataRowCIs) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetSheetDataRowCIs) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetSheetDataRowCIs) GetAttribute(name xml.Name) string {
@@ -1616,7 +1666,7 @@ func (xo *WorksheetSheetDataRowCIs) HasChildren() bool {
 }
 
 func (xo *WorksheetSheetDataRowCIs) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}
+	name0 := PlainTextTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -1625,7 +1675,7 @@ func (xo *WorksheetSheetDataRowCIs) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}
+	name1 := RichTextRunTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -1634,7 +1684,7 @@ func (xo *WorksheetSheetDataRowCIs) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: RPhTagName}
+	name2 := RPhTagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -1643,7 +1693,7 @@ func (xo *WorksheetSheetDataRowCIs) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name3 := xml.Name{Space: xo.nameSpace, Local: PhoneticPrTagName}
+	name3 := PhoneticPrTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
@@ -1660,27 +1710,48 @@ func (xo *WorksheetSheetDataRowCIs) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorksheetSheetDataRowCIs) NewChild(name xml.Name) Element {
+func (xo *WorksheetSheetDataRowCIs) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}:
-		cxo := &PlainText{}
-		xo.plainText = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}:
+	case PlainTextTagName:
+		return xo.plainText
+	case RichTextRunTagName:
+		if len(xo.richTextRuns) > 0 {
+			return xo.richTextRuns[0]
+		}
+	case RPhTagName:
+		if len(xo.rPhs) > 0 {
+			return xo.rPhs[0]
+		}
+	case PhoneticPrTagName:
+		return xo.phoneticPr
+	}
+
+	return nil
+}
+
+func (xo *WorksheetSheetDataRowCIs) NewChild(name string) Element {
+	switch name {
+	case PlainTextTagName:
+		xo.plainText = &PlainText{}
+		return xo.plainText
+	case RichTextRunTagName:
 		cxo := &RichTextRun{}
 		xo.richTextRuns = append(xo.richTextRuns, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RPhTagName}:
+	case RPhTagName:
 		cxo := &RPh{}
 		xo.rPhs = append(xo.rPhs, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: PhoneticPrTagName}:
-		cxo := &PhoneticPr{}
-		xo.phoneticPr = cxo
-		return cxo
-	default:
-		return nil
+	case PhoneticPrTagName:
+		xo.phoneticPr = &PhoneticPr{}
+		return xo.phoneticPr
 	}
+
+	return nil
+}
+
+func (xo *WorksheetSheetDataRowCIs) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetSheetDataRowCIs) PlainText() *PlainText {
@@ -1766,13 +1837,8 @@ func (xo *WorksheetTableParts) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *WorksheetTableParts) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetTableParts) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetTableParts) GetAttribute(name xml.Name) string {
@@ -1849,7 +1915,7 @@ func (xo *WorksheetTableParts) HasChildren() bool {
 }
 
 func (xo *WorksheetTableParts) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTablePartTagName}
+	name0 := WorksheetTablePartsTablePartTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -1863,15 +1929,30 @@ func (xo *WorksheetTableParts) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorksheetTableParts) NewChild(name xml.Name) Element {
+func (xo *WorksheetTableParts) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorksheetTablePartsTablePartTagName}:
+	case WorksheetTablePartsTablePartTagName:
+		if len(xo.tableParts) > 0 {
+			return xo.tableParts[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *WorksheetTableParts) NewChild(name string) Element {
+	switch name {
+	case WorksheetTablePartsTablePartTagName:
 		cxo := &WorksheetTablePartsTablePart{}
 		xo.tableParts = append(xo.tableParts, cxo)
 		return cxo
-	default:
-		return nil
 	}
+
+	return nil
+}
+
+func (xo *WorksheetTableParts) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorksheetTableParts) TableParts() []*WorksheetTablePartsTablePart {
@@ -1904,13 +1985,8 @@ func (xo *WorksheetTablePartsTablePart) SetNameSpace(nameSpace string, recursive
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorksheetTablePartsTablePart) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorksheetTablePartsTablePart) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorksheetTablePartsTablePart) GetAttribute(name xml.Name) string {
@@ -1990,6 +2066,14 @@ func (xo *WorksheetTablePartsTablePart) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *WorksheetTablePartsTablePart) NewChild(name xml.Name) Element {
+func (xo *WorksheetTablePartsTablePart) Child(name string) Element {
 	return nil
+}
+
+func (xo *WorksheetTablePartsTablePart) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorksheetTablePartsTablePart) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }

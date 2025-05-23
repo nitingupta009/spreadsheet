@@ -45,13 +45,8 @@ func (xo *Relationships) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *Relationships) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *Relationships) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *Relationships) GetAttribute(name xml.Name) string {
@@ -113,7 +108,7 @@ func (xo *Relationships) HasChildren() bool {
 }
 
 func (xo *Relationships) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: RelationshipsRelationshipTagName}
+	name0 := RelationshipsRelationshipTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -127,15 +122,30 @@ func (xo *Relationships) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *Relationships) NewChild(name xml.Name) Element {
+func (xo *Relationships) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: RelationshipsRelationshipTagName}:
+	case RelationshipsRelationshipTagName:
+		if len(xo.relationships) > 0 {
+			return xo.relationships[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *Relationships) NewChild(name string) Element {
+	switch name {
+	case RelationshipsRelationshipTagName:
 		cxo := &RelationshipsRelationship{}
 		xo.relationships = append(xo.relationships, cxo)
 		return cxo
-	default:
-		return nil
 	}
+
+	return nil
+}
+
+func (xo *Relationships) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *Relationships) Relationships() []*RelationshipsRelationship {
@@ -168,13 +178,8 @@ func (xo *RelationshipsRelationship) SetNameSpace(nameSpace string, recursive bo
 	xo.nameSpace = nameSpace
 }
 
-func (xo *RelationshipsRelationship) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *RelationshipsRelationship) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *RelationshipsRelationship) GetAttribute(name xml.Name) string {
@@ -299,6 +304,14 @@ func (xo *RelationshipsRelationship) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *RelationshipsRelationship) NewChild(name xml.Name) Element {
+func (xo *RelationshipsRelationship) Child(name string) Element {
 	return nil
+}
+
+func (xo *RelationshipsRelationship) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *RelationshipsRelationship) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }

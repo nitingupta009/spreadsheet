@@ -2,6 +2,7 @@ package spreadsheet
 
 import (
 	"fmt"
+	"io"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -14,16 +15,22 @@ type Row struct {
 }
 
 type RowReader struct {
-	ws  *Worksheet
-	err error
+	ws          *Worksheet
+	rowCh       chan *types.WorksheetSheetDataRow
+	resultCh    chan error
+	row         *Row
+	prevRowNum  int
+	lastCellRef *CellRef
+	err         error
 }
 
 type RowWriter struct {
 	ws         *Worksheet
 	rowCh      chan types.Element
 	resultCh   chan error
-	lastRowNum int
+	prevRowNum int
 	cellRange  *CellRange
+	err        error
 }
 
 func (ws *Worksheet) newRow(rowNum int) *Row {
@@ -37,7 +44,22 @@ func (ws *Worksheet) NewRowReader() *RowReader {
 		return nil
 	}
 
-	return &RowReader{ws: ws}
+	var lastCellRef *CellRef
+	if cellRange := ws.cellRange; cellRange != nil {
+		if cellRef := cellRange.last; cellRef != nil {
+			lastCellRef = NewCellRef(cellRef.rowNum, cellRef.colNum, false, false)
+		}
+	}
+
+	rr := &RowReader{
+		ws:          ws,
+		rowCh:       make(chan *types.WorksheetSheetDataRow),
+		resultCh:    make(chan error),
+		lastCellRef: lastCellRef,
+	}
+
+	go rr.read()
+	return rr
 }
 
 func (ws *Worksheet) NewRowWriter() *RowWriter {
@@ -110,31 +132,68 @@ func (row *Row) newCell(rowNum, colNum int) *Cell {
 	return cell
 }
 
-func (rr *RowReader) Read() <-chan *Row {
-	ch := make(chan *Row)
-	go rr.read(ch)
-	return ch
+func (rr *RowReader) ReadRow() (*Row, error) {
+	if rr == nil || rr.ws == nil {
+		return nil, fmt.Errorf("malformed row reader")
+	}
+
+	if rr.err != nil {
+		return nil, rr.err
+	}
+
+	if rr.row == nil {
+		select {
+		case xo := <-rr.rowCh:
+			rr.row = &Row{sst: rr.ws.wb.getSst(), xo: xo}
+			rr.row.buildCells(rr.lastCellRef.ColNum())
+		case err := <-rr.resultCh:
+			if err != nil {
+				rr.err = err
+				return nil, err
+			}
+		}
+	}
+
+	rowNum := rr.prevRowNum + 1
+	if row := rr.row; row != nil {
+		rr.prevRowNum = rowNum
+		if rowNum < row.Number() {
+			return rr.ws.newRow(rowNum), nil
+		}
+
+		rr.row = nil
+		return row, nil
+	}
+
+	if rowNum < rr.lastCellRef.RowNum() {
+		rr.prevRowNum = rowNum
+		return rr.ws.newRow(rowNum), nil
+	}
+
+	return nil, io.EOF
 }
 
-func (rr *RowReader) Error() error {
-	if rr == nil {
+func (rr *RowReader) Close() error {
+	if rr == nil || rr.ws == nil {
 		return nil
 	}
 
-	return rr.err
+	for {
+		select {
+		case <-rr.rowCh:
+			continue
+		case <-rr.resultCh:
+			return nil
+		}
+	}
 }
 
-func (rr *RowReader) read(ch chan<- *Row) {
-	defer close(ch)
-
-	if rr == nil || rr.ws == nil || rr.ws.pf == nil {
-		rr.err = fmt.Errorf("malformed row reader")
-		return
-	}
+func (rr *RowReader) read() {
+	defer close(rr.resultCh)
 
 	rc, err := rr.ws.pf.open()
 	if err != nil {
-		rr.err = err
+		rr.resultCh <- err
 		return
 	}
 
@@ -144,38 +203,10 @@ func (rr *RowReader) read(ch chan<- *Row) {
 
 	defer rc.Close()
 
-	var lastColNum int
-	if cellRange := rr.ws.cellRange; cellRange != nil {
-		lastColNum = cellRange.last.ColNum()
-	}
-
-	xr := xml.NewReader(rc)
-	lastRowNum := 0
-	for rowXO := range xr.ReadRows() {
-		row := &Row{sst: rr.ws.wb.getSst(), xo: rowXO}
-		row.buildCells(lastColNum)
-		rowNum := row.Number()
-		for n := lastRowNum + 1; n < rowNum; n++ {
-			ch <- rr.ws.newRow(n)
-		}
-
-		ch <- row
-		if rowNum > lastRowNum {
-			lastRowNum = rowNum
-		}
-	}
-
-	if err := xr.Error(); err != nil {
-		rr.err = err
-		return
-	}
-
-	if rr.ws.cellRange != nil && rr.ws.cellRange.last != nil {
-		rowNum := rr.ws.cellRange.last.rowNum
-		for n := lastRowNum + 1; n < rowNum; n++ {
-			ch <- rr.ws.newRow(n)
-		}
-	}
+	xo := &types.Worksheet{}
+	xo.NewSheetData().SetRowReadCh(rr.rowCh)
+	names := []string{types.WorksheetSheetDataTagName, types.WorksheetSheetDataRowTagName}
+	rr.resultCh <- xml.NewReader(rc).ReadAsync(xo, names)
 }
 
 func (rw *RowWriter) NewRow() *Row {
@@ -183,7 +214,7 @@ func (rw *RowWriter) NewRow() *Row {
 		return nil
 	}
 
-	return rw.ws.newRow(rw.lastRowNum + 1)
+	return rw.ws.newRow(rw.prevRowNum + 1)
 }
 
 func (rw *RowWriter) WriteRow(row *Row) error {
@@ -191,12 +222,16 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 		return fmt.Errorf("malformed row writer")
 	}
 
+	if rw.err != nil {
+		return rw.err
+	}
+
 	if row == nil || row.xo == nil {
 		return fmt.Errorf("malformed row")
 	}
 
-	rowNum := rw.lastRowNum + 1
-	rw.lastRowNum = rowNum
+	rowNum := rw.prevRowNum + 1
+	rw.prevRowNum = rowNum
 
 	var colStart, colEnd int
 	var cs []*types.WorksheetSheetDataRowC
@@ -238,6 +273,7 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 	case rw.rowCh <- row.xo:
 		return nil
 	case err := <-rw.resultCh:
+		rw.err = err
 		return err
 	}
 }
@@ -252,6 +288,8 @@ func (rw *RowWriter) Close() error {
 }
 
 func (rw *RowWriter) write() {
+	defer close(rw.resultCh)
+
 	pf := rw.ws.pf
 	rc, err := pf.open()
 	if err != nil {
@@ -267,8 +305,8 @@ func (rw *RowWriter) write() {
 	}
 
 	sheetData := rw.ws.xo.SheetData()
-	sheetData.SetRowCh(rw.rowCh)
-	defer sheetData.SetRowCh(nil)
+	sheetData.SetRowWriteCh(rw.rowCh)
+	defer sheetData.SetRowWriteCh(nil)
 
 	if rc == nil {
 		if err := xml.NewWriter(f).Write(rw.ws.xo); err != nil {

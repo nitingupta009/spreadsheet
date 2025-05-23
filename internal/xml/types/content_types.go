@@ -54,13 +54,8 @@ func (xo *ContentTypes) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *ContentTypes) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *ContentTypes) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *ContentTypes) GetAttribute(name xml.Name) string {
@@ -122,7 +117,7 @@ func (xo *ContentTypes) HasChildren() bool {
 }
 
 func (xo *ContentTypes) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName}
+	name0 := ContentTypesDefaultTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -131,7 +126,7 @@ func (xo *ContentTypes) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName}
+	name1 := ContentTypesOverrideTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -146,19 +141,38 @@ func (xo *ContentTypes) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *ContentTypes) NewChild(name xml.Name) Element {
+func (xo *ContentTypes) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: ContentTypesDefaultTagName}:
+	case ContentTypesDefaultTagName:
+		if len(xo.defaults) > 0 {
+			return xo.defaults[0]
+		}
+	case ContentTypesOverrideTagName:
+		if len(xo.overrides) > 0 {
+			return xo.overrides[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *ContentTypes) NewChild(name string) Element {
+	switch name {
+	case ContentTypesDefaultTagName:
 		cxo := &ContentTypesDefault{}
 		xo.defaults = append(xo.defaults, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: ContentTypesOverrideTagName}:
+	case ContentTypesOverrideTagName:
 		cxo := &ContentTypesOverride{}
 		xo.overrides = append(xo.overrides, cxo)
 		return cxo
-	default:
-		return nil
 	}
+
+	return nil
+}
+
+func (xo *ContentTypes) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *ContentTypes) Defaults() []*ContentTypesDefault {
@@ -209,13 +223,8 @@ func (xo *ContentTypesDefault) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *ContentTypesDefault) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *ContentTypesDefault) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *ContentTypesDefault) GetAttribute(name xml.Name) string {
@@ -310,8 +319,16 @@ func (xo *ContentTypesDefault) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *ContentTypesDefault) NewChild(name xml.Name) Element {
+func (xo *ContentTypesDefault) Child(name string) Element {
 	return nil
+}
+
+func (xo *ContentTypesDefault) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *ContentTypesDefault) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *ContentTypesOverride) Name() string {
@@ -326,13 +343,8 @@ func (xo *ContentTypesOverride) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *ContentTypesOverride) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *ContentTypesOverride) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *ContentTypesOverride) GetAttribute(name xml.Name) string {
@@ -427,6 +439,14 @@ func (xo *ContentTypesOverride) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *ContentTypesOverride) NewChild(name xml.Name) Element {
+func (xo *ContentTypesOverride) Child(name string) Element {
 	return nil
+}
+
+func (xo *ContentTypesOverride) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *ContentTypesOverride) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }

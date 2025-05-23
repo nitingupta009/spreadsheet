@@ -2,6 +2,7 @@ package spreadsheet
 
 import (
 	"fmt"
+	"io"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -144,8 +145,20 @@ func (wb *Workbook) rebuildSharedParts() error {
 			spans = fmt.Sprintf("%d:%d", ws.cellRange.first.colNum, ws.cellRange.last.colNum)
 		}
 
+		rr := ws.NewRowReader()
+		defer rr.Close()
+
 		rw := ws.NewRowWriter()
-		for row := range ws.NewRowReader().Read() {
+		for {
+			row, err := rr.ReadRow()
+			if err == io.EOF {
+				break
+			}
+
+			if err != nil {
+				return err
+			}
+
 			if spans != "" {
 				row.xo.SetSpans(spans)
 			}

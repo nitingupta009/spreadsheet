@@ -1,6 +1,7 @@
 package spreadsheet
 
 import (
+	"io"
 	"os"
 	"testing"
 
@@ -61,10 +62,8 @@ func TestSpreadsheetNew(t *testing.T) {
 	assert.NotNil(t, ws)
 
 	rr := ws.NewRowReader()
-	rCh := rr.Read()
-	row1, ok := <-rCh
-	assert.Nil(t, rr.Error())
-	assert.True(t, ok)
+	row1, err = rr.ReadRow()
+	assert.Nil(t, err)
 	assert.NotNil(t, row1)
 	assert.Equal(t, 1, row1.Number())
 
@@ -82,9 +81,8 @@ func TestSpreadsheetNew(t *testing.T) {
 	assert.Equal(t, " - test", rtrs[1].Text())
 	assert.False(t, rtrs[1].Bold())
 
-	row2, ok = <-rCh
-	assert.Nil(t, rr.Error())
-	assert.True(t, ok)
+	row2, err = rr.ReadRow()
+	assert.Nil(t, err)
 	assert.NotNil(t, row2)
 	assert.Equal(t, 2, row2.Number())
 
@@ -95,9 +93,7 @@ func TestSpreadsheetNew(t *testing.T) {
 	assert.Equal(t, "B2", cells2[1].Ref().String())
 	assert.Equal(t, "20.5", cells2[1].String())
 
-	_, ok = <-rCh
-	assert.Nil(t, rr.Error())
-	assert.False(t, ok)
-
+	_, err = rr.ReadRow()
+	assert.Equal(t, io.EOF, err)
 	assert.Nil(t, spr.Close())
 }

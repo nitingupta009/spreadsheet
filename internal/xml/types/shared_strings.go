@@ -50,13 +50,8 @@ func (xo *Sst) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *Sst) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *Sst) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *Sst) GetAttribute(name xml.Name) string {
@@ -148,7 +143,7 @@ func (xo *Sst) HasChildren() bool {
 }
 
 func (xo *Sst) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: SstSiTagName}
+	name0 := SstSiTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -157,7 +152,7 @@ func (xo *Sst) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: ExtLstTagName}
+	name1 := ExtLstTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -172,19 +167,35 @@ func (xo *Sst) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *Sst) NewChild(name xml.Name) Element {
+func (xo *Sst) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: SstSiTagName}:
+	case SstSiTagName:
+		if len(xo.sis) > 0 {
+			return xo.sis[0]
+		}
+	case ExtLstTagName:
+		return xo.extLst
+	}
+
+	return nil
+}
+
+func (xo *Sst) NewChild(name string) Element {
+	switch name {
+	case SstSiTagName:
 		cxo := &SstSi{}
 		xo.sis = append(xo.sis, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: ExtLstTagName}:
-		cxo := &ExtLst{}
-		xo.extLst = cxo
-		return cxo
-	default:
-		return nil
+	case ExtLstTagName:
+		xo.extLst = &ExtLst{}
+		return xo.extLst
 	}
+
+	return nil
+}
+
+func (xo *Sst) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *Sst) Sis() []*SstSi {
@@ -250,13 +261,8 @@ func (xo *SstSi) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *SstSi) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *SstSi) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *SstSi) GetAttribute(name xml.Name) string {
@@ -318,7 +324,7 @@ func (xo *SstSi) HasChildren() bool {
 }
 
 func (xo *SstSi) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}
+	name0 := PlainTextTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -327,7 +333,7 @@ func (xo *SstSi) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}
+	name1 := RichTextRunTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -336,7 +342,7 @@ func (xo *SstSi) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: RPhTagName}
+	name2 := RPhTagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -345,7 +351,7 @@ func (xo *SstSi) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name3 := xml.Name{Space: xo.nameSpace, Local: PhoneticPrTagName}
+	name3 := PhoneticPrTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
@@ -362,27 +368,48 @@ func (xo *SstSi) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *SstSi) NewChild(name xml.Name) Element {
+func (xo *SstSi) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: PlainTextTagName}:
-		cxo := &PlainText{}
-		xo.plainText = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RichTextRunTagName}:
+	case PlainTextTagName:
+		return xo.plainText
+	case RichTextRunTagName:
+		if len(xo.richTextRuns) > 0 {
+			return xo.richTextRuns[0]
+		}
+	case RPhTagName:
+		if len(xo.rPhs) > 0 {
+			return xo.rPhs[0]
+		}
+	case PhoneticPrTagName:
+		return xo.phoneticPr
+	}
+
+	return nil
+}
+
+func (xo *SstSi) NewChild(name string) Element {
+	switch name {
+	case PlainTextTagName:
+		xo.plainText = &PlainText{}
+		return xo.plainText
+	case RichTextRunTagName:
 		cxo := &RichTextRun{}
 		xo.richTextRuns = append(xo.richTextRuns, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: RPhTagName}:
+	case RPhTagName:
 		cxo := &RPh{}
 		xo.rPhs = append(xo.rPhs, cxo)
 		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: PhoneticPrTagName}:
-		cxo := &PhoneticPr{}
-		xo.phoneticPr = cxo
-		return cxo
-	default:
-		return nil
+	case PhoneticPrTagName:
+		xo.phoneticPr = &PhoneticPr{}
+		return xo.phoneticPr
 	}
+
+	return nil
+}
+
+func (xo *SstSi) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *SstSi) PlainText() *PlainText {

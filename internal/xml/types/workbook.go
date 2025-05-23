@@ -86,13 +86,8 @@ func (xo *Workbook) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *Workbook) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *Workbook) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *Workbook) GetAttribute(name xml.Name) string {
@@ -154,7 +149,7 @@ func (xo *Workbook) HasChildren() bool {
 }
 
 func (xo *Workbook) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}
+	name0 := WorkbookSheetsTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -163,7 +158,7 @@ func (xo *Workbook) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}
+	name1 := WorkbookDefinedNamesTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -178,19 +173,32 @@ func (xo *Workbook) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *Workbook) NewChild(name xml.Name) Element {
+func (xo *Workbook) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsTagName}:
-		cxo := &WorkbookSheets{}
-		xo.sheets = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesTagName}:
-		cxo := &WorkbookDefinedNames{}
-		xo.definedNames = cxo
-		return cxo
-	default:
-		return nil
+	case WorkbookSheetsTagName:
+		return xo.sheets
+	case WorkbookDefinedNamesTagName:
+		return xo.definedNames
 	}
+
+	return nil
+}
+
+func (xo *Workbook) NewChild(name string) Element {
+	switch name {
+	case WorkbookSheetsTagName:
+		xo.sheets = &WorkbookSheets{}
+		return xo.sheets
+	case WorkbookDefinedNamesTagName:
+		xo.definedNames = &WorkbookDefinedNames{}
+		return xo.definedNames
+	}
+
+	return nil
+}
+
+func (xo *Workbook) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *Workbook) Sheets() *WorkbookSheets {
@@ -240,13 +248,8 @@ func (xo *WorkbookSheets) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *WorkbookSheets) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorkbookSheets) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorkbookSheets) GetAttribute(name xml.Name) string {
@@ -308,7 +311,7 @@ func (xo *WorkbookSheets) HasChildren() bool {
 }
 
 func (xo *WorkbookSheets) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}
+	name0 := WorkbookSheetsSheetTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -322,15 +325,30 @@ func (xo *WorkbookSheets) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorkbookSheets) NewChild(name xml.Name) Element {
+func (xo *WorkbookSheets) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookSheetsSheetTagName}:
+	case WorkbookSheetsSheetTagName:
+		if len(xo.sheets) > 0 {
+			return xo.sheets[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *WorkbookSheets) NewChild(name string) Element {
+	switch name {
+	case WorkbookSheetsSheetTagName:
 		cxo := &WorkbookSheetsSheet{}
 		xo.sheets = append(xo.sheets, cxo)
 		return cxo
-	default:
-		return nil
 	}
+
+	return nil
+}
+
+func (xo *WorkbookSheets) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorkbookSheets) Sheets() []*WorkbookSheetsSheet {
@@ -363,13 +381,8 @@ func (xo *WorkbookSheetsSheet) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorkbookSheetsSheet) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorkbookSheetsSheet) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorkbookSheetsSheet) GetAttribute(name xml.Name) string {
@@ -494,8 +507,16 @@ func (xo *WorkbookSheetsSheet) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *WorkbookSheetsSheet) NewChild(name xml.Name) Element {
+func (xo *WorkbookSheetsSheet) Child(name string) Element {
 	return nil
+}
+
+func (xo *WorkbookSheetsSheet) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorkbookSheetsSheet) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorkbookDefinedNames) Name() string {
@@ -517,13 +538,8 @@ func (xo *WorkbookDefinedNames) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *WorkbookDefinedNames) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorkbookDefinedNames) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorkbookDefinedNames) GetAttribute(name xml.Name) string {
@@ -585,7 +601,7 @@ func (xo *WorkbookDefinedNames) HasChildren() bool {
 }
 
 func (xo *WorkbookDefinedNames) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}
+	name0 := WorkbookDefinedNamesDefinedNameTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -599,15 +615,30 @@ func (xo *WorkbookDefinedNames) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *WorkbookDefinedNames) NewChild(name xml.Name) Element {
+func (xo *WorkbookDefinedNames) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: WorkbookDefinedNamesDefinedNameTagName}:
+	case WorkbookDefinedNamesDefinedNameTagName:
+		if len(xo.definedNames) > 0 {
+			return xo.definedNames[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *WorkbookDefinedNames) NewChild(name string) Element {
+	switch name {
+	case WorkbookDefinedNamesDefinedNameTagName:
 		cxo := &WorkbookDefinedNamesDefinedName{}
 		xo.definedNames = append(xo.definedNames, cxo)
 		return cxo
-	default:
-		return nil
 	}
+
+	return nil
+}
+
+func (xo *WorkbookDefinedNames) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *WorkbookDefinedNames) DefinedNames() []*WorkbookDefinedNamesDefinedName {
@@ -640,13 +671,8 @@ func (xo *WorkbookDefinedNamesDefinedName) SetNameSpace(nameSpace string, recurs
 	xo.nameSpace = nameSpace
 }
 
-func (xo *WorkbookDefinedNamesDefinedName) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *WorkbookDefinedNamesDefinedName) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) GetAttribute(name xml.Name) string {
@@ -936,6 +962,14 @@ func (xo *WorkbookDefinedNamesDefinedName) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *WorkbookDefinedNamesDefinedName) NewChild(name xml.Name) Element {
+func (xo *WorkbookDefinedNamesDefinedName) Child(name string) Element {
 	return nil
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *WorkbookDefinedNamesDefinedName) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }

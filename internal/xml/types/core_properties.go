@@ -222,13 +222,8 @@ func (xo *CoreProperties) SetNameSpace(nameSpace string, recursive bool) {
 	}
 }
 
-func (xo *CoreProperties) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CoreProperties) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CoreProperties) GetAttribute(name xml.Name) string {
@@ -290,7 +285,7 @@ func (xo *CoreProperties) HasChildren() bool {
 }
 
 func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
-	name0 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesCreatorTagName}
+	name0 := CorePropertiesCreatorTagName
 	ch0 := make(chan Element)
 	go func() {
 		defer close(ch0)
@@ -299,7 +294,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesCreatedTagName}
+	name1 := CorePropertiesCreatedTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -308,7 +303,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesContentTypeTagName}
+	name2 := CorePropertiesContentTypeTagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -317,7 +312,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name3 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesTitleTagName}
+	name3 := CorePropertiesTitleTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
@@ -326,7 +321,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name4 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesSubjectTagName}
+	name4 := CorePropertiesSubjectTagName
 	ch4 := make(chan Element)
 	go func() {
 		defer close(ch4)
@@ -335,7 +330,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name5 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesDescriptionTagName}
+	name5 := CorePropertiesDescriptionTagName
 	ch5 := make(chan Element)
 	go func() {
 		defer close(ch5)
@@ -344,7 +339,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name6 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesIdentifierTagName}
+	name6 := CorePropertiesIdentifierTagName
 	ch6 := make(chan Element)
 	go func() {
 		defer close(ch6)
@@ -353,7 +348,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name7 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesLanguageTagName}
+	name7 := CorePropertiesLanguageTagName
 	ch7 := make(chan Element)
 	go func() {
 		defer close(ch7)
@@ -362,7 +357,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name8 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesVersionTagName}
+	name8 := CorePropertiesVersionTagName
 	ch8 := make(chan Element)
 	go func() {
 		defer close(ch8)
@@ -371,7 +366,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name9 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesRevisionTagName}
+	name9 := CorePropertiesRevisionTagName
 	ch9 := make(chan Element)
 	go func() {
 		defer close(ch9)
@@ -380,7 +375,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name10 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesLastModifiedByTagName}
+	name10 := CorePropertiesLastModifiedByTagName
 	ch10 := make(chan Element)
 	go func() {
 		defer close(ch10)
@@ -389,7 +384,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name11 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesModifiedTagName}
+	name11 := CorePropertiesModifiedTagName
 	ch11 := make(chan Element)
 	go func() {
 		defer close(ch11)
@@ -398,7 +393,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name12 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesContentStatusTagName}
+	name12 := CorePropertiesContentStatusTagName
 	ch12 := make(chan Element)
 	go func() {
 		defer close(ch12)
@@ -407,7 +402,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name13 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesCategoryTagName}
+	name13 := CorePropertiesCategoryTagName
 	ch13 := make(chan Element)
 	go func() {
 		defer close(ch13)
@@ -416,7 +411,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name14 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesKeywordsTagName}
+	name14 := CorePropertiesKeywordsTagName
 	ch14 := make(chan Element)
 	go func() {
 		defer close(ch14)
@@ -425,7 +420,7 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name15 := xml.Name{Space: xo.nameSpace, Local: CorePropertiesLastPrintedTagName}
+	name15 := CorePropertiesLastPrintedTagName
 	ch15 := make(chan Element)
 	go func() {
 		defer close(ch15)
@@ -454,75 +449,102 @@ func (xo *CoreProperties) ReadNamedChildren() []*NamedChannel {
 	}
 }
 
-func (xo *CoreProperties) NewChild(name xml.Name) Element {
+func (xo *CoreProperties) Child(name string) Element {
 	switch name {
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesCreatorTagName}:
-		cxo := &CorePropertiesCreator{}
-		xo.creator = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesCreatedTagName}:
-		cxo := &CorePropertiesCreated{}
-		xo.created = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesContentTypeTagName}:
-		cxo := &CorePropertiesContentType{}
-		xo.contentType = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesTitleTagName}:
-		cxo := &CorePropertiesTitle{}
-		xo.title = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesSubjectTagName}:
-		cxo := &CorePropertiesSubject{}
-		xo.subject = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesDescriptionTagName}:
-		cxo := &CorePropertiesDescription{}
-		xo.description = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesIdentifierTagName}:
-		cxo := &CorePropertiesIdentifier{}
-		xo.identifier = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesLanguageTagName}:
-		cxo := &CorePropertiesLanguage{}
-		xo.language = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesVersionTagName}:
-		cxo := &CorePropertiesVersion{}
-		xo.version = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesRevisionTagName}:
-		cxo := &CorePropertiesRevision{}
-		xo.revision = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesLastModifiedByTagName}:
-		cxo := &CorePropertiesLastModifiedBy{}
-		xo.lastModifiedBy = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesModifiedTagName}:
-		cxo := &CorePropertiesModified{}
-		xo.modified = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesContentStatusTagName}:
-		cxo := &CorePropertiesContentStatus{}
-		xo.contentStatus = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesCategoryTagName}:
-		cxo := &CorePropertiesCategory{}
-		xo.category = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesKeywordsTagName}:
-		cxo := &CorePropertiesKeywords{}
-		xo.keywords = cxo
-		return cxo
-	case xml.Name{Space: xo.nameSpace, Local: CorePropertiesLastPrintedTagName}:
-		cxo := &CorePropertiesLastPrinted{}
-		xo.lastPrinted = cxo
-		return cxo
-	default:
-		return nil
+	case CorePropertiesCreatorTagName:
+		return xo.creator
+	case CorePropertiesCreatedTagName:
+		return xo.created
+	case CorePropertiesContentTypeTagName:
+		return xo.contentType
+	case CorePropertiesTitleTagName:
+		return xo.title
+	case CorePropertiesSubjectTagName:
+		return xo.subject
+	case CorePropertiesDescriptionTagName:
+		return xo.description
+	case CorePropertiesIdentifierTagName:
+		return xo.identifier
+	case CorePropertiesLanguageTagName:
+		return xo.language
+	case CorePropertiesVersionTagName:
+		return xo.version
+	case CorePropertiesRevisionTagName:
+		return xo.revision
+	case CorePropertiesLastModifiedByTagName:
+		return xo.lastModifiedBy
+	case CorePropertiesModifiedTagName:
+		return xo.modified
+	case CorePropertiesContentStatusTagName:
+		return xo.contentStatus
+	case CorePropertiesCategoryTagName:
+		return xo.category
+	case CorePropertiesKeywordsTagName:
+		return xo.keywords
+	case CorePropertiesLastPrintedTagName:
+		return xo.lastPrinted
 	}
+
+	return nil
+}
+
+func (xo *CoreProperties) NewChild(name string) Element {
+	switch name {
+	case CorePropertiesCreatorTagName:
+		xo.creator = &CorePropertiesCreator{}
+		return xo.creator
+	case CorePropertiesCreatedTagName:
+		xo.created = &CorePropertiesCreated{}
+		return xo.created
+	case CorePropertiesContentTypeTagName:
+		xo.contentType = &CorePropertiesContentType{}
+		return xo.contentType
+	case CorePropertiesTitleTagName:
+		xo.title = &CorePropertiesTitle{}
+		return xo.title
+	case CorePropertiesSubjectTagName:
+		xo.subject = &CorePropertiesSubject{}
+		return xo.subject
+	case CorePropertiesDescriptionTagName:
+		xo.description = &CorePropertiesDescription{}
+		return xo.description
+	case CorePropertiesIdentifierTagName:
+		xo.identifier = &CorePropertiesIdentifier{}
+		return xo.identifier
+	case CorePropertiesLanguageTagName:
+		xo.language = &CorePropertiesLanguage{}
+		return xo.language
+	case CorePropertiesVersionTagName:
+		xo.version = &CorePropertiesVersion{}
+		return xo.version
+	case CorePropertiesRevisionTagName:
+		xo.revision = &CorePropertiesRevision{}
+		return xo.revision
+	case CorePropertiesLastModifiedByTagName:
+		xo.lastModifiedBy = &CorePropertiesLastModifiedBy{}
+		return xo.lastModifiedBy
+	case CorePropertiesModifiedTagName:
+		xo.modified = &CorePropertiesModified{}
+		return xo.modified
+	case CorePropertiesContentStatusTagName:
+		xo.contentStatus = &CorePropertiesContentStatus{}
+		return xo.contentStatus
+	case CorePropertiesCategoryTagName:
+		xo.category = &CorePropertiesCategory{}
+		return xo.category
+	case CorePropertiesKeywordsTagName:
+		xo.keywords = &CorePropertiesKeywords{}
+		return xo.keywords
+	case CorePropertiesLastPrintedTagName:
+		xo.lastPrinted = &CorePropertiesLastPrinted{}
+		return xo.lastPrinted
+	}
+
+	return nil
+}
+
+func (xo *CoreProperties) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CoreProperties) Creator() *CorePropertiesCreator {
@@ -761,13 +783,8 @@ func (xo *CorePropertiesCreator) SetNameSpace(nameSpace string, recursive bool) 
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesCreator) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesCreator) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesCreator) GetAttribute(name xml.Name) string {
@@ -833,8 +850,16 @@ func (xo *CorePropertiesCreator) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesCreator) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesCreator) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesCreator) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesCreator) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesCreated) Name() string {
@@ -849,13 +874,8 @@ func (xo *CorePropertiesCreated) SetNameSpace(nameSpace string, recursive bool) 
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesCreated) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesCreated) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesCreated) GetAttribute(name xml.Name) string {
@@ -936,8 +956,16 @@ func (xo *CorePropertiesCreated) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesCreated) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesCreated) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesCreated) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesCreated) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesContentType) Name() string {
@@ -952,13 +980,8 @@ func (xo *CorePropertiesContentType) SetNameSpace(nameSpace string, recursive bo
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesContentType) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesContentType) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesContentType) GetAttribute(name xml.Name) string {
@@ -1024,8 +1047,16 @@ func (xo *CorePropertiesContentType) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesContentType) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesContentType) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesContentType) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesContentType) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesTitle) Name() string {
@@ -1040,13 +1071,8 @@ func (xo *CorePropertiesTitle) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesTitle) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesTitle) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesTitle) GetAttribute(name xml.Name) string {
@@ -1112,8 +1138,16 @@ func (xo *CorePropertiesTitle) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesTitle) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesTitle) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesTitle) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesTitle) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesSubject) Name() string {
@@ -1128,13 +1162,8 @@ func (xo *CorePropertiesSubject) SetNameSpace(nameSpace string, recursive bool) 
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesSubject) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesSubject) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesSubject) GetAttribute(name xml.Name) string {
@@ -1200,8 +1229,16 @@ func (xo *CorePropertiesSubject) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesSubject) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesSubject) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesSubject) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesSubject) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesDescription) Name() string {
@@ -1216,13 +1253,8 @@ func (xo *CorePropertiesDescription) SetNameSpace(nameSpace string, recursive bo
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesDescription) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesDescription) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesDescription) GetAttribute(name xml.Name) string {
@@ -1288,8 +1320,16 @@ func (xo *CorePropertiesDescription) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesDescription) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesDescription) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesDescription) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesDescription) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesIdentifier) Name() string {
@@ -1304,13 +1344,8 @@ func (xo *CorePropertiesIdentifier) SetNameSpace(nameSpace string, recursive boo
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesIdentifier) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesIdentifier) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesIdentifier) GetAttribute(name xml.Name) string {
@@ -1376,8 +1411,16 @@ func (xo *CorePropertiesIdentifier) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesIdentifier) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesIdentifier) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesIdentifier) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesIdentifier) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesLanguage) Name() string {
@@ -1392,13 +1435,8 @@ func (xo *CorePropertiesLanguage) SetNameSpace(nameSpace string, recursive bool)
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesLanguage) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesLanguage) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesLanguage) GetAttribute(name xml.Name) string {
@@ -1464,8 +1502,16 @@ func (xo *CorePropertiesLanguage) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesLanguage) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesLanguage) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesLanguage) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesLanguage) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesVersion) Name() string {
@@ -1480,13 +1526,8 @@ func (xo *CorePropertiesVersion) SetNameSpace(nameSpace string, recursive bool) 
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesVersion) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesVersion) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesVersion) GetAttribute(name xml.Name) string {
@@ -1552,8 +1593,16 @@ func (xo *CorePropertiesVersion) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesVersion) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesVersion) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesVersion) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesVersion) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesRevision) Name() string {
@@ -1568,13 +1617,8 @@ func (xo *CorePropertiesRevision) SetNameSpace(nameSpace string, recursive bool)
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesRevision) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesRevision) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesRevision) GetAttribute(name xml.Name) string {
@@ -1640,8 +1684,16 @@ func (xo *CorePropertiesRevision) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesRevision) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesRevision) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesRevision) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesRevision) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesLastModifiedBy) Name() string {
@@ -1656,13 +1708,8 @@ func (xo *CorePropertiesLastModifiedBy) SetNameSpace(nameSpace string, recursive
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesLastModifiedBy) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesLastModifiedBy) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesLastModifiedBy) GetAttribute(name xml.Name) string {
@@ -1728,8 +1775,16 @@ func (xo *CorePropertiesLastModifiedBy) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesLastModifiedBy) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesLastModifiedBy) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesLastModifiedBy) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesLastModifiedBy) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesModified) Name() string {
@@ -1744,13 +1799,8 @@ func (xo *CorePropertiesModified) SetNameSpace(nameSpace string, recursive bool)
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesModified) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesModified) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesModified) GetAttribute(name xml.Name) string {
@@ -1831,8 +1881,16 @@ func (xo *CorePropertiesModified) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesModified) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesModified) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesModified) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesModified) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesContentStatus) Name() string {
@@ -1847,13 +1905,8 @@ func (xo *CorePropertiesContentStatus) SetNameSpace(nameSpace string, recursive 
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesContentStatus) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesContentStatus) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesContentStatus) GetAttribute(name xml.Name) string {
@@ -1919,8 +1972,16 @@ func (xo *CorePropertiesContentStatus) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesContentStatus) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesContentStatus) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesContentStatus) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesContentStatus) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesCategory) Name() string {
@@ -1935,13 +1996,8 @@ func (xo *CorePropertiesCategory) SetNameSpace(nameSpace string, recursive bool)
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesCategory) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesCategory) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesCategory) GetAttribute(name xml.Name) string {
@@ -2007,8 +2063,16 @@ func (xo *CorePropertiesCategory) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesCategory) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesCategory) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesCategory) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesCategory) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesKeywords) Name() string {
@@ -2023,13 +2087,8 @@ func (xo *CorePropertiesKeywords) SetNameSpace(nameSpace string, recursive bool)
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesKeywords) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesKeywords) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesKeywords) GetAttribute(name xml.Name) string {
@@ -2095,8 +2154,16 @@ func (xo *CorePropertiesKeywords) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesKeywords) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesKeywords) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesKeywords) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesKeywords) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }
 
 func (xo *CorePropertiesLastPrinted) Name() string {
@@ -2111,13 +2178,8 @@ func (xo *CorePropertiesLastPrinted) SetNameSpace(nameSpace string, recursive bo
 	xo.nameSpace = nameSpace
 }
 
-func (xo *CorePropertiesLastPrinted) Attributes() []xml.Attr {
-	attrs := make([]xml.Attr, len(xo.attrs))
-	for i, attr := range xo.attrs {
-		attrs[i] = *attr
-	}
-
-	return attrs
+func (xo *CorePropertiesLastPrinted) Attributes() []*xml.Attr {
+	return xo.attrs
 }
 
 func (xo *CorePropertiesLastPrinted) GetAttribute(name xml.Name) string {
@@ -2183,6 +2245,14 @@ func (xo *CorePropertiesLastPrinted) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *CorePropertiesLastPrinted) NewChild(name xml.Name) Element {
+func (xo *CorePropertiesLastPrinted) Child(name string) Element {
 	return nil
+}
+
+func (xo *CorePropertiesLastPrinted) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *CorePropertiesLastPrinted) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
 }

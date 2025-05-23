@@ -30,7 +30,7 @@ func NewDecoder(r io.Reader) *xml.Decoder {
 	return dec
 }
 
-func HasNSAttr(attrs []xml.Attr) bool {
+func HasNSAttr(attrs []*xml.Attr) bool {
 	for _, attr := range attrs {
 		if (attr.Name.Space == "" && attr.Name.Local == types.XMLNSAttrName) || attr.Name.Space == types.XMLNSAttrName {
 			return true
@@ -40,12 +40,12 @@ func HasNSAttr(attrs []xml.Attr) bool {
 	return false
 }
 
-func (nsGroups *NameSpaceGroups) Push(attrs []xml.Attr) {
+func (nsGroups *NameSpaceGroups) Push(attrs []*xml.Attr) {
 	nsGroup := &NameSpaceGroup{nsPrefixMap: map[string]string{}}
 	if idx := len(nsGroups.groups) - 1; idx >= 0 {
-		lastGroup := nsGroups.groups[idx]
-		nsGroup.defaultNS = lastGroup.defaultNS
-		for k, v := range lastGroup.nsPrefixMap {
+		prevGroup := nsGroups.groups[idx]
+		nsGroup.defaultNS = prevGroup.defaultNS
+		for k, v := range prevGroup.nsPrefixMap {
 			nsGroup.nsPrefixMap[k] = v
 		}
 	}
@@ -67,7 +67,7 @@ func (nsGroups *NameSpaceGroups) Pop() {
 	}
 }
 
-func (nsGroups *NameSpaceGroups) EncodeAttributes(attrs []xml.Attr) (string, error) {
+func (nsGroups *NameSpaceGroups) EncodeAttributes(attrs []*xml.Attr) (string, error) {
 	buf := &bytes.Buffer{}
 	for _, attr := range attrs {
 		prefixedName, err := nsGroups.EncodeName(attr.Name)

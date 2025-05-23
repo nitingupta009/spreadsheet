@@ -178,17 +178,17 @@ func (rt *RichText) NewPhoneticRun(start, end uint, str string) *PhoneticRun {
 		return nil
 	}
 
-	var lastEnd uint
+	var prevEnd uint
 	if runs := rt.xo.RPhs(); len(runs) > 0 {
 		if eb := runs[len(runs)-1].GetEb(); eb != "" {
 			var value uint
 			if n, err := fmt.Sscanf(eb, "%d", &value); n == 1 && err == nil {
-				lastEnd = value
+				prevEnd = value
 			}
 		}
 	}
 
-	if start < lastEnd {
+	if start < prevEnd {
 		return nil
 	}
 

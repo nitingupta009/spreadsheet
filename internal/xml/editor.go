@@ -40,9 +40,8 @@ func (xe *Editor) Edit(elem types.Element) error {
 		return fmt.Errorf("malformed editor")
 	}
 
-	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	ch := make(chan types.Element)
-	namedChannels := []*types.NamedChannel{&types.NamedChannel{Name: name, Channel: ch}}
+	namedChannels := []*types.NamedChannel{&types.NamedChannel{Name: elem.Name(), Channel: ch}}
 	go func() {
 		ch <- elem
 		close(ch)
@@ -52,12 +51,12 @@ func (xe *Editor) Edit(elem types.Element) error {
 }
 
 func (xe *Editor) edit(namedChannels []*types.NamedChannel) error {
-	nameIndexMap := make(map[xml.Name]int, len(namedChannels))
+	nameIndexMap := make(map[string]int, len(namedChannels))
 	for i, namedCh := range namedChannels {
 		nameIndexMap[namedCh.Name] = i
 	}
 
-	lastIndex := -1
+	prevIndex := -1
 	for {
 		startElem, err := xe.next()
 		if err == io.EOF {
@@ -76,15 +75,15 @@ func (xe *Editor) edit(namedChannels []*types.NamedChannel) error {
 			return err
 		}
 
-		if lastIndex >= 0 && startElem.Name != namedChannels[lastIndex].Name {
-			for elem := range namedChannels[lastIndex].Channel {
+		if prevIndex >= 0 && startElem.Name.Local != namedChannels[prevIndex].Name {
+			for elem := range namedChannels[prevIndex].Channel {
 				if err := xe.addElem(elem); err != nil {
 					return err
 				}
 			}
 		}
 
-		index, ok := nameIndexMap[startElem.Name]
+		index, ok := nameIndexMap[startElem.Name.Local]
 		if !ok {
 			if err := xe.keepElem(startElem); err != nil {
 				return err
@@ -99,7 +98,7 @@ func (xe *Editor) edit(namedChannels []*types.NamedChannel) error {
 				return err
 			}
 
-			lastIndex = index
+			prevIndex = index
 			continue
 		}
 
@@ -242,8 +241,15 @@ func (xe *Editor) addElem(elem types.Element) error {
 }
 
 func (xe *Editor) keepElem(elem *xml.StartElement) error {
-	if HasNSAttr(elem.Attr) {
-		xe.nsGroups.Push(elem.Attr)
+	elemAttr := elem.Attr
+	attrs := make([]*xml.Attr, len(elemAttr))
+	for i, attr := range elemAttr {
+		attrCopy := attr
+		attrs[i] = &attrCopy
+	}
+
+	if HasNSAttr(attrs) {
+		xe.nsGroups.Push(attrs)
 		defer xe.nsGroups.Pop()
 	}
 
@@ -252,7 +258,7 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 		return err
 	}
 
-	attrStr, err := xe.nsGroups.EncodeAttributes(elem.Attr)
+	attrStr, err := xe.nsGroups.EncodeAttributes(attrs)
 	if err != nil {
 		return err
 	}

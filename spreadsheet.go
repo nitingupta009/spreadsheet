@@ -41,7 +41,7 @@ func Open(filePath string) (*Spreadsheet, error) {
 	spr.partFiles = make([]*partFile, len(zr.File))
 	spr.partFileMap = make(map[string]*partFile, len(zr.File))
 	for i, zf := range zr.File {
-		pf := &partFile{zf: zf}
+		pf := &partFile{zf: zf, tmpManager: spr.tmpManager}
 		spr.partFiles[i] = pf
 		spr.partFileMap[zf.Name] = pf
 	}
@@ -189,7 +189,7 @@ func (spr *Spreadsheet) Close() error {
 }
 
 func (spr *Spreadsheet) addPartFile(filePath string, xo types.Element) *partFile {
-	pf := &partFile{xo: xo, status: addedFile, path: filePath}
+	pf := &partFile{xo: xo, status: addedFile, path: filePath, tmpManager: spr.tmpManager}
 	spr.partFiles = append(spr.partFiles, pf)
 	spr.partFileMap[filePath] = pf
 	return pf

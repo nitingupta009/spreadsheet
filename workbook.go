@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -55,24 +54,16 @@ func (spr *Spreadsheet) readWorkbook() error {
 		return fmt.Errorf("'%s' not found", wbPath)
 	}
 
-	rc, err := pf.open()
-	if err != nil {
+	xo := &types.Workbook{}
+	pf.xo = xo
+	pf.path = wbPath
+	if err := pf.read(); err != nil {
 		return err
 	}
 
-	if rc == nil {
-		return fmt.Errorf("missing underlying object for workbook")
-	}
-
-	defer rc.Close()
-
-	wb := &Workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*Worksheet{}}
-	if err := xml.NewReader(rc).Read(wb.xo); err != nil {
-		return err
-	}
-
-	if wb.xo.Sheets() == nil {
-		wb.xo.NewSheets()
+	wb := &Workbook{spr: spr, xo: xo, wsMap: map[string]*Worksheet{}}
+	if xo.Sheets() == nil {
+		xo.NewSheets()
 	}
 
 	rels, err := spr.readRels(wbPath)
@@ -92,8 +83,6 @@ func (spr *Spreadsheet) readWorkbook() error {
 
 	spr.wb = wb
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
-	pf.xo = wb.xo
-	pf.path = wbPath
 	return nil
 }
 

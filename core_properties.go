@@ -5,7 +5,6 @@ import (
 	"os/user"
 	"time"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -67,26 +66,16 @@ func (spr *Spreadsheet) readCoreProperties() error {
 		return fmt.Errorf("'%s' not found", cpPath)
 	}
 
-	rc, err := pf.open()
-	if err != nil {
+	xo := &types.CoreProperties{}
+	pf.xo = xo
+	pf.path = cpPath
+	if err := pf.read(); err != nil {
 		return err
 	}
 
-	if rc == nil {
-		return fmt.Errorf("missing underlying object for coreProperties '%s'", cpPath)
-	}
-
-	defer rc.Close()
-
-	cp := &CoreProperties{xo: &types.CoreProperties{}}
-	if err := xml.NewReader(rc).Read(cp.xo); err != nil {
-		return err
-	}
-
+	cp := &CoreProperties{xo: xo}
 	spr.cp = cp
 	spr.cTypes.setOverride(cpPath, cpContentType, false)
-	pf.xo = cp.xo
-	pf.path = cpPath
 	return nil
 }
 

@@ -22,8 +22,8 @@ func TestManagerUsage(t *testing.T) {
 	assert.FileExists(t, f.Name())
 	assert.Nil(t, f.Close())
 
-	manager.Set("test", f.Name())
-	assert.Equal(t, f.Name(), manager.pathMap["test"])
+	manager.Set(0, f.Name())
+	assert.Equal(t, f.Name(), manager.Get(0))
 	assert.Empty(t, manager.oldPaths)
 
 	f2, err := manager.NewFile()
@@ -31,8 +31,8 @@ func TestManagerUsage(t *testing.T) {
 	assert.FileExists(t, f2.Name())
 	assert.Nil(t, f2.Close())
 
-	manager.Set("test", f2.Name())
-	assert.Equal(t, f2.Name(), manager.pathMap["test"])
+	manager.Set(0, f2.Name())
+	assert.Equal(t, f2.Name(), manager.Get(0))
 	assert.NoFileExists(t, f.Name())
 	assert.Empty(t, manager.oldPaths)
 

@@ -9,7 +9,7 @@ import (
 
 type Manager struct {
 	dirPath  string
-	pathMap  map[string]string
+	pathMap  map[any]string
 	oldPaths []string
 }
 
@@ -21,7 +21,7 @@ const (
 
 func NewManager() *Manager {
 	dirPath := filepath.Join(os.TempDir(), fmt.Sprintf("%s_%s", dirNamePrefix, randomString()))
-	return &Manager{dirPath: dirPath, pathMap: map[string]string{}}
+	return &Manager{dirPath: dirPath, pathMap: map[any]string{}}
 }
 
 func (manager *Manager) NewFile() (*os.File, error) {
@@ -32,7 +32,11 @@ func (manager *Manager) NewFile() (*os.File, error) {
 	return os.CreateTemp(manager.dirPath, "*")
 }
 
-func (manager *Manager) Set(key string, path string) {
+func (manager *Manager) Get(key any) string {
+	return manager.pathMap[key]
+}
+
+func (manager *Manager) Set(key any, path string) {
 	if oldPath, ok := manager.pathMap[key]; ok {
 		manager.oldPaths = append(manager.oldPaths, oldPath)
 	}

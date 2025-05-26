@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -50,11 +49,15 @@ func (spr *Spreadsheet) readPkgRels() error {
 		return fmt.Errorf("'%s' not found", pkgRelsPath)
 	}
 
-	rels := &relationships{xo: &types.Relationships{}, dirPath: ""}
-	if err := rels.read(pf, pkgRelsPath); err != nil {
+	xo := &types.Relationships{}
+	pf.xo = xo
+	pf.path = pkgRelsPath
+	if err := pf.read(); err != nil {
 		return err
 	}
 
+	rels := &relationships{xo: xo, dirPath: ""}
+	rels.setMaxId()
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
 	return nil
@@ -67,34 +70,16 @@ func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
 		return nil, nil
 	}
 
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath}
-	if err := rels.read(pf, relsPath); err != nil {
+	xo := &types.Relationships{}
+	pf.xo = xo
+	pf.path = relsPath
+	if err := pf.read(); err != nil {
 		return nil, err
 	}
 
-	return rels, nil
-}
-
-func (rels *relationships) read(pf *partFile, relsPath string) error {
-	rc, err := pf.open()
-	if err != nil {
-		return err
-	}
-
-	if rc == nil {
-		return fmt.Errorf("missing underlying object for relationships '%s'", relsPath)
-	}
-
-	defer rc.Close()
-
-	if err := xml.NewReader(rc).Read(rels.xo); err != nil {
-		return err
-	}
-
+	rels := &relationships{xo: xo, dirPath: dirPath}
 	rels.setMaxId()
-	pf.xo = rels.xo
-	pf.path = relsPath
-	return nil
+	return rels, nil
 }
 
 func (rels *relationships) setMaxId() {

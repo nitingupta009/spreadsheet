@@ -5,7 +5,6 @@ import (
 	"path"
 	"strings"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -16,13 +15,15 @@ type contentTypes struct {
 const (
 	cTypesPath      = "[Content_Types].xml"
 	cTypesNameSpace = "http://schemas.openxmlformats.org/package/2006/content-types"
+	xmlExt          = ".xml"
+	xmlContentType  = "application/xml"
 )
 
 func (spr *Spreadsheet) newContentTypes() {
 	cTypes := &contentTypes{xo: &types.ContentTypes{}}
 	cTypes.xo.SetNameSpace(cTypesNameSpace, false)
 	cTypes.xo.SetNameSpaceAttribute(cTypesNameSpace)
-	cTypes.setDefault(xml.Ext, xml.ContentType, false)
+	cTypes.setDefault(xmlExt, xmlContentType, false)
 	spr.cTypes = cTypes
 	spr.addPartFile(cTypesPath, cTypes.xo)
 }
@@ -33,26 +34,16 @@ func (spr *Spreadsheet) readContentTypes() error {
 		return fmt.Errorf("'%s' not found", cTypesPath)
 	}
 
-	rc, err := pf.open()
-	if err != nil {
-		return err
-	}
-
-	if rc == nil {
-		return fmt.Errorf("missing underlying object for content types")
-	}
-
-	defer rc.Close()
-
-	cTypes := &contentTypes{xo: &types.ContentTypes{}}
-	if err := xml.NewReader(rc).Read(cTypes.xo); err != nil {
-		return err
-	}
-
-	cTypes.setDefault(xml.Ext, xml.ContentType, false)
-	spr.cTypes = cTypes
-	pf.xo = cTypes.xo
+	xo := &types.ContentTypes{}
+	pf.xo = xo
 	pf.path = cTypesPath
+	if err := pf.read(); err != nil {
+		return err
+	}
+
+	cTypes := &contentTypes{xo: xo}
+	cTypes.setDefault(xmlExt, xmlContentType, false)
+	spr.cTypes = cTypes
 	return nil
 }
 

@@ -3,7 +3,6 @@ package spreadsheet
 import (
 	"fmt"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -59,25 +58,17 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 		return fmt.Errorf("'%s' not found", wsPath)
 	}
 
-	rc, err := pf.open()
-	if err != nil {
+	xo := &types.Worksheet{}
+	pf.xo = xo
+	pf.path = wsPath
+	if err := pf.read(); err != nil {
 		return err
 	}
 
-	if rc == nil {
-		return fmt.Errorf("missing underlying object for worksheet '%s'", wsPath)
-	}
-
-	defer rc.Close()
-
-	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}, sheet: sheet, pf: pf}
-	if err := xml.NewReader(rc).Read(ws.xo); err != nil {
-		return err
-	}
-
-	dimension := ws.xo.Dimension()
+	ws := &Worksheet{wb: wb, xo: xo, sheet: sheet, pf: pf}
+	dimension := xo.Dimension()
 	if dimension == nil {
-		dimension = ws.xo.NewDimension()
+		dimension = xo.NewDimension()
 	}
 
 	ws.cellRange = NewCellRangeFromString(dimension.GetRef())
@@ -86,8 +77,8 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 		dimension.SetRef("A1")
 	}
 
-	if ws.xo.SheetData() == nil {
-		ws.xo.NewSheetData()
+	if xo.SheetData() == nil {
+		xo.NewSheetData()
 	}
 
 	rels, err := wb.spr.readRels(wsPath)
@@ -103,8 +94,6 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 	}
 
 	wb.spr.cTypes.setOverride(wsPath, cType, false)
-	pf.xo = ws.xo
-	pf.path = wsPath
 	return nil
 }
 

@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/nitingupta009/spreadsheet/internal/xml"
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
@@ -183,6 +182,7 @@ func (rr *RowReader) Close() error {
 		case <-rr.rowCh:
 			continue
 		case <-rr.resultCh:
+			rr.err = io.EOF
 			return nil
 		}
 	}
@@ -190,23 +190,10 @@ func (rr *RowReader) Close() error {
 
 func (rr *RowReader) read() {
 	defer close(rr.resultCh)
-
-	rc, err := rr.ws.pf.open()
-	if err != nil {
-		rr.resultCh <- err
-		return
-	}
-
-	if rc == nil {
-		return
-	}
-
-	defer rc.Close()
-
 	xo := &types.Worksheet{}
 	xo.NewSheetData().SetRowReadCh(rr.rowCh)
 	names := []string{types.WorksheetSheetDataTagName, types.WorksheetSheetDataRowTagName}
-	rr.resultCh <- xml.NewReader(rc).ReadAsync(xo, names)
+	rr.resultCh <- rr.ws.pf.readAsync(xo, names)
 }
 
 func (rw *RowWriter) NewRow() *Row {
@@ -284,50 +271,20 @@ func (rw *RowWriter) Close() error {
 	}
 
 	close(rw.rowCh)
-	return <-rw.resultCh
+	if err := <-rw.resultCh; err != nil {
+		rw.err = err
+		return err
+	}
+
+	rw.ws.setDimension(rw.cellRange)
+	rw.err = io.EOF
+	return nil
 }
 
 func (rw *RowWriter) write() {
 	defer close(rw.resultCh)
-
-	pf := rw.ws.pf
-	rc, err := pf.open()
-	if err != nil {
-		rw.resultCh <- err
-		return
-	}
-
-	tmpManager := rw.ws.wb.spr.tmpManager
-	f, err := tmpManager.NewFile()
-	if err != nil {
-		rw.resultCh <- err
-		return
-	}
-
 	sheetData := rw.ws.xo.SheetData()
 	sheetData.SetRowWriteCh(rw.rowCh)
 	defer sheetData.SetRowWriteCh(nil)
-
-	if rc == nil {
-		if err := xml.NewWriter(f).Write(rw.ws.xo); err != nil {
-			rw.resultCh <- err
-			return
-		}
-	} else {
-		defer rc.Close()
-
-		if err := xml.NewEditor(rc, f).Edit(rw.ws.xo); err != nil {
-			rw.resultCh <- err
-			return
-		}
-	}
-
-	if err := f.Close(); err != nil {
-		rw.resultCh <- err
-	}
-
-	rw.ws.setDimension(rw.cellRange)
-	pf.tmpPath = f.Name()
-	tmpManager.Set(pf.path, f.Name())
-	rw.resultCh <- nil
+	rw.resultCh <- rw.ws.pf.writeToTmp()
 }

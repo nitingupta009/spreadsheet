@@ -193,7 +193,7 @@ func (rr *RowReader) read() {
 	xo := &types.Worksheet{}
 	xo.NewSheetData().SetRowReadCh(rr.rowCh)
 	names := []string{types.WorksheetSheetDataTagName, types.WorksheetSheetDataRowTagName}
-	rr.resultCh <- rr.ws.pf.readAsync(xo, names)
+	rr.resultCh <- rr.ws.zi.readAsync(xo, names)
 }
 
 func (rw *RowWriter) NewRow() *Row {
@@ -286,5 +286,5 @@ func (rw *RowWriter) write() {
 	sheetData := rw.ws.xo.SheetData()
 	sheetData.SetRowWriteCh(rw.rowCh)
 	defer sheetData.SetRowWriteCh(nil)
-	rw.resultCh <- rw.ws.pf.writeToTmp()
+	rw.resultCh <- rw.ws.zi.writeToTmp()
 }

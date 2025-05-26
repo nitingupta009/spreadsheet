@@ -34,7 +34,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
-	spr.addPartFile(wbPath, wb.xo)
+	spr.addZipItem(wbPath, wb.xo)
 	wb.rels = spr.newRels(wbPath)
 }
 
@@ -49,15 +49,15 @@ func (spr *Spreadsheet) readWorkbook() error {
 		return fmt.Errorf("workbook path not found in package relationship")
 	}
 
-	pf := spr.getPartFile(wbPath)
-	if pf == nil {
+	zi := spr.getZipItem(wbPath)
+	if zi == nil {
 		return fmt.Errorf("'%s' not found", wbPath)
 	}
 
 	xo := &types.Workbook{}
-	pf.xo = xo
-	pf.path = wbPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = wbPath
+	if err := zi.read(); err != nil {
 		return err
 	}
 

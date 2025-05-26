@@ -47,7 +47,7 @@ func (spr *Spreadsheet) newCoreProperties() {
 	spr.cp = cp
 	spr.rels.add(cpRelType, cpPath, false)
 	spr.cTypes.setOverride(cpPath, cpContentType, false)
-	spr.addPartFile(cpPath, cp.xo)
+	spr.addZipItem(cpPath, cp.xo)
 }
 
 func (spr *Spreadsheet) readCoreProperties() error {
@@ -61,15 +61,15 @@ func (spr *Spreadsheet) readCoreProperties() error {
 		return fmt.Errorf("coreProperties path not found in package relationship")
 	}
 
-	pf := spr.getPartFile(cpPath)
-	if pf == nil {
+	zi := spr.getZipItem(cpPath)
+	if zi == nil {
 		return fmt.Errorf("'%s' not found", cpPath)
 	}
 
 	xo := &types.CoreProperties{}
-	pf.xo = xo
-	pf.path = cpPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = cpPath
+	if err := zi.read(); err != nil {
 		return err
 	}
 

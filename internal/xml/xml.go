@@ -20,8 +20,6 @@ type NameSpaceGroup struct {
 }
 
 const (
-	Ext                = ".xml"
-	ContentType        = "application/xml"
 	xmlDefaultNS       = "http://www.w3.org/XML/1998/namespace"
 	xmlDefaultNSPrefix = "xml"
 	xmlSpaceAttrName   = "space"

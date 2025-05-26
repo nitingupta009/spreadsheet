@@ -8,10 +8,10 @@ import (
 
 type Worksheet struct {
 	wb        *Workbook
+	zi        *zipItem
 	xo        *types.Worksheet
 	rels      *relationships
 	sheet     *types.WorkbookSheetsSheet
-	pf        *partFile
 	cellRange *CellRange
 }
 
@@ -49,23 +49,23 @@ func (wb *Workbook) newWorksheet(name string) {
 	}
 
 	wb.spr.cTypes.setOverride(wsPath, cType, false)
-	ws.pf = wb.spr.addPartFile(wsPath, ws.xo)
+	ws.zi = wb.spr.addZipItem(wsPath, ws.xo)
 }
 
 func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath string) error {
-	pf := wb.spr.getPartFile(wsPath)
-	if pf == nil {
+	zi := wb.spr.getZipItem(wsPath)
+	if zi == nil {
 		return fmt.Errorf("'%s' not found", wsPath)
 	}
 
 	xo := &types.Worksheet{}
-	pf.xo = xo
-	pf.path = wsPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = wsPath
+	if err := zi.read(); err != nil {
 		return err
 	}
 
-	ws := &Worksheet{wb: wb, xo: xo, sheet: sheet, pf: pf}
+	ws := &Worksheet{wb: wb, zi: zi, xo: xo, sheet: sheet}
 	dimension := xo.Dimension()
 	if dimension == nil {
 		dimension = xo.NewDimension()

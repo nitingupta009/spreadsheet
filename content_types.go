@@ -25,19 +25,19 @@ func (spr *Spreadsheet) newContentTypes() {
 	cTypes.xo.SetNameSpaceAttribute(cTypesNameSpace)
 	cTypes.setDefault(xmlExt, xmlContentType, false)
 	spr.cTypes = cTypes
-	spr.addPartFile(cTypesPath, cTypes.xo)
+	spr.addZipItem(cTypesPath, cTypes.xo)
 }
 
 func (spr *Spreadsheet) readContentTypes() error {
-	pf := spr.getPartFile(cTypesPath)
-	if pf == nil {
+	zi := spr.getZipItem(cTypesPath)
+	if zi == nil {
 		return fmt.Errorf("'%s' not found", cTypesPath)
 	}
 
 	xo := &types.ContentTypes{}
-	pf.xo = xo
-	pf.path = cTypesPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = cTypesPath
+	if err := zi.read(); err != nil {
 		return err
 	}
 

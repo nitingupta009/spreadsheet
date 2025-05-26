@@ -31,7 +31,7 @@ func (spr *Spreadsheet) newPkgRels() {
 	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
-	spr.addPartFile(pkgRelsPath, rels.xo)
+	spr.addZipItem(pkgRelsPath, rels.xo)
 }
 
 func (spr *Spreadsheet) newRels(filePath string) *relationships {
@@ -39,20 +39,20 @@ func (spr *Spreadsheet) newRels(filePath string) *relationships {
 	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath}
 	rels.xo.SetNameSpace(spr.rels.xo.NameSpace(), false)
 	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
-	spr.addPartFile(relsPath, rels.xo)
+	spr.addZipItem(relsPath, rels.xo)
 	return rels
 }
 
 func (spr *Spreadsheet) readPkgRels() error {
-	pf := spr.getPartFile(pkgRelsPath)
-	if pf == nil {
+	zi := spr.getZipItem(pkgRelsPath)
+	if zi == nil {
 		return fmt.Errorf("'%s' not found", pkgRelsPath)
 	}
 
 	xo := &types.Relationships{}
-	pf.xo = xo
-	pf.path = pkgRelsPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = pkgRelsPath
+	if err := zi.read(); err != nil {
 		return err
 	}
 
@@ -65,15 +65,15 @@ func (spr *Spreadsheet) readPkgRels() error {
 
 func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
 	dirPath, relsPath := buildRelsPath(filePath)
-	pf := spr.getPartFile(relsPath)
-	if pf == nil {
+	zi := spr.getZipItem(relsPath)
+	if zi == nil {
 		return nil, nil
 	}
 
 	xo := &types.Relationships{}
-	pf.xo = xo
-	pf.path = relsPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = relsPath
+	if err := zi.read(); err != nil {
 		return nil, err
 	}
 

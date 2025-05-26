@@ -25,7 +25,7 @@ func (wb *Workbook) newSharedStrings() {
 	wb.sst = sst
 	wb.rels.add(sstRelType, sstPath, false)
 	wb.spr.cTypes.setOverride(sstPath, sstContentType, false)
-	wb.spr.addPartFile(sstPath, sst.xo)
+	wb.spr.addZipItem(sstPath, sst.xo)
 }
 
 func (wb *Workbook) readSharedStrings() error {
@@ -39,15 +39,15 @@ func (wb *Workbook) readSharedStrings() error {
 		return fmt.Errorf("sharedStrings path not found in workbook relationship")
 	}
 
-	pf := wb.spr.getPartFile(sstPath)
-	if pf == nil {
+	zi := wb.spr.getZipItem(sstPath)
+	if zi == nil {
 		return fmt.Errorf("'%s' not found", sstPath)
 	}
 
 	xo := &types.Sst{}
-	pf.xo = xo
-	pf.path = sstPath
-	if err := pf.read(); err != nil {
+	zi.xo = xo
+	zi.path = sstPath
+	if err := zi.read(); err != nil {
 		return err
 	}
 

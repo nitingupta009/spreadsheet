@@ -12,19 +12,19 @@ import (
 )
 
 type Spreadsheet struct {
-	path        string
-	zr          *zip.ReadCloser
-	partFiles   []*partFile
-	partFileMap map[string]*partFile
-	cTypes      *contentTypes
-	rels        *relationships
-	wb          *Workbook
-	cp          *CoreProperties
-	tmpManager  *tmpfile.Manager
+	path       string
+	zr         *zip.ReadCloser
+	zipItems   []*zipItem
+	zipItemMap map[string]*zipItem
+	cTypes     *contentTypes
+	rels       *relationships
+	wb         *Workbook
+	cp         *CoreProperties
+	tmpManager *tmpfile.Manager
 }
 
 func New() *Spreadsheet {
-	spr := &Spreadsheet{partFileMap: map[string]*partFile{}, tmpManager: tmpfile.NewManager()}
+	spr := &Spreadsheet{zipItemMap: map[string]*zipItem{}, tmpManager: tmpfile.NewManager()}
 	spr.newContentTypes()
 	spr.newPkgRels()
 	spr.newWorkbook()
@@ -38,12 +38,12 @@ func Open(filePath string) (*Spreadsheet, error) {
 	}
 
 	spr := &Spreadsheet{path: filePath, zr: zr, tmpManager: tmpfile.NewManager()}
-	spr.partFiles = make([]*partFile, len(zr.File))
-	spr.partFileMap = make(map[string]*partFile, len(zr.File))
+	spr.zipItems = make([]*zipItem, len(zr.File))
+	spr.zipItemMap = make(map[string]*zipItem, len(zr.File))
 	for i, zf := range zr.File {
-		pf := &partFile{zf: zf, tmpManager: spr.tmpManager}
-		spr.partFiles[i] = pf
-		spr.partFileMap[zf.Name] = pf
+		zi := &zipItem{zf: zf, tmpManager: spr.tmpManager}
+		spr.zipItems[i] = zi
+		spr.zipItemMap[zf.Name] = zi
 	}
 
 	if err := spr.readContentTypes(); err != nil {
@@ -166,8 +166,8 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 	}
 
 	zw := zip.NewWriter(w)
-	for _, pf := range spr.partFiles {
-		if err := pf.writeTo(zw); err != nil {
+	for _, zi := range spr.zipItems {
+		if err := zi.writeTo(zw); err != nil {
 			return err
 		}
 	}
@@ -188,13 +188,13 @@ func (spr *Spreadsheet) Close() error {
 	return nil
 }
 
-func (spr *Spreadsheet) addPartFile(filePath string, xo types.Element) *partFile {
-	pf := &partFile{xo: xo, status: addedFile, path: filePath, tmpManager: spr.tmpManager}
-	spr.partFiles = append(spr.partFiles, pf)
-	spr.partFileMap[filePath] = pf
-	return pf
+func (spr *Spreadsheet) addZipItem(filePath string, xo types.Element) *zipItem {
+	zi := &zipItem{xo: xo, path: filePath, tmpManager: spr.tmpManager}
+	spr.zipItems = append(spr.zipItems, zi)
+	spr.zipItemMap[filePath] = zi
+	return zi
 }
 
-func (spr *Spreadsheet) getPartFile(filePath string) *partFile {
-	return spr.partFileMap[filePath]
+func (spr *Spreadsheet) getZipItem(filePath string) *zipItem {
+	return spr.zipItemMap[filePath]
 }

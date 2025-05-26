@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
@@ -18,7 +19,7 @@ const (
 )
 
 func NewWriter(w io.Writer) *Writer {
-	return &Writer{w: w, nsGroups: &NameSpaceGroups{}}
+	return &Writer{w: w, nsGroups: NewNameSpaceGroups()}
 }
 
 func (xw *Writer) Write(elem types.Element) error {
@@ -36,6 +37,11 @@ func (xw *Writer) Write(elem types.Element) error {
 func (xw *Writer) writeElem(elem types.Element) error {
 	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	attrs := elem.Attributes()
+	if elem.HasCharData() && elem.CharData() != strings.TrimSpace(elem.CharData()) {
+		attr := &xml.Attr{Name: xml.Name{Space: xmlDefaultNS, Local: xmlSpaceAttrName}, Value: xmlSpacePreserve}
+		attrs = append(attrs, attr)
+	}
+
 	if HasNSAttr(attrs) {
 		xw.nsGroups.Push(attrs)
 		defer xw.nsGroups.Pop()

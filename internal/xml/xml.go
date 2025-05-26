@@ -20,14 +20,28 @@ type NameSpaceGroup struct {
 }
 
 const (
-	Ext         = ".xml"
-	ContentType = "application/xml"
+	Ext                = ".xml"
+	ContentType        = "application/xml"
+	xmlDefaultNS       = "http://www.w3.org/XML/1998/namespace"
+	xmlDefaultNSPrefix = "xml"
+	xmlSpaceAttrName   = "space"
+	xmlSpacePreserve   = "preserve"
 )
 
 func NewDecoder(r io.Reader) *xml.Decoder {
 	dec := xml.NewDecoder(r)
 	dec.CharsetReader = charset.NewReaderLabel
 	return dec
+}
+
+func NewNameSpaceGroups() *NameSpaceGroups {
+	nsPrefixMap := map[string]string{
+		xmlDefaultNS:        xmlDefaultNSPrefix,
+		types.XMLNSAttrName: types.XMLNSAttrName,
+	}
+
+	nsGroup := &NameSpaceGroup{nsPrefixMap: nsPrefixMap}
+	return &NameSpaceGroups{groups: []*NameSpaceGroup{nsGroup}}
 }
 
 func HasNSAttr(attrs []*xml.Attr) bool {
@@ -84,10 +98,6 @@ func (nsGroups *NameSpaceGroups) EncodeAttributes(attrs []*xml.Attr) (string, er
 func (nsGroups *NameSpaceGroups) EncodeName(name xml.Name) (string, error) {
 	if name.Space == "" {
 		return name.Local, nil
-	}
-
-	if name.Space == types.XMLNSAttrName {
-		return fmt.Sprintf("%s:%s", name.Space, name.Local), nil
 	}
 
 	if idx := len(nsGroups.groups) - 1; idx >= 0 {

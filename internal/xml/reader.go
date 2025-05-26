@@ -4,13 +4,15 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
 type Reader struct {
-	dec      *xml.Decoder
-	charData string
+	dec            *xml.Decoder
+	charData       string
+	preserveSpaces []bool
 }
 
 func NewReader(r io.Reader) *Reader {
@@ -62,7 +64,7 @@ func (xr *Reader) ReadAsync(elem types.Element, names []string) error {
 		}
 
 		if startElem.Name.Local == elem.Name() {
-			return xr.readAsync(elem, names)
+			return xr.readAsync(elem, startElem, names)
 		}
 
 		if err := xr.dec.Skip(); err != nil {
@@ -71,7 +73,16 @@ func (xr *Reader) ReadAsync(elem types.Element, names []string) error {
 	}
 }
 
-func (xr *Reader) readAsync(elem types.Element, names []string) error {
+func (xr *Reader) readAsync(elem types.Element, startElem *xml.StartElement, names []string) error {
+	for _, attr := range startElem.Attr {
+		if attr.Name.Space == xmlDefaultNS && attr.Name.Local == xmlSpaceAttrName {
+			if value := attr.Value == xmlSpacePreserve; value != xr.preserveSpace() {
+				xr.pushPreserveSpaces(value)
+				defer xr.popPreserveSpaces()
+			}
+		}
+	}
+
 	for {
 		childElem, err := xr.next()
 		if err == io.EOF {
@@ -89,7 +100,7 @@ func (xr *Reader) readAsync(elem types.Element, names []string) error {
 					return nil
 				}
 
-				return xr.readAsync(child, names[1:])
+				return xr.readAsync(child, childElem, names[1:])
 			}
 
 			child, sendFunc := elem.NewAsyncChild(names[0])
@@ -114,6 +125,15 @@ func (xr *Reader) readAsync(elem types.Element, names []string) error {
 func (xr *Reader) readElem(elem types.Element, startElem *xml.StartElement) error {
 	elem.SetNameSpace(startElem.Name.Space, false)
 	for _, attr := range startElem.Attr {
+		if attr.Name.Space == xmlDefaultNS && attr.Name.Local == xmlSpaceAttrName {
+			if value := attr.Value == xmlSpacePreserve; value != xr.preserveSpace() {
+				xr.pushPreserveSpaces(value)
+				defer xr.popPreserveSpaces()
+			}
+
+			continue
+		}
+
 		elem.SetAttribute(attr.Name, attr.Value)
 	}
 
@@ -161,7 +181,29 @@ func (xr *Reader) next() (*xml.StartElement, error) {
 		case xml.EndElement:
 			return nil, io.EOF
 		case xml.CharData:
-			xr.charData = string(elem)
+			if xr.preserveSpace() {
+				xr.charData = string(elem)
+			} else {
+				xr.charData = strings.TrimSpace(string(elem))
+			}
 		}
+	}
+}
+
+func (xr *Reader) preserveSpace() bool {
+	if length := len(xr.preserveSpaces); length > 0 {
+		return xr.preserveSpaces[length-1]
+	}
+
+	return false
+}
+
+func (xr *Reader) pushPreserveSpaces(value bool) {
+	xr.preserveSpaces = append(xr.preserveSpaces, value)
+}
+
+func (xr *Reader) popPreserveSpaces() {
+	if length := len(xr.preserveSpaces); length > 0 {
+		xr.preserveSpaces = xr.preserveSpaces[:length-1]
 	}
 }

@@ -5,6 +5,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"strings"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
@@ -28,7 +29,7 @@ func NewEditor(r io.Reader, w io.Writer) *Editor {
 		nextResult: &decodeResult{},
 		buf:        &bytes.Buffer{},
 		w:          w,
-		nsGroups:   &NameSpaceGroups{},
+		nsGroups:   NewNameSpaceGroups(),
 	}
 
 	xe.updateNextResult()
@@ -111,6 +112,11 @@ func (xe *Editor) edit(namedChannels []*types.NamedChannel) error {
 func (xe *Editor) editElem(elem types.Element) error {
 	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	attrs := elem.Attributes()
+	if elem.HasCharData() && elem.CharData() != strings.TrimSpace(elem.CharData()) {
+		attr := &xml.Attr{Name: xml.Name{Space: xmlDefaultNS, Local: xmlSpaceAttrName}, Value: xmlSpacePreserve}
+		attrs = append(attrs, attr)
+	}
+
 	if HasNSAttr(attrs) {
 		xe.nsGroups.Push(attrs)
 		defer xe.nsGroups.Pop()
@@ -195,6 +201,11 @@ func (xe *Editor) editElem(elem types.Element) error {
 func (xe *Editor) addElem(elem types.Element) error {
 	name := xml.Name{Space: elem.NameSpace(), Local: elem.Name()}
 	attrs := elem.Attributes()
+	if elem.HasCharData() && elem.CharData() != strings.TrimSpace(elem.CharData()) {
+		attr := &xml.Attr{Name: xml.Name{Space: xmlDefaultNS, Local: xmlSpaceAttrName}, Value: xmlSpacePreserve}
+		attrs = append(attrs, attr)
+	}
+
 	if HasNSAttr(attrs) {
 		xe.nsGroups.Push(attrs)
 		defer xe.nsGroups.Pop()

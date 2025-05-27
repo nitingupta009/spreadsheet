@@ -24,7 +24,7 @@
           <attribute name="cm"/>
           <attribute name="vm"/>
           <attribute name="ph"/>
-          <element tag="f">
+          <element tag="f" chardata="1">
             <attribute name="t"/>
             <attribute name="aca"/>
             <attribute name="ref"/>

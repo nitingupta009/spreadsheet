@@ -11,96 +11,84 @@ import (
 
 func TestReaderRead(t *testing.T) {
 	r := strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<test xmlns="name-space" xmlns:r="name-space/r"><item0 attr="Attribute"><subItem1 subAttr="SubAttribute1"/><subItem2 subAttr="SubAttribute2"/></item0><item1 attr0="Attribute0" attr1="Attribute1" r:attr3="Attribute3"><subItem>Text 1</subItem><subItem>Text 2</subItem><subItemX>SubValueX</subItemX></item1><itemX>ValueX</itemX><item2 attr4="Attribute4" attr5="Value2"/></test>`)
+<worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:D3"/><sheetData><row r="2" spans="2:4"><c r="B2" t="s"><v>0</v></c><c r="C2" t="inlineStr"><is><t>Cell 2</t></is></c><c r="D2" t="inlineStr"><is><r><t>Cell 3</t></r><r><rPr><b/></rPr><t xml:space="preserve"> - Total</t></r></is></c></row><row r="3" spans="2:4"><c r="B3"><v>1</v></c><c r="C3"><v>2.5</v></c><c r="D3" t="str"><f>SUM(B3:C3)</f><v>3.5</v></c></row></sheetData><tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts></worksheet>`)
 
-	elem := &types.Test{}
-	err := NewReader(r).Read(elem)
-	assert.Nil(t, err)
-	assert.Equal(t, "test", elem.Name())
-	assert.Equal(t, "name-space", elem.NameSpace())
+	elem := &types.Worksheet{}
+	assert.Nil(t, NewReader(r).Read(elem))
+	assert.Equal(t, "name-space/default", elem.NameSpace())
+	assert.Len(t, elem.Attributes(), 2)
+	assert.Equal(t, "name-space/default", elem.GetAttribute(xml.Name{Local: "xmlns"}))
+	assert.Equal(t, "name-space/r", elem.GetAttribute(xml.Name{Space: "xmlns", Local: "r"}))
 
-	attrs := elem.Attributes()
-	assert.Len(t, attrs, 2)
-	assert.Equal(t, xml.Name{Local: "xmlns"}, attrs[0].Name)
-	assert.Equal(t, "name-space", attrs[0].Value)
-	assert.Equal(t, xml.Name{Space: "xmlns", Local: "r"}, attrs[1].Name)
-	assert.Equal(t, "name-space/r", attrs[1].Value)
+	dimension := elem.Dimension()
+	assert.Equal(t, "name-space/default", dimension.NameSpace())
+	assert.Equal(t, "B2:D3", dimension.GetRef())
 
-	item1 := elem.Item1()
-	assert.Equal(t, "item1", item1.Name())
-	assert.Equal(t, "name-space", item1.NameSpace())
+	sheetData := elem.SheetData()
+	assert.Equal(t, "name-space/default", sheetData.NameSpace())
 
-	attrs = item1.Attributes()
-	assert.Len(t, attrs, 3)
-	assert.Equal(t, xml.Name{Local: "attr0"}, attrs[0].Name)
-	assert.Equal(t, "Attribute0", attrs[0].Value)
-	assert.Equal(t, xml.Name{Local: "attr1"}, attrs[1].Name)
-	assert.Equal(t, "Attribute1", attrs[1].Value)
-	assert.Equal(t, xml.Name{Space: "name-space/r", Local: "attr3"}, attrs[2].Name)
-	assert.Equal(t, "Attribute3", attrs[2].Value)
-	assert.Equal(t, "Attribute0", item1.GetAttribute(xml.Name{Local: "attr0"}))
-	assert.Equal(t, "Attribute1", item1.GetAttribute(xml.Name{Local: "attr1"}))
-	assert.Equal(t, "", item1.GetAttribute(xml.Name{Local: "attr2"}))
-	assert.Equal(t, "", item1.GetAttribute(xml.Name{Local: "attr3"}))
-	assert.Equal(t, "Attribute3", item1.GetAttribute(xml.Name{Space: "name-space/r", Local: "attr3"}))
-	assert.Equal(t, "Attribute1", item1.GetAttr1())
-	assert.Equal(t, "", item1.GetAttr2())
-	assert.Equal(t, "Attribute3", item1.GetAttr3("name-space/r"))
+	tableParts := elem.TableParts()
+	assert.Equal(t, "name-space/default", tableParts.NameSpace())
+	assert.Equal(t, "2", tableParts.GetCount())
 
-	subItems := item1.SubItems()
-	assert.Len(t, subItems, 2)
-	assert.Equal(t, "subItem", subItems[0].Name())
-	assert.Equal(t, "name-space", subItems[0].NameSpace())
-	assert.Len(t, subItems[0].Attributes(), 0)
-	assert.Equal(t, "Text 1", subItems[0].CharData())
-	assert.Equal(t, "subItem", subItems[1].Name())
-	assert.Equal(t, "name-space", subItems[1].NameSpace())
-	assert.Len(t, subItems[1].Attributes(), 0)
-	assert.Equal(t, "Text 2", subItems[1].CharData())
-
-	item2 := elem.Item2()
-	assert.Equal(t, "item2", item2.Name())
-	assert.Equal(t, "name-space", item2.NameSpace())
-
-	attrs = item2.Attributes()
-	assert.Len(t, attrs, 2)
-	assert.Equal(t, xml.Name{Local: "attr4"}, attrs[0].Name)
-	assert.Equal(t, "Attribute4", attrs[0].Value)
-	assert.Equal(t, xml.Name{Local: "attr5"}, attrs[1].Name)
-	assert.Equal(t, "Value2", attrs[1].Value)
-	assert.Equal(t, "Attribute4", item2.GetAttribute(xml.Name{Local: "attr4"}))
-	assert.Equal(t, "Value2", item2.GetAttribute(xml.Name{Local: "attr5"}))
-	assert.Equal(t, "Attribute4", item2.GetAttr4())
-	assert.Equal(t, "Value2", item2.GetAttr5())
+	tablePartList := tableParts.TableParts()
+	assert.Len(t, tablePartList, 2)
+	assert.Equal(t, "name-space/default", tablePartList[0].NameSpace())
+	assert.Equal(t, "rId1", tablePartList[0].GetId("name-space/r"))
+	assert.Equal(t, "name-space/default", tablePartList[1].NameSpace())
+	assert.Equal(t, "rId2", tablePartList[1].GetId("name-space/r"))
 }
 
 func TestReadAsync(t *testing.T) {
 	r := strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<test xmlns="name-space" xmlns:r="name-space/r"><item0 attr="Attribute"><subItem1 subAttr="SubAttribute1"/><subItem2 subAttr="SubAttribute2"/></item0><item1 attr0="Attribute0" attr1="Attribute1" r:attr3="Attribute3"><subItem>Text 1</subItem><subItem>Text 2</subItem><subItemX>SubValueX</subItemX></item1><itemX>ValueX</itemX><item2 attr4="Attribute4" attr5="Value2"/></test>`)
+<worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:D3"/><sheetData><row r="2" spans="2:4"><c r="B2" t="s"><v>0</v></c><c r="C2" t="inlineStr"><is><t>Cell 2</t></is></c><c r="D2" t="inlineStr"><is><r><t>Cell 3</t></r><r><rPr><b/></rPr><t xml:space="preserve"> - Total</t></r></is></c></row><row r="3" spans="2:4"><c r="B3"><v>1</v></c><c r="C3"><v>2.5</v></c><c r="D3" t="str"><f>SUM(B3:C3)</f><v>3.5</v></c></row></sheetData><tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts></worksheet>`)
 
-	assert.Nil(t, NewReader(r).ReadAsync(&types.Test{}, []string{"item1"}))
-
-	r = strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="name-space" xmlns:r="name-space/r"><dimension ref="A2:C5"/><sheetData><row r="1"/><row r="3"/></sheetData></worksheet>`)
-
-	rowCh := make(chan *types.WorksheetSheetDataRow)
-	resultCh := make(chan error)
 	elem := &types.Worksheet{}
+	rowCh := make(chan *types.WorksheetSheetDataRow, 2)
+	resultCh := make(chan error, 1)
 	elem.NewSheetData().SetRowReadCh(rowCh)
-	go func() {
-		resultCh <- NewReader(r).ReadAsync(elem, []string{"sheetData", "row"})
-		close(resultCh)
-	}()
+	resultCh <- NewReader(r).ReadAsync(elem, []string{"sheetData", "row"})
 
 	row1, ok := <-rowCh
 	assert.True(t, ok)
 	assert.NotNil(t, row1)
-	assert.Equal(t, "1", row1.GetR())
+	assert.Equal(t, "2", row1.GetR())
+	assert.Equal(t, "2:4", row1.GetSpans())
+
+	c1s := row1.Cs()
+	assert.Len(t, c1s, 3)
+	assert.Equal(t, "B2", c1s[0].GetR())
+	assert.Equal(t, "s", c1s[0].GetT())
+	assert.Equal(t, "0", c1s[0].V().CharData())
+	assert.Equal(t, "C2", c1s[1].GetR())
+	assert.Equal(t, "inlineStr", c1s[1].GetT())
+	assert.Equal(t, "Cell 2", c1s[1].Is().PlainText().CharData())
+	assert.Equal(t, "D2", c1s[2].GetR())
+	assert.Equal(t, "inlineStr", c1s[2].GetT())
+
+	runs := c1s[2].Is().RichTextRuns()
+	assert.Len(t, runs, 2)
+	assert.Equal(t, "Cell 3", runs[0].PlainText().CharData())
+	assert.NotNil(t, runs[1].RPr().B())
+	assert.Len(t, runs[1].PlainText().Attributes(), 0)
+	assert.Equal(t, " - Total", runs[1].PlainText().CharData())
 
 	row2, ok := <-rowCh
 	assert.True(t, ok)
 	assert.NotNil(t, row2)
 	assert.Equal(t, "3", row2.GetR())
+	assert.Equal(t, "2:4", row1.GetSpans())
+
+	c2s := row2.Cs()
+	assert.Len(t, c2s, 3)
+	assert.Equal(t, "B3", c2s[0].GetR())
+	assert.Equal(t, "1", c2s[0].V().CharData())
+	assert.Equal(t, "C3", c2s[1].GetR())
+	assert.Equal(t, "2.5", c2s[1].V().CharData())
+	assert.Equal(t, "D3", c2s[2].GetR())
+	assert.Equal(t, "str", c2s[2].GetT())
+	assert.Equal(t, "SUM(B3:C3)", c2s[2].F().CharData())
+	assert.Equal(t, "3.5", c2s[2].V().CharData())
 
 	err, ok := <-resultCh
 	assert.True(t, ok)

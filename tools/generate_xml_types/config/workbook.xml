@@ -13,7 +13,7 @@
       </element>
     </element>
     <element tag="definedNames">
-      <element tag="definedName" multiple="1">
+      <element tag="definedName" multiple="1" chardata="1">
         <attribute name="name"/>
         <attribute name="comment"/>
         <attribute name="customMenu"/>

@@ -43,6 +43,7 @@ type WorksheetSheetDataRowC struct {
 type WorksheetSheetDataRowCF struct {
 	nameSpace string
 	attrs     []*xml.Attr
+	charData  string
 }
 
 type WorksheetSheetDataRowCV struct {
@@ -1451,14 +1452,15 @@ func (xo *WorksheetSheetDataRowCF) RemoveBx() {
 }
 
 func (xo *WorksheetSheetDataRowCF) HasCharData() bool {
-	return false
+	return true
 }
 
 func (xo *WorksheetSheetDataRowCF) CharData() string {
-	return ""
+	return xo.charData
 }
 
 func (xo *WorksheetSheetDataRowCF) SetCharData(charData string) {
+	xo.charData = charData
 }
 
 func (xo *WorksheetSheetDataRowCF) HasChildren() bool {

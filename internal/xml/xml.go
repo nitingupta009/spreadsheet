@@ -74,7 +74,7 @@ func (nsGroups *NameSpaceGroups) Push(attrs []*xml.Attr) {
 }
 
 func (nsGroups *NameSpaceGroups) Pop() {
-	if length := len(nsGroups.groups); length > 0 {
+	if length := len(nsGroups.groups); length > 1 {
 		nsGroups.groups = nsGroups.groups[:length-1]
 	}
 }

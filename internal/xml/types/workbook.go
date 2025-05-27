@@ -31,6 +31,7 @@ type WorkbookDefinedNames struct {
 type WorkbookDefinedNamesDefinedName struct {
 	nameSpace string
 	attrs     []*xml.Attr
+	charData  string
 }
 
 const (
@@ -944,14 +945,15 @@ func (xo *WorkbookDefinedNamesDefinedName) RemoveWorkbookParameter() {
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) HasCharData() bool {
-	return false
+	return true
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) CharData() string {
-	return ""
+	return xo.charData
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) SetCharData(charData string) {
+	xo.charData = charData
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) HasChildren() bool {

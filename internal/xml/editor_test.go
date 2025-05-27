@@ -2,7 +2,6 @@ package xml
 
 import (
 	"bytes"
-	"encoding/xml"
 	"testing"
 
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
@@ -10,44 +9,67 @@ import (
 )
 
 func TestEditorEdit(t *testing.T) {
-	str := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<test xmlns="name-space" xmlns:r="name-space/r"><item0 attr="Attribute"><subItem1 subAttr="SubAttribute1"/><subItem2 subAttr="SubAttribute2"/></item0><item1 attr0="Attribute0" attr1="Attribute1" r:attr3="Attribute3"><subItem>Text 1</subItem><subItem>Text 2</subItem><subItemX>SubValueX</subItemX></item1><itemX>ValueX</itemX><item2 attr4="Attribute4" attr5="Value2"/></test>`
+	defaultNS := "name-space/default"
+	prefixNS := "name-space/r"
+	elem := &types.Worksheet{}
+	elem.SetNameSpace(defaultNS, false)
+	elem.SetNameSpaceAttribute(defaultNS)
+	elem.SetNameSpacePrefixAttribute("r", prefixNS)
+	elem.NewDimension().SetRef("B2:D3")
 
-	elem := &types.Test{}
-	err := NewReader(bytes.NewBufferString(str)).Read(elem)
-	assert.Nil(t, err)
+	rowCh := make(chan types.Element, 2)
+	elem.NewSheetData().SetRowWriteCh(rowCh)
+	row1 := &types.WorksheetSheetDataRow{}
+	row1.SetNameSpace("name-space/default", false)
+	row1.SetR("2")
+	row1.SetSpans("2:4")
+	c11 := row1.NewC()
+	c11.SetR("B2")
+	c11.SetT("s")
+	c11.NewV().SetCharData("0")
+	c12 := row1.NewC()
+	c12.SetR("C2")
+	c12.SetT("inlineStr")
+	c12.NewIs().NewPlainText().SetCharData("Cell 2")
+	c13 := row1.NewC()
+	c13.SetR("D2")
+	c13.SetT("inlineStr")
+	is13 := c13.NewIs()
+	run131 := is13.NewRichTextRun()
+	run131.NewPlainText().SetCharData("Cell 3")
+	run132 := is13.NewRichTextRun()
+	run132.NewRPr().NewB()
+	run132.NewPlainText().SetCharData(" - Total")
+	row2 := &types.WorksheetSheetDataRow{}
+	row2.SetNameSpace("name-space/default", false)
+	row2.SetR("3")
+	row2.SetSpans("2:4")
+	c21 := row2.NewC()
+	c21.SetR("B3")
+	c21.NewV().SetCharData("1")
+	c22 := row2.NewC()
+	c22.SetR("C3")
+	c22.NewV().SetCharData("2.5")
+	c23 := row2.NewC()
+	c23.SetR("D3")
+	c23.SetT("str")
+	c23.NewF().SetCharData("SUM(B3:C3)")
+	c23.NewV().SetCharData("3.5")
+	rowCh <- row1
+	rowCh <- row2
+	close(rowCh)
 
-	item1 := elem.Item1()
-	item1.SetAttribute(xml.Name{Local: "attrN"}, "AttributeN")
-	item1.SetAttr3("name-space/r", "Attribute3New")
+	tableParts := elem.NewTableParts()
+	tableParts.SetCount("1")
+	tableParts.NewTablePart().SetId(prefixNS, "rId2")
 
-	subItem := item1.NewSubItem()
-	subItem.SetCharData("New Text")
+	original := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:C3"/><sheetData><row r="2" spans="2:3"><c r="B2" t="s"><v>0</v></c><c r="C2" t="inlineStr"><is><t>Cell 2</t></is></c></row><row r="3" spans="2:3"><c r="B3"><v>1</v></c><c r="C3"><v>2.5</v></c></row></sheetData><tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts></worksheet>`
 
-	item2 := elem.NewItem2()
-	item2.SetAttr4("Attribute4New")
+	expected := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:D3"/><sheetData><row r="2" spans="2:4"><c r="B2" t="s"><v>0</v></c><c r="C2" t="inlineStr"><is><t>Cell 2</t></is></c><c r="D2" t="inlineStr"><is><r><t>Cell 3</t></r><r><rPr><b/></rPr><t xml:space="preserve"> - Total</t></r></is></c></row><row r="3" spans="2:4"><c r="B3"><v>1</v></c><c r="C3"><v>2.5</v></c><c r="D3" t="str"><f>SUM(B3:C3)</f><v>3.5</v></c></row></sheetData><tableParts count="1"><tablePart r:id="rId2"/></tableParts></worksheet>`
 
 	buf := &bytes.Buffer{}
-	err = NewEditor(bytes.NewBufferString(str), buf).Edit(elem)
-	assert.Nil(t, err)
-	expected := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<test xmlns="name-space" xmlns:r="name-space/r"><item0 attr="Attribute"><subItem1 subAttr="SubAttribute1"/><subItem2 subAttr="SubAttribute2"/></item0><item1 attr0="Attribute0" attr1="Attribute1" r:attr3="Attribute3New" attrN="AttributeN"><subItem>Text 1</subItem><subItem>Text 2</subItem><subItem>New Text</subItem><subItemX>SubValueX</subItemX></item1><itemX>ValueX</itemX><item2 attr4="Attribute4New"/></test>`
-
-	assert.Equal(t, expected, buf.String())
-
-	newItem1 := elem.NewItem1()
-	newItem1.SetAttr1("Attribute1")
-	newItem1.SetAttr2("Attribute2")
-	newItem1.SetAttr3("name-space/r", "Attribute3New")
-
-	newSubItem := newItem1.NewSubItem()
-	newSubItem.SetCharData("New Text")
-
-	buf.Reset()
-	err = NewEditor(bytes.NewBufferString(str), buf).Edit(elem)
-	assert.Nil(t, err)
-	expected = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<test xmlns="name-space" xmlns:r="name-space/r"><item0 attr="Attribute"><subItem1 subAttr="SubAttribute1"/><subItem2 subAttr="SubAttribute2"/></item0><item1 attr1="Attribute1" attr2="Attribute2" r:attr3="Attribute3New"><subItem>New Text</subItem><subItemX>SubValueX</subItemX></item1><itemX>ValueX</itemX><item2 attr4="Attribute4New"/></test>`
-
+	assert.Nil(t, NewEditor(bytes.NewBufferString(original), buf).Edit(elem))
 	assert.Equal(t, expected, buf.String())
 }

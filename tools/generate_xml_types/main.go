@@ -49,12 +49,11 @@ func main() {
 		panic(err)
 	}
 
+	writeCommonTypes()
 	for _, configPath := range configPaths {
 		elems := readConfig(configPath)
 		write(configPath, elems)
 	}
-
-	writeCommonTypes()
 }
 
 func readConfig(filePath string) []*element {
@@ -77,22 +76,65 @@ func decodeConfig(r io.Reader) []*element {
 	return config.Elements
 }
 
+func writeCommonTypes() {
+	if err := os.MkdirAll(packagePath, 0755); err != nil {
+		panic(err)
+	}
+
+	filePath := filepath.Join(packagePath, fmt.Sprintf("%s.go", packageName))
+	f, err := os.OpenFile(filePath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644)
+	if err != nil {
+		panic(err)
+	}
+
+	writeLine(f, "package %s", packageName)
+	writeLine(f, "")
+	writeLine(f, "import (")
+	writeLine(f, "\t\"encoding/xml\"")
+	writeLine(f, ")")
+	writeLine(f, "")
+	writeLine(f, "type Element interface {")
+	writeLine(f, "\tName() string")
+	writeLine(f, "\tNameSpace() string")
+	writeLine(f, "\tSetNameSpace(string, bool)")
+	writeLine(f, "\tAttributes() []*xml.Attr")
+	writeLine(f, "\tSetAttribute(xml.Name, string)")
+	writeLine(f, "\tHasCharData() bool")
+	writeLine(f, "\tCharData() string")
+	writeLine(f, "\tSetCharData(string)")
+	writeLine(f, "\tHasChildren() bool")
+	writeLine(f, "\tReadNamedChildren() []*NamedChannel")
+	writeLine(f, "\tChild(string) Element")
+	writeLine(f, "\tNewChild(string) Element")
+	writeLine(f, "\tNewAsyncChild(string) (Element, func())")
+	writeLine(f, "}")
+	writeLine(f, "")
+	writeLine(f, "type NamedChannel struct {")
+	writeLine(f, "\tName string")
+	writeLine(f, "\tChannel <-chan Element")
+	writeLine(f, "}")
+	writeLine(f, "")
+	writeLine(f, "const (")
+	writeLine(f, "\tXMLNSAttrName = \"xmlns\"")
+	writeLine(f, ")")
+
+	if err := f.Close(); err != nil {
+		panic(err)
+	}
+}
+
 func write(configPath string, elems []*element) {
 	fileName := strings.Replace(filepath.Base(configPath), ".xml", ".go", 1)
 	filePath := filepath.Join(packagePath, fileName)
 	fmt.Println("Writing: ", filePath)
 
-	f, err := os.Create(filePath)
+	f, err := os.OpenFile(filePath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644)
 	if err != nil {
 		panic(err)
 	}
 
 	writeContent(f, elems)
 	if err := f.Close(); err != nil {
-		panic(err)
-	}
-
-	if err := os.Chmod(filePath, 0755); err != nil {
 		panic(err)
 	}
 }
@@ -568,53 +610,6 @@ func writeMethods(w io.Writer, name string, elem *element) {
 
 		writeLine(w, "")
 		writeMethods(w, fmt.Sprintf("%s%s", name, capitalName(child)), child)
-	}
-}
-
-func writeCommonTypes() {
-	filePath := filepath.Join(packagePath, fmt.Sprintf("%s.go", packageName))
-	f, err := os.Create(filePath)
-	if err != nil {
-		panic(err)
-	}
-
-	writeLine(f, "package %s", packageName)
-	writeLine(f, "")
-	writeLine(f, "import (")
-	writeLine(f, "\t\"encoding/xml\"")
-	writeLine(f, ")")
-	writeLine(f, "")
-	writeLine(f, "type Element interface {")
-	writeLine(f, "\tName() string")
-	writeLine(f, "\tNameSpace() string")
-	writeLine(f, "\tSetNameSpace(string, bool)")
-	writeLine(f, "\tAttributes() []*xml.Attr")
-	writeLine(f, "\tSetAttribute(xml.Name, string)")
-	writeLine(f, "\tHasCharData() bool")
-	writeLine(f, "\tCharData() string")
-	writeLine(f, "\tSetCharData(string)")
-	writeLine(f, "\tHasChildren() bool")
-	writeLine(f, "\tReadNamedChildren() []*NamedChannel")
-	writeLine(f, "\tChild(string) Element")
-	writeLine(f, "\tNewChild(string) Element")
-	writeLine(f, "\tNewAsyncChild(string) (Element, func())")
-	writeLine(f, "}")
-	writeLine(f, "")
-	writeLine(f, "type NamedChannel struct {")
-	writeLine(f, "\tName string")
-	writeLine(f, "\tChannel <-chan Element")
-	writeLine(f, "}")
-	writeLine(f, "")
-	writeLine(f, "const (")
-	writeLine(f, "\tXMLNSAttrName = \"xmlns\"")
-	writeLine(f, ")")
-
-	if err := f.Close(); err != nil {
-		panic(err)
-	}
-
-	if err := os.Chmod(filePath, 0755); err != nil {
-		panic(err)
 	}
 }
 

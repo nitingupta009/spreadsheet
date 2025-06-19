@@ -69,7 +69,7 @@ func (xe *Editor) edit(namedChannels []*types.NamedChannel) error {
 				}
 			}
 
-			return xe.flush()
+			return nil
 		}
 
 		if err != nil {
@@ -132,6 +132,10 @@ func (xe *Editor) editElem(elem types.Element) error {
 		return err
 	}
 
+	if err := xe.flush(); err != nil {
+		return err
+	}
+
 	switch {
 	case elem.HasCharData() && elem.HasChildren():
 		return fmt.Errorf("found both chardata and child elements")
@@ -151,11 +155,17 @@ func (xe *Editor) editElem(elem types.Element) error {
 		return err
 
 	case elem.HasChildren():
-		if _, err := fmt.Fprintf(xe.w, "<%s%s>", prefixedName, attrStr); err != nil {
+		if _, err := fmt.Fprintf(xe.buf, "<%s%s>", prefixedName, attrStr); err != nil {
 			return err
 		}
 
 		if err := xe.edit(elem.ReadNamedChildren()); err != nil {
+			return err
+		}
+
+		if xe.buf.Len() > 0 {
+			xe.discard()
+			_, err := fmt.Fprintf(xe.w, "<%s%s/>", prefixedName, attrStr)
 			return err
 		}
 
@@ -221,6 +231,10 @@ func (xe *Editor) addElem(elem types.Element) error {
 		return err
 	}
 
+	if err := xe.flush(); err != nil {
+		return err
+	}
+
 	switch {
 	case elem.HasCharData() && elem.HasChildren():
 		return fmt.Errorf("found both chardata and child elements")
@@ -230,7 +244,7 @@ func (xe *Editor) addElem(elem types.Element) error {
 		return err
 
 	case elem.HasChildren():
-		if _, err := fmt.Fprintf(xe.w, "<%s%s>", prefixedName, attrStr); err != nil {
+		if _, err := fmt.Fprintf(xe.buf, "<%s%s>", prefixedName, attrStr); err != nil {
 			return err
 		}
 
@@ -240,6 +254,12 @@ func (xe *Editor) addElem(elem types.Element) error {
 					return err
 				}
 			}
+		}
+
+		if xe.buf.Len() > 0 {
+			xe.discard()
+			_, err := fmt.Fprintf(xe.w, "<%s%s/>", prefixedName, attrStr)
+			return err
 		}
 
 		_, err := fmt.Fprintf(xe.w, "</%s>", prefixedName)
@@ -274,6 +294,10 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 		return err
 	}
 
+	if err := xe.flush(); err != nil {
+		return err
+	}
+
 	if xe.isNextEndElement() {
 		startElem, err := xe.next()
 		if err == nil {
@@ -288,7 +312,7 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 		return err
 	}
 
-	if _, err := fmt.Fprintf(xe.w, "<%s%s>", prefixedName, attrStr); err != nil {
+	if _, err := fmt.Fprintf(xe.buf, "<%s%s>", prefixedName, attrStr); err != nil {
 		return err
 	}
 
@@ -303,7 +327,9 @@ func (xe *Editor) keepElem(elem *xml.StartElement) error {
 		}
 	}
 
-	if err := xe.flush(); err != nil {
+	if xe.buf.Len() > 0 {
+		xe.discard()
+		_, err := fmt.Fprintf(xe.w, "<%s%s/>", prefixedName, attrStr)
 		return err
 	}
 
@@ -321,11 +347,7 @@ func (xe *Editor) next() (*xml.StartElement, error) {
 
 		switch decoded := token.(type) {
 		case xml.StartElement:
-			if err := xe.flush(); err != nil {
-				return nil, err
-			} else {
-				return &decoded, nil
-			}
+			return &decoded, nil
 		case xml.EndElement:
 			return nil, io.EOF
 		case xml.CharData:

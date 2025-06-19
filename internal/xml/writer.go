@@ -1,6 +1,7 @@
 package xml
 
 import (
+	"bytes"
 	"encoding/xml"
 	"fmt"
 	"io"
@@ -11,6 +12,7 @@ import (
 
 type Writer struct {
 	w        io.Writer
+	buf      *bytes.Buffer
 	nsGroups *NameSpaceGroups
 }
 
@@ -19,7 +21,7 @@ const (
 )
 
 func NewWriter(w io.Writer) *Writer {
-	return &Writer{w: w, nsGroups: NewNameSpaceGroups()}
+	return &Writer{w: w, buf: &bytes.Buffer{}, nsGroups: NewNameSpaceGroups()}
 }
 
 func (xw *Writer) Write(elem types.Element) error {
@@ -57,6 +59,10 @@ func (xw *Writer) writeElem(elem types.Element) error {
 		return err
 	}
 
+	if err := xw.flush(); err != nil {
+		return err
+	}
+
 	switch {
 	case elem.HasCharData() && elem.HasChildren():
 		return fmt.Errorf("found both chardata and child elements")
@@ -66,7 +72,7 @@ func (xw *Writer) writeElem(elem types.Element) error {
 		return err
 
 	case elem.HasChildren():
-		if _, err := fmt.Fprintf(xw.w, "<%s%s>", prefixedName, attrStr); err != nil {
+		if _, err := fmt.Fprintf(xw.buf, "<%s%s>", prefixedName, attrStr); err != nil {
 			return err
 		}
 
@@ -78,6 +84,12 @@ func (xw *Writer) writeElem(elem types.Element) error {
 			}
 		}
 
+		if xw.buf.Len() > 0 {
+			xw.buf.Reset()
+			_, err := fmt.Fprintf(xw.w, "<%s%s/>", prefixedName, attrStr)
+			return err
+		}
+
 		_, err := fmt.Fprintf(xw.w, "</%s>", prefixedName)
 		return err
 
@@ -85,4 +97,17 @@ func (xw *Writer) writeElem(elem types.Element) error {
 		_, err := fmt.Fprintf(xw.w, "<%s%s/>", prefixedName, attrStr)
 		return err
 	}
+}
+
+func (xw *Writer) flush() error {
+	if xw.buf.Len() <= 0 {
+		return nil
+	}
+
+	if _, err := io.Copy(xw.w, xw.buf); err != nil {
+		return err
+	}
+
+	xw.buf.Reset()
+	return nil
 }

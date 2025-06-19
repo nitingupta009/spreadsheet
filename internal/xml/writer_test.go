@@ -16,9 +16,18 @@ func TestWriterWrite(t *testing.T) {
 	elem.SetNameSpaceAttribute(defaultNS)
 	elem.SetNameSpacePrefixAttribute("r", prefixNS)
 	elem.NewDimension().SetRef("B2:D3")
+	elem.NewSheetData()
+	elem.NewTableParts().SetCount("0")
+
+	buf := &bytes.Buffer{}
+	expected := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:D3"/><sheetData/><tableParts count="0"/></worksheet>`
+
+	assert.Nil(t, NewWriter(buf).Write(elem))
+	assert.Equal(t, expected, buf.String())
 
 	rowCh := make(chan types.Element, 2)
-	elem.NewSheetData().SetRowWriteCh(rowCh)
+	elem.SheetData().SetRowWriteCh(rowCh)
 	row1 := &types.WorksheetSheetDataRow{}
 	row1.SetNameSpace("name-space/default", false)
 	row1.SetR("2")
@@ -64,10 +73,9 @@ func TestWriterWrite(t *testing.T) {
 	tableParts.NewTablePart().SetId(prefixNS, "rId1")
 	tableParts.NewTablePart().SetId(prefixNS, "rId2")
 
-	buf := &bytes.Buffer{}
-	err := NewWriter(buf).Write(elem)
-	assert.Nil(t, err)
-	expected := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+	buf.Reset()
+	assert.Nil(t, NewWriter(buf).Write(elem))
+	expected = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:D3"/><sheetData><row r="2" spans="2:4"><c r="B2" t="s"><v>0</v></c><c r="C2" t="inlineStr"><is><t>Cell 2</t></is></c><c r="D2" t="inlineStr"><is><r><t>Cell 3</t></r><r><rPr><b/></rPr><t xml:space="preserve"> - Total</t></r></is></c></row><row r="3" spans="2:4"><c r="B3"><v>1</v></c><c r="C3"><v>2.5</v></c><c r="D3" t="str"><f>SUM(B3:C3)</f><v>3.5</v></c></row></sheetData><tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts></worksheet>`
 
 	assert.Equal(t, expected, buf.String())

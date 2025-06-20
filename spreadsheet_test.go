@@ -8,11 +8,10 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestSpreadsheetNew(t *testing.T) {
+func TestSpreadsheet(t *testing.T) {
 	f, err := os.CreateTemp(".", "*.xlsx")
 	assert.Nil(t, err)
 	assert.Nil(t, f.Close())
-
 	defer os.Remove(f.Name())
 
 	spr := New()

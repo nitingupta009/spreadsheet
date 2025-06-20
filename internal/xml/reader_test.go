@@ -39,15 +39,14 @@ func TestReaderRead(t *testing.T) {
 	assert.Equal(t, "rId2", tablePartList[1].GetId("name-space/r"))
 }
 
-func TestReadAsync(t *testing.T) {
+func TestReaderReadAsync(t *testing.T) {
 	r := strings.NewReader(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="name-space/default" xmlns:r="name-space/r"><dimension ref="B2:D3"/><sheetData><row r="2" spans="2:4"><c r="B2" t="s"><v>0</v></c><c r="C2" t="inlineStr"><is><t>Cell 2</t></is></c><c r="D2" t="inlineStr"><is><r><t>Cell 3</t></r><r><rPr><b/></rPr><t xml:space="preserve"> - Total</t></r></is></c></row><row r="3" spans="2:4"><c r="B3"><v>1</v></c><c r="C3"><v>2.5</v></c><c r="D3" t="str"><f>SUM(B3:C3)</f><v>3.5</v></c></row></sheetData><tableParts count="2"><tablePart r:id="rId1"/><tablePart r:id="rId2"/></tableParts></worksheet>`)
 
 	elem := &types.Worksheet{}
 	rowCh := make(chan *types.WorksheetSheetDataRow, 2)
-	resultCh := make(chan error, 1)
 	elem.NewSheetData().SetRowReadCh(rowCh)
-	resultCh <- NewReader(r).ReadAsync(elem, []string{"sheetData", "row"})
+	assert.Nil(t, NewReader(r).ReadAsync(elem, []string{"sheetData", "row"}))
 
 	row1, ok := <-rowCh
 	assert.True(t, ok)
@@ -89,8 +88,4 @@ func TestReadAsync(t *testing.T) {
 	assert.Equal(t, "str", c2s[2].GetT())
 	assert.Equal(t, "SUM(B3:C3)", c2s[2].F().CharData())
 	assert.Equal(t, "3.5", c2s[2].V().CharData())
-
-	err, ok := <-resultCh
-	assert.True(t, ok)
-	assert.Nil(t, err)
 }

@@ -64,7 +64,7 @@ func (zi *zipItem) writeTo(zw *zip.Writer) error {
 	case zi.xo != nil:
 		return zi.write(zw)
 	default:
-		return fmt.Errorf("unexpected error occurred while writing package")
+		return fmt.Errorf("unexpected error occurred while writing zip item '%s'", zi.path)
 	}
 }
 

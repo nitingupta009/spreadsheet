@@ -15,6 +15,8 @@ type Worksheet struct {
 	cellRange *CellRange
 }
 
+type WorksheetState string
+
 const (
 	wsPathFormat        = "xl/worksheets/sheet%d.xml"
 	wsContentType       = "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"
@@ -22,6 +24,14 @@ const (
 	wsRelType           = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
 	wsRelTypeSuffix     = "/relationships/worksheet"
 )
+
+const (
+	WorksheetStateVisible    WorksheetState = "visible"
+	WorksheetStateHidden     WorksheetState = "hidden"
+	WorksheetStateVeryHidden WorksheetState = "veryHidden"
+)
+
+var worksheetStateValues = []WorksheetState{WorksheetStateVisible, WorksheetStateHidden, WorksheetStateVeryHidden}
 
 func (wb *Workbook) newWorksheet(name string) {
 	ws := &Worksheet{wb: wb, xo: &types.Worksheet{}, cellRange: NewCellRangeFromString("A1")}
@@ -105,6 +115,26 @@ func (ws *Worksheet) Name() string {
 	return ws.sheet.GetName()
 }
 
+func (ws *Worksheet) GetState() WorksheetState {
+	if ws == nil || ws.sheet == nil {
+		return WorksheetStateVisible
+	}
+
+	return WorksheetState(ws.sheet.GetState()).clean()
+}
+
+func (ws *Worksheet) SetState(state WorksheetState) {
+	if ws == nil || ws.sheet == nil {
+		return
+	}
+
+	if state != state.clean() {
+		return
+	}
+
+	ws.sheet.SetState(string(state))
+}
+
 func (ws *Worksheet) setDimension(cellRange *CellRange) {
 	if cellRange == nil {
 		cellRange = NewCellRangeFromString("A1")
@@ -112,4 +142,14 @@ func (ws *Worksheet) setDimension(cellRange *CellRange) {
 
 	ws.cellRange = cellRange
 	ws.xo.Dimension().SetRef(cellRange.String())
+}
+
+func (state WorksheetState) clean() WorksheetState {
+	for _, v := range worksheetStateValues {
+		if state == v {
+			return state
+		}
+	}
+
+	return WorksheetStateVisible
 }

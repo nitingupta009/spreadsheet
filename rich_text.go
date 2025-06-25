@@ -1220,6 +1220,10 @@ func (phpr *PhoneticPr) SetCharType(value CharType) {
 		return
 	}
 
+	if value != value.clean() {
+		return
+	}
+
 	if value == CharTypeFullWidthKatakana {
 		phpr.xo.RemoveType()
 		return
@@ -1238,6 +1242,10 @@ func (phpr *PhoneticPr) Alignment() Alignment {
 
 func (phpr *PhoneticPr) SetAlignment(value Alignment) {
 	if phpr == nil || phpr.xo == nil {
+		return
+	}
+
+	if value != value.clean() {
 		return
 	}
 

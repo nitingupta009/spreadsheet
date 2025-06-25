@@ -16,13 +16,14 @@ type relationships struct {
 }
 
 const (
-	pkgRelsPath         = "_rels/.rels"
-	relsDir             = "_rels"
-	relsExt             = ".rels"
-	relsContentType     = "application/vnd.openxmlformats-package.relationships+xml"
-	relsNameSpace       = "http://schemas.openxmlformats.org/package/2006/relationships"
-	relsNameSpacePrefix = "r"
-	relsIdFormat        = "rId%d"
+	pkgRelsPath            = "_rels/.rels"
+	relsDir                = "_rels"
+	relsExt                = ".rels"
+	relsContentType        = "application/vnd.openxmlformats-package.relationships+xml"
+	relsNameSpace          = "http://schemas.openxmlformats.org/package/2006/relationships"
+	relsNameSpacePrefix    = "r"
+	relsIdFormat           = "rId%d"
+	relsTargetModeExternal = "External"
 )
 
 func (spr *Spreadsheet) newPkgRels() {
@@ -102,7 +103,7 @@ func (rels *relationships) add(rType, target string, targetMode bool) string {
 	rel.SetType(rType)
 	rel.SetTarget(target)
 	if targetMode {
-		rel.SetTargetMode(types.RelationshipsRelationshipTargetModeExternal)
+		rel.SetTargetMode(relsTargetModeExternal)
 	}
 
 	return id

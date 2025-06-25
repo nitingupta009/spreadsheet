@@ -22,8 +22,6 @@ const (
 	RelationshipsRelationshipTypeAttrName       = "Type"
 	RelationshipsRelationshipTargetAttrName     = "Target"
 	RelationshipsRelationshipTargetModeAttrName = "TargetMode"
-	RelationshipsRelationshipTargetModeInternal = "Internal"
-	RelationshipsRelationshipTargetModeExternal = "External"
 )
 
 func (xo *Relationships) Name() string {

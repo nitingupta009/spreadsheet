@@ -39,6 +39,7 @@ func (wb *Workbook) newWorksheet(name string) {
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
 	ws.xo.NewDimension().SetRef("A1")
 	ws.xo.NewSheetData()
+	wb.wsSlice = append(wb.wsSlice, ws)
 	wb.wsMap[name] = ws
 
 	relType := wb.rels.getTypeWithSuffix(wsRelTypeSuffix)
@@ -97,6 +98,7 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 	}
 
 	ws.rels = rels
+	wb.wsSlice = append(wb.wsSlice, ws)
 	wb.wsMap[sheet.GetName()] = ws
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {

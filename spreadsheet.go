@@ -157,7 +157,7 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 		return err
 	}
 
-	if len(spr.wb.wsMap) == 0 {
+	if len(spr.wb.wsSlice) == 0 {
 		spr.wb.newWorksheet("Sheet1")
 	}
 

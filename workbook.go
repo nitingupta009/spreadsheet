@@ -12,6 +12,7 @@ type Workbook struct {
 	xo                *types.Workbook
 	rels              *relationships
 	sst               *sharedStrings
+	wsSlice           []*Worksheet
 	wsMap             map[string]*Worksheet
 	maxSheetId        int
 	maxSheetPathIndex int
@@ -66,6 +67,8 @@ func (spr *Spreadsheet) readWorkbook() error {
 		xo.NewSheets()
 	}
 
+	spr.wb = wb
+	spr.cTypes.setOverride(wbPath, wbContentType, false)
 	rels, err := spr.readRels(wbPath)
 	if err != nil {
 		return err
@@ -76,26 +79,20 @@ func (spr *Spreadsheet) readWorkbook() error {
 	}
 
 	wb.rels = rels
-
-	if err := wb.readWorksheets(); err != nil {
-		return err
-	}
-
-	spr.wb = wb
-	spr.cTypes.setOverride(wbPath, wbContentType, false)
-	return nil
+	return wb.readWorksheets()
 }
 
 func (wb *Workbook) readWorksheets() error {
-	sheets := wb.xo.Sheets()
-	for i, sheet := range sheets.Sheets() {
+	sheets := wb.xo.Sheets().Sheets()
+	validSheets := make([]*types.WorkbookSheetsSheet, 0, len(sheets))
+	for _, sheet := range sheets {
 		rId := sheet.GetId(wb.rels.xo.NameSpace())
 		wsPath := wb.rels.getTargetForId(rId)
 		if wsPath == "" {
-			sheets.DeleteSheet(i)
 			continue
 		}
 
+		validSheets = append(validSheets, sheet)
 		if err := wb.readWorksheet(sheet, wsPath); err != nil {
 			return err
 		}
@@ -115,7 +112,64 @@ func (wb *Workbook) readWorksheets() error {
 		}
 	}
 
+	wb.xo.Sheets().UpdateSheets(validSheets)
 	return nil
+}
+
+func (wb *Workbook) NewWorksheet(name string) (*Worksheet, error) {
+	if wb == nil || wb.xo == nil {
+		return nil, fmt.Errorf("malformed workbook")
+	}
+
+	if ws, ok := wb.wsMap[name]; ok {
+		return ws, fmt.Errorf("worksheet '%s' already exists", name)
+	}
+
+	wb.newWorksheet(name)
+	return wb.wsMap[name], nil
+}
+
+func (wb *Workbook) Worksheet(name string) *Worksheet {
+	if wb == nil {
+		return nil
+	}
+
+	return wb.wsMap[name]
+}
+
+func (wb *Workbook) WorksheetNames() []string {
+	if wb == nil || wb.xo == nil {
+		return nil
+	}
+
+	names := make([]string, len(wb.wsSlice))
+	for i, ws := range wb.wsSlice {
+		names[i] = ws.sheet.GetName()
+	}
+
+	return names
+}
+
+func (wb *Workbook) nextSheetId() int {
+	wb.maxSheetId += 1
+	return wb.maxSheetId
+}
+
+func (wb *Workbook) nextSheetPath() string {
+	wb.maxSheetPathIndex += 1
+	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
+}
+
+func (wb *Workbook) getSst() *sharedStrings {
+	if wb.sst != nil {
+		return wb.sst
+	}
+
+	if err := wb.readSharedStrings(); err != nil {
+		wb.newSharedStrings()
+	}
+
+	return wb.sst
 }
 
 func (wb *Workbook) rebuildSharedParts() error {
@@ -128,7 +182,7 @@ func (wb *Workbook) rebuildSharedParts() error {
 		siIndexMap = make(map[string]int, len(wb.sst.xo.Sis()))
 	}
 
-	for _, ws := range wb.wsMap {
+	for _, ws := range wb.wsSlice {
 		var spans string
 		if ws.cellRange != nil && ws.cellRange.first != nil && ws.cellRange.last != nil {
 			spans = fmt.Sprintf("%d:%d", ws.cellRange.first.colNum, ws.cellRange.last.colNum)
@@ -220,60 +274,4 @@ func (wb *Workbook) rebuildSharedParts() error {
 	}
 
 	return nil
-}
-
-func (wb *Workbook) NewWorksheet(name string) (*Worksheet, error) {
-	if wb == nil || wb.xo == nil {
-		return nil, fmt.Errorf("malformed workbook")
-	}
-
-	if ws, ok := wb.wsMap[name]; ok {
-		return ws, fmt.Errorf("worksheet '%s' already exists", name)
-	}
-
-	wb.newWorksheet(name)
-	return wb.wsMap[name], nil
-}
-
-func (wb *Workbook) Worksheet(name string) *Worksheet {
-	if wb == nil {
-		return nil
-	}
-
-	return wb.wsMap[name]
-}
-
-func (wb *Workbook) WorksheetNames() []string {
-	if wb == nil {
-		return nil
-	}
-
-	names := make([]string, 0, len(wb.wsMap))
-	for name := range wb.wsMap {
-		names = append(names, name)
-	}
-
-	return names
-}
-
-func (wb *Workbook) nextSheetId() int {
-	wb.maxSheetId += 1
-	return wb.maxSheetId
-}
-
-func (wb *Workbook) nextSheetPath() string {
-	wb.maxSheetPathIndex += 1
-	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
-}
-
-func (wb *Workbook) getSst() *sharedStrings {
-	if wb.sst != nil {
-		return wb.sst
-	}
-
-	if err := wb.readSharedStrings(); err != nil {
-		wb.newSharedStrings()
-	}
-
-	return wb.sst
 }

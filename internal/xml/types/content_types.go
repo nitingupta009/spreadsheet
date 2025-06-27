@@ -189,10 +189,6 @@ func (xo *ContentTypes) UpdateDefaults(cxos []*ContentTypesDefault) {
 	xo.defaults = cxos
 }
 
-func (xo *ContentTypes) DeleteDefault(i int) {
-	xo.defaults = append(xo.defaults[:i], xo.defaults[i+1:]...)
-}
-
 func (xo *ContentTypes) Overrides() []*ContentTypesOverride {
 	return xo.overrides
 }
@@ -205,10 +201,6 @@ func (xo *ContentTypes) NewOverride() *ContentTypesOverride {
 
 func (xo *ContentTypes) UpdateOverrides(cxos []*ContentTypesOverride) {
 	xo.overrides = cxos
-}
-
-func (xo *ContentTypes) DeleteOverride(i int) {
-	xo.overrides = append(xo.overrides[:i], xo.overrides[i+1:]...)
 }
 
 func (xo *ContentTypesDefault) Name() string {

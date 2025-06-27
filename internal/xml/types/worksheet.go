@@ -872,10 +872,6 @@ func (xo *WorksheetSheetDataRow) UpdateCs(cxos []*WorksheetSheetDataRowC) {
 	xo.cs = cxos
 }
 
-func (xo *WorksheetSheetDataRow) DeleteC(i int) {
-	xo.cs = append(xo.cs[:i], xo.cs[i+1:]...)
-}
-
 func (xo *WorksheetSheetDataRow) ExtLst() *ExtLst {
 	return xo.extLst
 }
@@ -1784,10 +1780,6 @@ func (xo *WorksheetSheetDataRowCIs) UpdateRichTextRuns(cxos []*RichTextRun) {
 	xo.richTextRuns = cxos
 }
 
-func (xo *WorksheetSheetDataRowCIs) DeleteRichTextRun(i int) {
-	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
-}
-
 func (xo *WorksheetSheetDataRowCIs) RPhs() []*RPh {
 	return xo.rPhs
 }
@@ -1800,10 +1792,6 @@ func (xo *WorksheetSheetDataRowCIs) NewRPh() *RPh {
 
 func (xo *WorksheetSheetDataRowCIs) UpdateRPhs(cxos []*RPh) {
 	xo.rPhs = cxos
-}
-
-func (xo *WorksheetSheetDataRowCIs) DeleteRPh(i int) {
-	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
 }
 
 func (xo *WorksheetSheetDataRowCIs) PhoneticPr() *PhoneticPr {
@@ -1969,10 +1957,6 @@ func (xo *WorksheetTableParts) NewTablePart() *WorksheetTablePartsTablePart {
 
 func (xo *WorksheetTableParts) UpdateTableParts(cxos []*WorksheetTablePartsTablePart) {
 	xo.tableParts = cxos
-}
-
-func (xo *WorksheetTableParts) DeleteTablePart(i int) {
-	xo.tableParts = append(xo.tableParts[:i], xo.tableParts[i+1:]...)
 }
 
 func (xo *WorksheetTablePartsTablePart) Name() string {

@@ -160,10 +160,6 @@ func (xo *Relationships) UpdateRelationships(cxos []*RelationshipsRelationship) 
 	xo.relationships = cxos
 }
 
-func (xo *Relationships) DeleteRelationship(i int) {
-	xo.relationships = append(xo.relationships[:i], xo.relationships[i+1:]...)
-}
-
 func (xo *RelationshipsRelationship) Name() string {
 	return RelationshipsRelationshipTagName
 }

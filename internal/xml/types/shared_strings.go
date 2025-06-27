@@ -212,10 +212,6 @@ func (xo *Sst) UpdateSis(cxos []*SstSi) {
 	xo.sis = cxos
 }
 
-func (xo *Sst) DeleteSi(i int) {
-	xo.sis = append(xo.sis[:i], xo.sis[i+1:]...)
-}
-
 func (xo *Sst) ExtLst() *ExtLst {
 	return xo.extLst
 }
@@ -440,10 +436,6 @@ func (xo *SstSi) UpdateRichTextRuns(cxos []*RichTextRun) {
 	xo.richTextRuns = cxos
 }
 
-func (xo *SstSi) DeleteRichTextRun(i int) {
-	xo.richTextRuns = append(xo.richTextRuns[:i], xo.richTextRuns[i+1:]...)
-}
-
 func (xo *SstSi) RPhs() []*RPh {
 	return xo.rPhs
 }
@@ -456,10 +448,6 @@ func (xo *SstSi) NewRPh() *RPh {
 
 func (xo *SstSi) UpdateRPhs(cxos []*RPh) {
 	xo.rPhs = cxos
-}
-
-func (xo *SstSi) DeleteRPh(i int) {
-	xo.rPhs = append(xo.rPhs[:i], xo.rPhs[i+1:]...)
 }
 
 func (xo *SstSi) PhoneticPr() *PhoneticPr {

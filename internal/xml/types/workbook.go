@@ -363,10 +363,6 @@ func (xo *WorkbookSheets) UpdateSheets(cxos []*WorkbookSheetsSheet) {
 	xo.sheets = cxos
 }
 
-func (xo *WorkbookSheets) DeleteSheet(i int) {
-	xo.sheets = append(xo.sheets[:i], xo.sheets[i+1:]...)
-}
-
 func (xo *WorkbookSheetsSheet) Name() string {
 	return WorkbookSheetsSheetTagName
 }
@@ -651,10 +647,6 @@ func (xo *WorkbookDefinedNames) NewDefinedName() *WorkbookDefinedNamesDefinedNam
 
 func (xo *WorkbookDefinedNames) UpdateDefinedNames(cxos []*WorkbookDefinedNamesDefinedName) {
 	xo.definedNames = cxos
-}
-
-func (xo *WorkbookDefinedNames) DeleteDefinedName(i int) {
-	xo.definedNames = append(xo.definedNames[:i], xo.definedNames[i+1:]...)
 }
 
 func (xo *WorkbookDefinedNamesDefinedName) Name() string {

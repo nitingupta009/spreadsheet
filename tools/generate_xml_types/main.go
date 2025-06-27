@@ -578,11 +578,6 @@ func writeMethods(w io.Writer, name string, elem *element) {
 			writeLine(w, "func (xo *%s) Update%ss(cxos []*%s) {", name, childName, childTypeName)
 			writeLine(w, "\txo.%ss = cxos", childLowerName)
 			writeLine(w, "}")
-
-			writeLine(w, "")
-			writeLine(w, "func (xo *%s) Delete%s(i int) {", name, childName)
-			writeLine(w, "\txo.%ss = append(xo.%ss[:i], xo.%ss[i+1:]...)", childLowerName, childLowerName, childLowerName)
-			writeLine(w, "}")
 		default:
 			writeLine(w, "")
 			writeLine(w, "func (xo *%s) %s() *%s {", name, childName, childTypeName)

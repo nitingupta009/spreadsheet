@@ -15,13 +15,12 @@ const (
 	sstContentType   = "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"
 	sstRelType       = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
 	sstRelTypeSuffix = "/relationships/sharedStrings"
-	sstNameSpace     = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 )
 
 func (wb *Workbook) newSharedStrings() {
 	sst := &sharedStrings{xo: &types.Sst{}}
-	sst.xo.SetNameSpace(sstNameSpace, false)
-	sst.xo.SetNameSpaceAttribute(sstNameSpace)
+	sst.xo.SetNameSpace(wb.xo.NameSpace(), false)
+	sst.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
 	wb.sst = sst
 	wb.rels.add(sstRelType, sstPath, false)
 	wb.spr.cTypes.setOverride(sstPath, sstContentType, false)

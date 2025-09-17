@@ -31,6 +31,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	wb.xo.SetNameSpace(wbNameSpace, false)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
 	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
+	wb.xo.NewWorkbookPr()
 	wb.xo.NewSheets()
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)

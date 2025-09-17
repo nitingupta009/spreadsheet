@@ -1,10 +1,78 @@
 <elements>
   <element tag="workbook">
+    <element tag="fileVersion">
+      <attribute name="appName"/>
+      <attribute name="lastEdited"/>
+      <attribute name="lowestEdited"/>
+      <attribute name="rupBuild"/>
+      <attribute name="codeName"/>
+    </element>
+    <element tag="fileSharing">
+      <attribute name="readOnlyRecommended"/>
+      <attribute name="userName"/>
+      <attribute name="reservationPassword"/>
+    </element>
+    <element tag="workbookPr">
+      <attribute name="date1904"/>
+      <attribute name="showObjects"/>
+      <attribute name="showBorderUnselectedTables"/>
+      <attribute name="filterPrivacy"/>
+      <attribute name="promptedSolutions"/>
+      <attribute name="showInkAnnotation"/>
+      <attribute name="backupFile"/>
+      <attribute name="saveExternalLinkValues"/>
+      <attribute name="updateLinks"/>
+      <attribute name="codeName"/>
+      <attribute name="hidePivotFieldList"/>
+      <attribute name="showPivotChartFilter"/>
+      <attribute name="allowRefreshQuery"/>
+      <attribute name="publishItems"/>
+      <attribute name="checkCompatibility"/>
+      <attribute name="autoCompressPictures"/>
+      <attribute name="refreshAllConnections"/>
+      <attribute name="defaultThemeVersion"/>
+    </element>
+    <element tag="workbookProtection">
+      <attribute name="workbookPassword"/>
+      <attribute name="revisionsPassword"/>
+      <attribute name="lockStructure"/>
+      <attribute name="lockWindows"/>
+      <attribute name="lockRevision"/>
+    </element>
+    <element tag="bookViews">
+      <element tag="workbookView" multiple="1">
+        <attribute name="visibility"/>
+        <attribute name="minimized"/>
+        <attribute name="showHorizontalScroll"/>
+        <attribute name="showVerticalScroll"/>
+        <attribute name="showSheetTabs"/>
+        <attribute name="xWindow"/>
+        <attribute name="yWindow"/>
+        <attribute name="windowWidth"/>
+        <attribute name="windowHeight"/>
+        <attribute name="tabRatio"/>
+        <attribute name="firstSheet"/>
+        <attribute name="activeTab"/>
+        <attribute name="autoFilterDateGrouping"/>
+        <element name="ExtLst" shared="1"/>
+      </element>
+    </element>
     <element tag="sheets">
       <element tag="sheet" multiple="1">
         <attribute name="name"/>
         <attribute name="sheetId"/>
         <attribute name="state"/>
+        <attribute name="id" namespace="1"/>
+      </element>
+    </element>
+    <element tag="functionGroups">
+      <attribute name="builtInGroupCount"/>
+      <element tag="functionGroup" multiple="1">
+        <attribute name="name"/>
+      </element>
+    </element>
+    <element tag="externalReferences">
+      <element tag="externalReference" multiple="1">
         <attribute name="id" namespace="1"/>
       </element>
     </element>
@@ -27,5 +95,97 @@
         <attribute name="workbookParameter"/>
       </element>
     </element>
+    <element tag="calcPr">
+      <attribute name="calcId"/>
+      <attribute name="calcMode"/>
+      <attribute name="fullCalcOnLoad"/>
+      <attribute name="refMode"/>
+      <attribute name="iterate"/>
+      <attribute name="iterateCount"/>
+      <attribute name="iterateDelta"/>
+      <attribute name="fullPrecision"/>
+      <attribute name="calcCompleted"/>
+      <attribute name="calcOnSave"/>
+      <attribute name="concurrentCalc"/>
+      <attribute name="concurrentManualCount"/>
+      <attribute name="forceFullCalc"/>
+    </element>
+    <element tag="oleSize">
+      <attribute name="ref"/>
+    </element>
+    <element tag="customWorkbookViews">
+      <element tag="customWorkbookView" multiple="1">
+        <attribute name="name"/>
+        <attribute name="guid"/>
+        <attribute name="autoUpdate"/>
+        <attribute name="mergeInterval"/>
+        <attribute name="changesSavedWin"/>
+        <attribute name="onlySync"/>
+        <attribute name="personalView"/>
+        <attribute name="includePrintSettings"/>
+        <attribute name="includeHiddenRowCol"/>
+        <attribute name="maximized"/>
+        <attribute name="minimized"/>
+        <attribute name="showHorizontalScroll"/>
+        <attribute name="showVerticalScroll"/>
+        <attribute name="showSheetTabs"/>
+        <attribute name="xWindow"/>
+        <attribute name="yWindow"/>
+        <attribute name="windowWidth"/>
+        <attribute name="windowHeight"/>
+        <attribute name="tabRatio"/>
+        <attribute name="activeSheetId"/>
+        <attribute name="showFormulaBar"/>
+        <attribute name="showStatusbar"/>
+        <attribute name="showComments"/>
+        <attribute name="showObjects"/>
+        <element name="ExtLst" shared="1"/>
+      </element>
+    </element>
+    <element tag="pivotCaches">
+      <element tag="pivotCache" multiple="1">
+        <attribute name="cacheId"/>
+        <attribute name="id" namespace="1"/>
+      </element>
+    </element>
+    <element tag="smartTagPr">
+      <attribute name="embed"/>
+      <attribute name="show"/>
+    </element>
+    <element tag="smartTagTypes">
+      <element tag="smartTagType" multiple="1">
+        <attribute name="namespaceUri"/>
+        <attribute name="name"/>
+        <attribute name="url"/>
+      </element>
+    </element>
+    <element tag="webPublishing">
+      <attribute name="css"/>
+      <attribute name="thicket"/>
+      <attribute name="longFileNames"/>
+      <attribute name="vml"/>
+      <attribute name="allowPng"/>
+      <attribute name="targetScreenSize"/>
+      <attribute name="dpi"/>
+      <attribute name="codePage"/>
+    </element>
+    <element tag="fileRecoveryPr">
+      <attribute name="autoRecover"/>
+      <attribute name="crashSave"/>
+      <attribute name="dataExtractLoad"/>
+      <attribute name="repairLoad"/>
+    </element>
+    <element tag="webPublishObjects">
+      <attribute name="count"/>
+      <element tag="webPublishObject" multiple="1">
+        <attribute name="id"/>
+        <attribute name="divId"/>
+        <attribute name="sourceObject"/>
+        <attribute name="destinationFile"/>
+        <attribute name="title"/>
+        <attribute name="autoRepublish"/>
+      </element>
+    </element>
+    <element name="ExtLst" shared="1"/>
   </element>
 </elements>

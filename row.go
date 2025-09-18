@@ -232,6 +232,10 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 			colStart = colEnd
 		}
 
+		if row.sst != rw.ws.wb.getSst() {
+			cell.copySharedString()
+		}
+
 		cs = append(cs, cell.xo)
 	}
 

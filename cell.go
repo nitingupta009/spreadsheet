@@ -255,23 +255,10 @@ func (cell *Cell) RichText() *RichText {
 		return nil
 	}
 
-	switch cell.Type() {
-	case CellTypeInlineStr:
+	cell.copySharedString()
+	if cell.Type() == CellTypeInlineStr {
 		if is := cell.xo.Is(); is != nil {
 			return &RichText{xo: is}
-		}
-	case CellTypeSharedStr:
-		if v := cell.xo.V(); v != nil {
-			if str := v.CharData(); str != "" {
-				var index int
-				if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
-					if rtFrom := cell.row.sst.getRichTextAt(index); rtFrom != nil {
-						rt := cell.NewRichText()
-						rt.copyFrom(rtFrom)
-						return rt
-					}
-				}
-			}
 		}
 	}
 
@@ -295,6 +282,22 @@ func (cell *Cell) isEmpty() bool {
 	}
 
 	return false
+}
+
+func (cell *Cell) copySharedString() {
+	if cell.Type() == CellTypeSharedStr {
+		if v := cell.xo.V(); v != nil {
+			if str := v.CharData(); str != "" {
+				var index int
+				if n, err := fmt.Sscanf(str, "%d", &index); n == 1 && err == nil {
+					if rtFrom := cell.row.sst.getRichTextAt(index); rtFrom != nil {
+						rt := cell.NewRichText()
+						rt.copyFrom(rtFrom)
+					}
+				}
+			}
+		}
+	}
 }
 
 func NewCellRange(first, last *CellRef) *CellRange {

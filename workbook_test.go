@@ -27,8 +27,10 @@ func TestWorkbook(t *testing.T) {
 	assert.NotNil(t, spr.wb.rels)
 	assert.NotNil(t, spr.zipItemMap[wbPath])
 	assert.NotNil(t, spr.zipItemMap[wbRelsPath])
-	assert.Len(t, spr.cTypes.xo.Overrides(), 1)
+	assert.NotNil(t, spr.zipItemMap[themePath])
+	assert.Len(t, spr.cTypes.xo.Overrides(), 2)
 	assert.Len(t, spr.rels.xo.Relationships(), 1)
+	assert.Len(t, spr.wb.rels.xo.Relationships(), 1)
 
 	wb := spr.wb
 	assert.Equal(t, wbNameSpace, wb.xo.NameSpace())
@@ -45,7 +47,7 @@ func TestWorkbook(t *testing.T) {
 	assert.NotNil(t, ws2)
 
 	assert.Len(t, wb.xo.Sheets().Sheets(), 2)
-	assert.Len(t, wb.rels.xo.Relationships(), 2)
+	assert.Len(t, wb.rels.xo.Relationships(), 3)
 	assert.Equal(t, ws, wb.Worksheet("sheet1"))
 	assert.Equal(t, ws2, wb.Worksheet("sheet2"))
 	assert.Equal(t, []string{"sheet1", "sheet2"}, wb.WorksheetNames())
@@ -58,7 +60,7 @@ func TestWorkbook(t *testing.T) {
 
 	wb = spr.wb
 	assert.NotNil(t, wb.rels)
-	assert.Len(t, wb.rels.xo.Relationships(), 2)
+	assert.Len(t, wb.rels.xo.Relationships(), 3)
 	assert.Len(t, wb.xo.Sheets().Sheets(), 2)
 	assert.NotNil(t, wb.Worksheet("sheet1"))
 	assert.NotNil(t, wb.Worksheet("sheet2"))

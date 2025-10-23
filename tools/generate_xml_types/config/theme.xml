@@ -1,0 +1,488 @@
+<elements>
+  <element tag="theme">
+    <attribute name="name"/>
+    <element tag="themeElements">
+      <element tag="clrScheme">
+        <attribute name="name"/>
+        <element tag="dk1">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="lt1">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="dk2">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="lt2">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="accent1">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="accent2">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="accent3">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="accent4">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="accent5">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="accent6">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="hlink">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element tag="folHlink">
+          <element name="ScrgbClr" shared="1"/>
+          <element name="SrgbClr" shared="1"/>
+          <element name="HslClr" shared="1"/>
+          <element name="SysClr" shared="1"/>
+          <element name="SchemeClr" shared="1"/>
+          <element name="PrstClr" shared="1"/>
+        </element>
+        <element name="ExtLst" shared="1"/>
+      </element>
+      <element tag="fontScheme">
+        <attribute name="name"/>
+        <element tag="majorFont">
+          <element name="Latin" shared="1"/>
+          <element name="Ea" shared="1"/>
+          <element name="Cs" shared="1"/>
+          <element name="Font" shared="1" multiple="1"/>
+          <element name="ExtLst" shared="1"/>
+        </element>
+        <element tag="minorFont">
+          <element name="Latin" shared="1"/>
+          <element name="Ea" shared="1"/>
+          <element name="Cs" shared="1"/>
+          <element name="Font" shared="1" multiple="1"/>
+          <element name="ExtLst" shared="1"/>
+        </element>
+        <element name="ExtLst" shared="1"/>
+      </element>
+      <element tag="fmtScheme">
+        <attribute name="name"/>
+        <element tag="fillStyleLst">
+          <element tag="noFill" multiple="1"/>
+          <element name="SolidFill" shared="1" multiple="1"/>
+          <element name="GradFill" shared="1" multiple="1"/>
+          <element tag="blipFill" multiple="1">
+            <attribute name="dpi"/>
+            <attribute name="rotWithShape"/>
+            <element tag="blip">
+              <attribute name="embed" namespace="1"/>
+              <attribute name="link" namespace="1"/>
+              <attribute name="cstate"/>
+              <element tag="alphaBiLevel">
+                <attribute name="thresh"/>
+              </element>
+              <element tag="alphaCeiling"/>
+              <element tag="alphaFloor"/>
+              <element tag="alphaInv">
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="alphaMod"/>
+              <element tag="alphaModFix">
+                <attribute name="amt"/>
+              </element>
+              <element tag="alphaRepl">
+                <attribute name="a"/>
+              </element>
+              <element tag="biLevel">
+                <attribute name="thresh"/>
+              </element>
+              <element tag="blur">
+                <attribute name="rad"/>
+                <attribute name="grow"/>
+              </element>
+              <element tag="clrChange">
+                <attribute name="useA"/>
+                <element tag="clrFrom">
+                  <element name="ScrgbClr" shared="1"/>
+                  <element name="SrgbClr" shared="1"/>
+                  <element name="HslClr" shared="1"/>
+                  <element name="SysClr" shared="1"/>
+                  <element name="SchemeClr" shared="1"/>
+                  <element name="PrstClr" shared="1"/>
+                </element>
+                <element tag="clrTo">
+                  <element name="ScrgbClr" shared="1"/>
+                  <element name="SrgbClr" shared="1"/>
+                  <element name="HslClr" shared="1"/>
+                  <element name="SysClr" shared="1"/>
+                  <element name="SchemeClr" shared="1"/>
+                  <element name="PrstClr" shared="1"/>
+                </element>
+              </element>
+              <element tag="clrRepl">
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="duotone">
+                <element name="ScrgbClr" shared="1" multiple="1"/>
+                <element name="SrgbClr" shared="1" multiple="1"/>
+                <element name="HslClr" shared="1" multiple="1"/>
+                <element name="SysClr" shared="1" multiple="1"/>
+                <element name="SchemeClr" shared="1" multiple="1"/>
+                <element name="PrstClr" shared="1" multiple="1"/>
+              </element>
+              <element tag="grayscl"/>
+              <element tag="hsl">
+                <attribute name="hue"/>
+                <attribute name="sat"/>
+                <attribute name="lum"/>
+              </element>
+              <element tag="lum">
+                <attribute name="bright"/>
+                <attribute name="contrast"/>
+              </element>
+              <element tag="tint">
+                <attribute name="hue"/>
+                <attribute name="amt"/>
+              </element>
+              <element name="ExtLst" shared="1"/>
+            </element>
+            <element tag="srcRect">
+              <attribute name="l"/>
+              <attribute name="t"/>
+              <attribute name="r"/>
+              <attribute name="b"/>
+            </element>
+            <element tag="tile">
+              <attribute name="tx"/>
+              <attribute name="ty"/>
+              <attribute name="sx"/>
+              <attribute name="sy"/>
+              <attribute name="flip"/>
+              <attribute name="algn"/>
+            </element>
+            <element tag="stretch">
+              <element tag="fillRect">
+                <attribute name="l"/>
+                <attribute name="t"/>
+                <attribute name="r"/>
+                <attribute name="b"/>
+              </element>
+            </element>
+          </element>
+          <element name="PattFill" shared="1" multiple="1"/>
+          <element tag="grpFill" multiple="1"/>
+        </element>
+        <element tag="lnStyleLst">
+          <element tag="ln" multiple="1">
+            <attribute name="w"/>
+            <attribute name="cap"/>
+            <attribute name="cmpd"/>
+            <attribute name="algn"/>
+            <element tag="noFill"/>
+            <element name="SolidFill" shared="1"/>
+            <element name="GradFill" shared="1"/>
+            <element name="pattFill" shared="1"/>
+            <element tag="prstDash">
+              <attribute name="val"/>
+            </element>
+            <element tag="custDash">
+              <element tag="ds" multiple="1">
+                <attribute name="d"/>
+                <attribute name="sp"/>
+              </element>
+            </element>
+            <element tag="round"/>
+            <element tag="bevel"/>
+            <element tag="miter">
+              <attribute name="lim"/>
+            </element>
+            <element tag="headEnd">
+              <attribute name="type"/>
+              <attribute name="w"/>
+              <attribute name="len"/>
+            </element>
+            <element tag="tailEnd">
+              <attribute name="type"/>
+              <attribute name="w"/>
+              <attribute name="len"/>
+            </element>
+            <element name="ExtLst" shared="1"/>
+          </element>
+        </element>
+        <element tag="effectStyleLst">
+          <element tag="effectStyle" multiple="1">
+            <element tag="effectLst">
+              <element tag="blur">
+                <attribute name="rad"/>
+                <attribute name="grow"/>
+              </element>
+              <element tag="glow">
+                <attribute name="rad"/>
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="innerShdw">
+                <attribute name="blurRad"/>
+                <attribute name="dist"/>
+                <attribute name="dir"/>
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="outerShdw">
+                <attribute name="blurRad"/>
+                <attribute name="dist"/>
+                <attribute name="dir"/>
+                <attribute name="sx"/>
+                <attribute name="sy"/>
+                <attribute name="kx"/>
+                <attribute name="ky"/>
+                <attribute name="algn"/>
+                <attribute name="rotWithShape"/>
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="prstShdw">
+                <attribute name="prst"/>
+                <attribute name="dist"/>
+                <attribute name="dir"/>
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="reflection">
+                <attribute name="blurRad"/>
+                <attribute name="stA"/>
+                <attribute name="stPos"/>
+                <attribute name="endA"/>
+                <attribute name="endPos"/>
+                <attribute name="dist"/>
+                <attribute name="dir"/>
+                <attribute name="fadeDir"/>
+                <attribute name="sx"/>
+                <attribute name="sy"/>
+                <attribute name="kx"/>
+                <attribute name="ky"/>
+                <attribute name="algn"/>
+                <attribute name="rotWithShape"/>
+              </element>
+              <element tag="softEdge">
+                <attribute name="rad"/>
+              </element>
+            </element>
+            <element tag="effectDag">
+              <attribute name="type"/>
+              <attribute name="name"/>
+            </element>
+            <element tag="scene3d"/>
+            <element tag="sp3d">
+              <attribute name="z"/>
+              <attribute name="extrusionH"/>
+              <attribute name="contourW"/>
+              <attribute name="prstMaterial"/>
+            </element>
+          </element>
+        </element>
+        <element tag="bgFillStyleLst">
+          <element tag="noFill" multiple="1"/>
+          <element name="SolidFill" shared="1" multiple="1"/>
+          <element name="GradFill" shared="1" multiple="1"/>
+          <element tag="blipFill" multiple="1">
+            <attribute name="dpi"/>
+            <attribute name="rotWithShape"/>
+            <element tag="blip">
+              <attribute name="embed" namespace="1"/>
+              <attribute name="link" namespace="1"/>
+              <attribute name="cstate"/>
+              <element tag="alphaBiLevel">
+                <attribute name="thresh"/>
+              </element>
+              <element tag="alphaCeiling"/>
+              <element tag="alphaFloor"/>
+              <element tag="alphaInv">
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="alphaMod"/>
+              <element tag="alphaModFix">
+                <attribute name="amt"/>
+              </element>
+              <element tag="alphaRepl">
+                <attribute name="a"/>
+              </element>
+              <element tag="biLevel">
+                <attribute name="thresh"/>
+              </element>
+              <element tag="blur">
+                <attribute name="rad"/>
+                <attribute name="grow"/>
+              </element>
+              <element tag="clrChange">
+                <attribute name="useA"/>
+                <element tag="clrFrom">
+                  <element name="ScrgbClr" shared="1"/>
+                  <element name="SrgbClr" shared="1"/>
+                  <element name="HslClr" shared="1"/>
+                  <element name="SysClr" shared="1"/>
+                  <element name="SchemeClr" shared="1"/>
+                  <element name="PrstClr" shared="1"/>
+                </element>
+                <element tag="clrTo">
+                  <element name="ScrgbClr" shared="1"/>
+                  <element name="SrgbClr" shared="1"/>
+                  <element name="HslClr" shared="1"/>
+                  <element name="SysClr" shared="1"/>
+                  <element name="SchemeClr" shared="1"/>
+                  <element name="PrstClr" shared="1"/>
+                </element>
+              </element>
+              <element tag="clrRepl">
+                <element name="ScrgbClr" shared="1"/>
+                <element name="SrgbClr" shared="1"/>
+                <element name="HslClr" shared="1"/>
+                <element name="SysClr" shared="1"/>
+                <element name="SchemeClr" shared="1"/>
+                <element name="PrstClr" shared="1"/>
+              </element>
+              <element tag="duotone">
+                <element name="ScrgbClr" shared="1" multiple="1"/>
+                <element name="SrgbClr" shared="1" multiple="1"/>
+                <element name="HslClr" shared="1" multiple="1"/>
+                <element name="SysClr" shared="1" multiple="1"/>
+                <element name="SchemeClr" shared="1" multiple="1"/>
+                <element name="PrstClr" shared="1" multiple="1"/>
+              </element>
+              <element tag="grayscl"/>
+              <element tag="hsl">
+                <attribute name="hue"/>
+                <attribute name="sat"/>
+                <attribute name="lum"/>
+              </element>
+              <element tag="lum">
+                <attribute name="bright"/>
+                <attribute name="contrast"/>
+              </element>
+              <element tag="tint">
+                <attribute name="hue"/>
+                <attribute name="amt"/>
+              </element>
+              <element name="ExtLst" shared="1"/>
+            </element>
+            <element tag="srcRect">
+              <attribute name="l"/>
+              <attribute name="t"/>
+              <attribute name="r"/>
+              <attribute name="b"/>
+            </element>
+            <element tag="tile">
+              <attribute name="tx"/>
+              <attribute name="ty"/>
+              <attribute name="sx"/>
+              <attribute name="sy"/>
+              <attribute name="flip"/>
+              <attribute name="algn"/>
+            </element>
+            <element tag="stretch">
+              <element tag="fillRect">
+                <attribute name="l"/>
+                <attribute name="t"/>
+                <attribute name="r"/>
+                <attribute name="b"/>
+              </element>
+            </element>
+          </element>
+          <element name="PattFill" shared="1" multiple="1"/>
+          <element tag="grpFill" multiple="1"/>
+        </element>
+      </element>
+      <element name="ExtLst" shared="1"/>
+    </element>
+    <element tag="objectDefaults"/>
+    <element tag="extraClrSchemeLst"/>
+    <element tag="custClrLst"/>
+    <element name="ExtLst" shared="1"/>
+  </element>
+</elements>

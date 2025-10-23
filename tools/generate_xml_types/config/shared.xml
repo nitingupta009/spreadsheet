@@ -64,5 +64,353 @@
     <attribute name="type"/>
     <attribute name="alignment"/>
   </element>
+  <element tag="solidFill">
+    <element name="ScrgbClr" shared="1"/>
+    <element name="SrgbClr" shared="1"/>
+    <element name="HslClr" shared="1"/>
+    <element name="SysClr" shared="1"/>
+    <element name="SchemeClr" shared="1"/>
+    <element name="PrstClr" shared="1"/>
+  </element>
+  <element tag="gradFill">
+    <attribute name="flip"/>
+    <attribute name="rotWithShape"/>
+    <element tag="gsLst">
+      <element tag="gs" multiple="1">
+        <attribute name="pos"/>
+        <element name="ScrgbClr" shared="1"/>
+        <element name="SrgbClr" shared="1"/>
+        <element name="HslClr" shared="1"/>
+        <element name="SysClr" shared="1"/>
+        <element name="SchemeClr" shared="1"/>
+        <element name="PrstClr" shared="1"/>
+      </element>
+    </element>
+    <element tag="lin">
+      <attribute name="ang"/>
+      <attribute name="scaled"/>
+    </element>
+    <element tag="path">
+      <attribute name="path"/>
+      <element tag="fillToRect">
+        <attribute name="l"/>
+        <attribute name="t"/>
+        <attribute name="r"/>
+        <attribute name="b"/>
+      </element>
+    </element>
+    <element tag="tileRect">
+      <attribute name="l"/>
+      <attribute name="t"/>
+      <attribute name="r"/>
+      <attribute name="b"/>
+    </element>
+  </element>
+  <element tag="pattFill">
+    <attribute name="prst"/>
+    <element tag="fgClr">
+      <element name="ScrgbClr" shared="1"/>
+      <element name="SrgbClr" shared="1"/>
+      <element name="HslClr" shared="1"/>
+      <element name="SysClr" shared="1"/>
+      <element name="SchemeClr" shared="1"/>
+      <element name="PrstClr" shared="1"/>
+    </element>
+    <element tag="bgClr">
+      <element name="ScrgbClr" shared="1"/>
+      <element name="SrgbClr" shared="1"/>
+      <element name="HslClr" shared="1"/>
+      <element name="SysClr" shared="1"/>
+      <element name="SchemeClr" shared="1"/>
+      <element name="PrstClr" shared="1"/>
+    </element>
+  </element>
+  <element tag="scrgbClr">
+    <attribute name="r"/>
+    <attribute name="g"/>
+    <attribute name="b"/>
+    <element name="Tint" shared="1"/>
+    <element name="Shade" shared="1"/>
+    <element name="Comp" shared="1"/>
+    <element name="Inv" shared="1"/>
+    <element name="Gray" shared="1"/>
+    <element name="Alpha" shared="1"/>
+    <element name="AlphaOff" shared="1"/>
+    <element name="AlphaMod" shared="1"/>
+    <element name="Hue" shared="1"/>
+    <element name="HueOff" shared="1"/>
+    <element name="HueMod" shared="1"/>
+    <element name="Sat" shared="1"/>
+    <element name="SatOff" shared="1"/>
+    <element name="SatMod" shared="1"/>
+    <element name="Lum" shared="1"/>
+    <element name="LumOff" shared="1"/>
+    <element name="LumMod" shared="1"/>
+    <element name="Red" shared="1"/>
+    <element name="RedOff" shared="1"/>
+    <element name="RedMod" shared="1"/>
+    <element name="Green" shared="1"/>
+    <element name="GreenOff" shared="1"/>
+    <element name="GreenMod" shared="1"/>
+    <element name="Blue" shared="1"/>
+    <element name="BlueOff" shared="1"/>
+    <element name="BlueMod" shared="1"/>
+    <element name="Gamma" shared="1"/>
+    <element name="InvGamma" shared="1"/>
+  </element>
+  <element tag="srgbClr">
+    <attribute name="val"/>
+    <element name="Tint" shared="1"/>
+    <element name="Shade" shared="1"/>
+    <element name="Comp" shared="1"/>
+    <element name="Inv" shared="1"/>
+    <element name="Gray" shared="1"/>
+    <element name="Alpha" shared="1"/>
+    <element name="AlphaOff" shared="1"/>
+    <element name="AlphaMod" shared="1"/>
+    <element name="Hue" shared="1"/>
+    <element name="HueOff" shared="1"/>
+    <element name="HueMod" shared="1"/>
+    <element name="Sat" shared="1"/>
+    <element name="SatOff" shared="1"/>
+    <element name="SatMod" shared="1"/>
+    <element name="Lum" shared="1"/>
+    <element name="LumOff" shared="1"/>
+    <element name="LumMod" shared="1"/>
+    <element name="Red" shared="1"/>
+    <element name="RedOff" shared="1"/>
+    <element name="RedMod" shared="1"/>
+    <element name="Green" shared="1"/>
+    <element name="GreenOff" shared="1"/>
+    <element name="GreenMod" shared="1"/>
+    <element name="Blue" shared="1"/>
+    <element name="BlueOff" shared="1"/>
+    <element name="BlueMod" shared="1"/>
+    <element name="Gamma" shared="1"/>
+    <element name="InvGamma" shared="1"/>
+  </element>
+  <element tag="hslClr">
+    <attribute name="hue"/>
+    <attribute name="sat"/>
+    <attribute name="lum"/>
+    <element name="Tint" shared="1"/>
+    <element name="Shade" shared="1"/>
+    <element name="Comp" shared="1"/>
+    <element name="Inv" shared="1"/>
+    <element name="Gray" shared="1"/>
+    <element name="Alpha" shared="1"/>
+    <element name="AlphaOff" shared="1"/>
+    <element name="AlphaMod" shared="1"/>
+    <element name="Hue" shared="1"/>
+    <element name="HueOff" shared="1"/>
+    <element name="HueMod" shared="1"/>
+    <element name="Sat" shared="1"/>
+    <element name="SatOff" shared="1"/>
+    <element name="SatMod" shared="1"/>
+    <element name="Lum" shared="1"/>
+    <element name="LumOff" shared="1"/>
+    <element name="LumMod" shared="1"/>
+    <element name="Red" shared="1"/>
+    <element name="RedOff" shared="1"/>
+    <element name="RedMod" shared="1"/>
+    <element name="Green" shared="1"/>
+    <element name="GreenOff" shared="1"/>
+    <element name="GreenMod" shared="1"/>
+    <element name="Blue" shared="1"/>
+    <element name="BlueOff" shared="1"/>
+    <element name="BlueMod" shared="1"/>
+    <element name="Gamma" shared="1"/>
+    <element name="InvGamma" shared="1"/>
+  </element>
+  <element tag="sysClr">
+    <attribute name="val"/>
+    <attribute name="lastClr"/>
+    <element name="Tint" shared="1"/>
+    <element name="Shade" shared="1"/>
+    <element name="Comp" shared="1"/>
+    <element name="Inv" shared="1"/>
+    <element name="Gray" shared="1"/>
+    <element name="Alpha" shared="1"/>
+    <element name="AlphaOff" shared="1"/>
+    <element name="AlphaMod" shared="1"/>
+    <element name="Hue" shared="1"/>
+    <element name="HueOff" shared="1"/>
+    <element name="HueMod" shared="1"/>
+    <element name="Sat" shared="1"/>
+    <element name="SatOff" shared="1"/>
+    <element name="SatMod" shared="1"/>
+    <element name="Lum" shared="1"/>
+    <element name="LumOff" shared="1"/>
+    <element name="LumMod" shared="1"/>
+    <element name="Red" shared="1"/>
+    <element name="RedOff" shared="1"/>
+    <element name="RedMod" shared="1"/>
+    <element name="Green" shared="1"/>
+    <element name="GreenOff" shared="1"/>
+    <element name="GreenMod" shared="1"/>
+    <element name="Blue" shared="1"/>
+    <element name="BlueOff" shared="1"/>
+    <element name="BlueMod" shared="1"/>
+    <element name="Gamma" shared="1"/>
+    <element name="InvGamma" shared="1"/>
+  </element>
+  <element tag="schemeClr">
+    <attribute name="val"/>
+    <element name="Tint" shared="1"/>
+    <element name="Shade" shared="1"/>
+    <element name="Comp" shared="1"/>
+    <element name="Inv" shared="1"/>
+    <element name="Gray" shared="1"/>
+    <element name="Alpha" shared="1"/>
+    <element name="AlphaOff" shared="1"/>
+    <element name="AlphaMod" shared="1"/>
+    <element name="Hue" shared="1"/>
+    <element name="HueOff" shared="1"/>
+    <element name="HueMod" shared="1"/>
+    <element name="Sat" shared="1"/>
+    <element name="SatOff" shared="1"/>
+    <element name="SatMod" shared="1"/>
+    <element name="Lum" shared="1"/>
+    <element name="LumOff" shared="1"/>
+    <element name="LumMod" shared="1"/>
+    <element name="Red" shared="1"/>
+    <element name="RedOff" shared="1"/>
+    <element name="RedMod" shared="1"/>
+    <element name="Green" shared="1"/>
+    <element name="GreenOff" shared="1"/>
+    <element name="GreenMod" shared="1"/>
+    <element name="Blue" shared="1"/>
+    <element name="BlueOff" shared="1"/>
+    <element name="BlueMod" shared="1"/>
+    <element name="Gamma" shared="1"/>
+    <element name="InvGamma" shared="1"/>
+  </element>
+  <element tag="prstClr">
+    <attribute name="val"/>
+    <element name="Tint" shared="1"/>
+    <element name="Shade" shared="1"/>
+    <element name="Comp" shared="1"/>
+    <element name="Inv" shared="1"/>
+    <element name="Gray" shared="1"/>
+    <element name="Alpha" shared="1"/>
+    <element name="AlphaOff" shared="1"/>
+    <element name="AlphaMod" shared="1"/>
+    <element name="Hue" shared="1"/>
+    <element name="HueOff" shared="1"/>
+    <element name="HueMod" shared="1"/>
+    <element name="Sat" shared="1"/>
+    <element name="SatOff" shared="1"/>
+    <element name="SatMod" shared="1"/>
+    <element name="Lum" shared="1"/>
+    <element name="LumOff" shared="1"/>
+    <element name="LumMod" shared="1"/>
+    <element name="Red" shared="1"/>
+    <element name="RedOff" shared="1"/>
+    <element name="RedMod" shared="1"/>
+    <element name="Green" shared="1"/>
+    <element name="GreenOff" shared="1"/>
+    <element name="GreenMod" shared="1"/>
+    <element name="Blue" shared="1"/>
+    <element name="BlueOff" shared="1"/>
+    <element name="BlueMod" shared="1"/>
+    <element name="Gamma" shared="1"/>
+    <element name="InvGamma" shared="1"/>
+  </element>
+  <element tag="tint">
+    <attribute name="val"/>
+  </element>
+  <element tag="shade">
+    <attribute name="val"/>
+  </element>
+  <element tag="comp"/>
+  <element tag="inv"/>
+  <element tag="gray"/>
+  <element tag="alpha">
+    <attribute name="val"/>
+  </element>
+  <element tag="alphaOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="alphaMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="hue">
+    <attribute name="val"/>
+  </element>
+  <element tag="hueOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="hueMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="sat">
+    <attribute name="val"/>
+  </element>
+  <element tag="satOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="satMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="lum">
+    <attribute name="val"/>
+  </element>
+  <element tag="lumOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="lumMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="red">
+    <attribute name="val"/>
+  </element>
+  <element tag="redOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="redMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="green">
+    <attribute name="val"/>
+  </element>
+  <element tag="greenOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="greenMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="blue">
+    <attribute name="val"/>
+  </element>
+  <element tag="blueOff">
+    <attribute name="val"/>
+  </element>
+  <element tag="blueMod">
+    <attribute name="val"/>
+  </element>
+  <element tag="gamma"/>
+  <element tag="invGamma"/>
+  <element tag="latin">
+    <attribute name="typeface"/>
+    <attribute name="panose"/>
+    <attribute name="pitchFamily"/>
+    <attribute name="charset"/>
+  </element>
+  <element tag="ea">
+    <attribute name="typeface"/>
+    <attribute name="panose"/>
+    <attribute name="pitchFamily"/>
+    <attribute name="charset"/>
+  </element>
+  <element tag="cs">
+    <attribute name="typeface"/>
+    <attribute name="panose"/>
+    <attribute name="pitchFamily"/>
+    <attribute name="charset"/>
+  </element>
+  <element tag="font">
+    <attribute name="script"/>
+    <attribute name="typeface"/>
+  </element>
   <element tag="extLst"/>
 </elements>

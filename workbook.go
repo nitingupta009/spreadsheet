@@ -38,6 +38,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
 	spr.addZipItem(wbPath, wb.xo)
 	wb.rels = spr.newRels(wbPath)
+	wb.newTheme("Default")
 }
 
 func (spr *Spreadsheet) readWorkbook() error {

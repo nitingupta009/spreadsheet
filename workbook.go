@@ -39,6 +39,7 @@ func (spr *Spreadsheet) newWorkbook() {
 	spr.addZipItem(wbPath, wb.xo)
 	wb.rels = spr.newRels(wbPath)
 	wb.newTheme("Default")
+	wb.newStyles()
 }
 
 func (spr *Spreadsheet) readWorkbook() error {

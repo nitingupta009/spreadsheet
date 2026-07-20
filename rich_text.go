@@ -40,7 +40,7 @@ type PhoneticPr struct {
 }
 
 type Color struct {
-	xo *types.RichTextRunRPrColor
+	xo *types.Color
 }
 
 type Underline string

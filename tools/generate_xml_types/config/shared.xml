@@ -5,52 +5,20 @@
       <element tag="rFont">
         <attribute name="val"/>
       </element>
-      <element tag="charset">
-        <attribute name="val"/>
-      </element>
-      <element tag="family">
-        <attribute name="val"/>
-      </element>
-      <element tag="b">
-        <attribute name="val"/>
-      </element>
-      <element tag="i">
-        <attribute name="val"/>
-      </element>
-      <element tag="strike">
-        <attribute name="val"/>
-      </element>
-      <element tag="outline">
-        <attribute name="val"/>
-      </element>
-      <element tag="shadow">
-        <attribute name="val"/>
-      </element>
-      <element tag="condense">
-        <attribute name="val"/>
-      </element>
-      <element tag="extend">
-        <attribute name="val"/>
-      </element>
-      <element tag="color">
-        <attribute name="auto"/>
-        <attribute name="indexed"/>
-        <attribute name="rgb"/>
-        <attribute name="theme"/>
-        <attribute name="tint"/>
-      </element>
-      <element tag="sz">
-        <attribute name="val"/>
-      </element>
-      <element tag="u">
-        <attribute name="val"/>
-      </element>
-      <element tag="vertAlign">
-        <attribute name="val"/>
-      </element>
-      <element tag="scheme">
-        <attribute name="val"/>
-      </element>
+      <element name="Charset" shared="1"/>
+      <element name="Family" shared="1"/>
+      <element name="B" shared="1"/>
+      <element name="I" shared="1"/>
+      <element name="Strike" shared="1"/>
+      <element name="Outline" shared="1"/>
+      <element name="Shadow" shared="1"/>
+      <element name="Condense" shared="1"/>
+      <element name="Extend" shared="1"/>
+      <element name="Color" shared="1"/>
+      <element name="Sz" shared="1"/>
+      <element name="U" shared="1"/>
+      <element name="VertAlign" shared="1"/>
+      <element name="Scheme" shared="1"/>
     </element>
     <element name="PlainText" shared="1"/>
   </element>
@@ -63,6 +31,172 @@
     <attribute name="fontId"/>
     <attribute name="type"/>
     <attribute name="alignment"/>
+  </element>
+  <element tag="numFmt">
+    <attribute name="numFmtId"/>
+    <attribute name="formatCode"/>
+  </element>
+  <element tag="font">
+    <element name="FontName" tag="name">
+      <attribute name="val"/>
+    </element>
+    <element name="Charset" shared="1"/>
+    <element name="Family" shared="1"/>
+    <element name="B" shared="1"/>
+    <element name="I" shared="1"/>
+    <element name="Strike" shared="1"/>
+    <element name="Outline" shared="1"/>
+    <element name="Shadow" shared="1"/>
+    <element name="Condense" shared="1"/>
+    <element name="Extend" shared="1"/>
+    <element name="Color" shared="1"/>
+    <element name="Sz" shared="1"/>
+    <element name="U" shared="1"/>
+    <element name="VertAlign" shared="1"/>
+    <element name="Scheme" shared="1"/>
+  </element>
+  <element tag="charset">
+    <attribute name="val"/>
+  </element>
+  <element tag="family">
+    <attribute name="val"/>
+  </element>
+  <element tag="b">
+    <attribute name="val"/>
+  </element>
+  <element tag="i">
+    <attribute name="val"/>
+  </element>
+  <element tag="strike">
+    <attribute name="val"/>
+  </element>
+  <element tag="outline">
+    <attribute name="val"/>
+  </element>
+  <element tag="shadow">
+    <attribute name="val"/>
+  </element>
+  <element tag="condense">
+    <attribute name="val"/>
+  </element>
+  <element tag="extend">
+    <attribute name="val"/>
+  </element>
+  <element tag="color">
+    <attribute name="auto"/>
+    <attribute name="indexed"/>
+    <attribute name="rgb"/>
+    <attribute name="theme"/>
+    <attribute name="tint"/>
+  </element>
+  <element tag="sz">
+    <attribute name="val"/>
+  </element>
+  <element tag="u">
+    <attribute name="val"/>
+  </element>
+  <element tag="vertAlign">
+    <attribute name="val"/>
+  </element>
+  <element tag="scheme">
+    <attribute name="val"/>
+  </element>
+  <element tag="xf">
+    <attribute name="numFmtId"/>
+    <attribute name="fontId"/>
+    <attribute name="fillId"/>
+    <attribute name="borderId"/>
+    <attribute name="xfId"/>
+    <attribute name="quotePrefix"/>
+    <attribute name="pivotButton"/>
+    <attribute name="applyNumberFormat"/>
+    <attribute name="applyFont"/>
+    <attribute name="applyFill"/>
+    <attribute name="applyBorder"/>
+    <attribute name="applyAlignment"/>
+    <attribute name="applyProtection"/>
+    <element name="Alignment" shared="1"/>
+    <element name="Protection" shared="1"/>
+    <element name="ExtLst" shared="1"/>
+  </element>
+  <element tag="alignment">
+    <attribute name="horizontal"/>
+    <attribute name="vertical"/>
+    <attribute name="textRotation"/>
+    <attribute name="wrapText"/>
+    <attribute name="indent"/>
+    <attribute name="relativeIndent"/>
+    <attribute name="justifyLastLine"/>
+    <attribute name="shrinkToFit"/>
+    <attribute name="readingOrder"/>
+  </element>
+  <element tag="protection">
+    <attribute name="locked"/>
+    <attribute name="hidden"/>
+  </element>
+  <element tag="fill">
+    <element tag="patternFill">
+      <attribute name="patternType"/>
+      <element tag="fgColor">
+        <attribute name="auto"/>
+        <attribute name="indexed"/>
+        <attribute name="rgb"/>
+        <attribute name="theme"/>
+        <attribute name="tint"/>
+      </element>
+      <element tag="bgColor">
+        <attribute name="auto"/>
+        <attribute name="indexed"/>
+        <attribute name="rgb"/>
+        <attribute name="theme"/>
+        <attribute name="tint"/>
+      </element>
+    </element>
+    <element tag="gradientFill">
+      <attribute name="type"/>
+      <attribute name="degree"/>
+      <attribute name="left"/>
+      <attribute name="right"/>
+      <attribute name="top"/>
+      <attribute name="bottom"/>
+      <element tag="stop" multiple="1">
+        <attribute name="position"/>
+        <element name="Color" shared="1"/>
+      </element>
+    </element>
+  </element>
+  <element tag="border">
+    <attribute name="diagonalUp"/>
+    <attribute name="diagonalDown"/>
+    <attribute name="outline"/>
+    <element tag="left">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
+    <element tag="right">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
+    <element tag="top">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
+    <element tag="bottom">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
+    <element tag="diagonal">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
+    <element tag="vertical">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
+    <element tag="horizontal">
+      <attribute name="style"/>
+      <element name="Color" shared="1"/>
+    </element>
   </element>
   <element tag="solidFill">
     <element name="ScrgbClr" shared="1"/>
@@ -408,7 +542,7 @@
     <attribute name="pitchFamily"/>
     <attribute name="charset"/>
   </element>
-  <element tag="font">
+  <element name="themeFont" tag="font">
     <attribute name="script"/>
     <attribute name="typeface"/>
   </element>

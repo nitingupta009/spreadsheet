@@ -21,93 +21,23 @@ type RichTextRunRPr struct {
 	nameSpace string
 	attrs     []*xml.Attr
 	rFont     *RichTextRunRPrRFont
-	charset   *RichTextRunRPrCharset
-	family    *RichTextRunRPrFamily
-	b         *RichTextRunRPrB
-	i         *RichTextRunRPrI
-	strike    *RichTextRunRPrStrike
-	outline   *RichTextRunRPrOutline
-	shadow    *RichTextRunRPrShadow
-	condense  *RichTextRunRPrCondense
-	extend    *RichTextRunRPrExtend
-	color     *RichTextRunRPrColor
-	sz        *RichTextRunRPrSz
-	u         *RichTextRunRPrU
-	vertAlign *RichTextRunRPrVertAlign
-	scheme    *RichTextRunRPrScheme
+	charset   *Charset
+	family    *Family
+	b         *B
+	i         *I
+	strike    *Strike
+	outline   *Outline
+	shadow    *Shadow
+	condense  *Condense
+	extend    *Extend
+	color     *Color
+	sz        *Sz
+	u         *U
+	vertAlign *VertAlign
+	scheme    *Scheme
 }
 
 type RichTextRunRPrRFont struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrCharset struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrFamily struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrB struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrI struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrStrike struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrOutline struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrShadow struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrCondense struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrExtend struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrColor struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrSz struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrU struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrVertAlign struct {
-	nameSpace string
-	attrs     []*xml.Attr
-}
-
-type RichTextRunRPrScheme struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
@@ -121,6 +51,214 @@ type RPh struct {
 type PhoneticPr struct {
 	nameSpace string
 	attrs     []*xml.Attr
+}
+
+type NumFmt struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Font struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	fontName  *FontFontName
+	charset   *Charset
+	family    *Family
+	b         *B
+	i         *I
+	strike    *Strike
+	outline   *Outline
+	shadow    *Shadow
+	condense  *Condense
+	extend    *Extend
+	color     *Color
+	sz        *Sz
+	u         *U
+	vertAlign *VertAlign
+	scheme    *Scheme
+}
+
+type FontFontName struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Charset struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Family struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type B struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type I struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Strike struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Outline struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Shadow struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Condense struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Extend struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Color struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Sz struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type U struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type VertAlign struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Scheme struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Xf struct {
+	nameSpace  string
+	attrs      []*xml.Attr
+	alignment  *Alignment
+	protection *Protection
+	extLst     *ExtLst
+}
+
+type Alignment struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Protection struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type Fill struct {
+	nameSpace    string
+	attrs        []*xml.Attr
+	patternFill  *FillPatternFill
+	gradientFill *FillGradientFill
+}
+
+type FillPatternFill struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	fgColor   *FillPatternFillFgColor
+	bgColor   *FillPatternFillBgColor
+}
+
+type FillPatternFillFgColor struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type FillPatternFillBgColor struct {
+	nameSpace string
+	attrs     []*xml.Attr
+}
+
+type FillGradientFill struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	stops     []*FillGradientFillStop
+}
+
+type FillGradientFillStop struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type Border struct {
+	nameSpace  string
+	attrs      []*xml.Attr
+	left       *BorderLeft
+	right      *BorderRight
+	top        *BorderTop
+	bottom     *BorderBottom
+	diagonal   *BorderDiagonal
+	vertical   *BorderVertical
+	horizontal *BorderHorizontal
+}
+
+type BorderLeft struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type BorderRight struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type BorderTop struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type BorderBottom struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type BorderDiagonal struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type BorderVertical struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
+}
+
+type BorderHorizontal struct {
+	nameSpace string
+	attrs     []*xml.Attr
+	color     *Color
 }
 
 type SolidFill struct {
@@ -563,7 +701,7 @@ type Cs struct {
 	attrs     []*xml.Attr
 }
 
-type Font struct {
+type ThemeFont struct {
 	nameSpace string
 	attrs     []*xml.Attr
 }
@@ -574,163 +712,238 @@ type ExtLst struct {
 }
 
 const (
-	PlainTextTagName                   = "t"
-	RichTextRunTagName                 = "r"
-	RichTextRunRPrTagName              = "rPr"
-	RichTextRunRPrRFontTagName         = "rFont"
-	RichTextRunRPrRFontValAttrName     = "val"
-	RichTextRunRPrCharsetTagName       = "charset"
-	RichTextRunRPrCharsetValAttrName   = "val"
-	RichTextRunRPrFamilyTagName        = "family"
-	RichTextRunRPrFamilyValAttrName    = "val"
-	RichTextRunRPrBTagName             = "b"
-	RichTextRunRPrBValAttrName         = "val"
-	RichTextRunRPrITagName             = "i"
-	RichTextRunRPrIValAttrName         = "val"
-	RichTextRunRPrStrikeTagName        = "strike"
-	RichTextRunRPrStrikeValAttrName    = "val"
-	RichTextRunRPrOutlineTagName       = "outline"
-	RichTextRunRPrOutlineValAttrName   = "val"
-	RichTextRunRPrShadowTagName        = "shadow"
-	RichTextRunRPrShadowValAttrName    = "val"
-	RichTextRunRPrCondenseTagName      = "condense"
-	RichTextRunRPrCondenseValAttrName  = "val"
-	RichTextRunRPrExtendTagName        = "extend"
-	RichTextRunRPrExtendValAttrName    = "val"
-	RichTextRunRPrColorTagName         = "color"
-	RichTextRunRPrColorAutoAttrName    = "auto"
-	RichTextRunRPrColorIndexedAttrName = "indexed"
-	RichTextRunRPrColorRgbAttrName     = "rgb"
-	RichTextRunRPrColorThemeAttrName   = "theme"
-	RichTextRunRPrColorTintAttrName    = "tint"
-	RichTextRunRPrSzTagName            = "sz"
-	RichTextRunRPrSzValAttrName        = "val"
-	RichTextRunRPrUTagName             = "u"
-	RichTextRunRPrUValAttrName         = "val"
-	RichTextRunRPrVertAlignTagName     = "vertAlign"
-	RichTextRunRPrVertAlignValAttrName = "val"
-	RichTextRunRPrSchemeTagName        = "scheme"
-	RichTextRunRPrSchemeValAttrName    = "val"
-	RPhTagName                         = "rPh"
-	RPhSbAttrName                      = "sb"
-	RPhEbAttrName                      = "eb"
-	PhoneticPrTagName                  = "phoneticPr"
-	PhoneticPrFontIdAttrName           = "fontId"
-	PhoneticPrTypeAttrName             = "type"
-	PhoneticPrAlignmentAttrName        = "alignment"
-	SolidFillTagName                   = "solidFill"
-	GradFillTagName                    = "gradFill"
-	GradFillFlipAttrName               = "flip"
-	GradFillRotWithShapeAttrName       = "rotWithShape"
-	GradFillGsLstTagName               = "gsLst"
-	GradFillGsLstGsTagName             = "gs"
-	GradFillGsLstGsPosAttrName         = "pos"
-	GradFillLinTagName                 = "lin"
-	GradFillLinAngAttrName             = "ang"
-	GradFillLinScaledAttrName          = "scaled"
-	GradFillPathTagName                = "path"
-	GradFillPathPathAttrName           = "path"
-	GradFillPathFillToRectTagName      = "fillToRect"
-	GradFillPathFillToRectLAttrName    = "l"
-	GradFillPathFillToRectTAttrName    = "t"
-	GradFillPathFillToRectRAttrName    = "r"
-	GradFillPathFillToRectBAttrName    = "b"
-	GradFillTileRectTagName            = "tileRect"
-	GradFillTileRectLAttrName          = "l"
-	GradFillTileRectTAttrName          = "t"
-	GradFillTileRectRAttrName          = "r"
-	GradFillTileRectBAttrName          = "b"
-	PattFillTagName                    = "pattFill"
-	PattFillPrstAttrName               = "prst"
-	PattFillFgClrTagName               = "fgClr"
-	PattFillBgClrTagName               = "bgClr"
-	ScrgbClrTagName                    = "scrgbClr"
-	ScrgbClrRAttrName                  = "r"
-	ScrgbClrGAttrName                  = "g"
-	ScrgbClrBAttrName                  = "b"
-	SrgbClrTagName                     = "srgbClr"
-	SrgbClrValAttrName                 = "val"
-	HslClrTagName                      = "hslClr"
-	HslClrHueAttrName                  = "hue"
-	HslClrSatAttrName                  = "sat"
-	HslClrLumAttrName                  = "lum"
-	SysClrTagName                      = "sysClr"
-	SysClrValAttrName                  = "val"
-	SysClrLastClrAttrName              = "lastClr"
-	SchemeClrTagName                   = "schemeClr"
-	SchemeClrValAttrName               = "val"
-	PrstClrTagName                     = "prstClr"
-	PrstClrValAttrName                 = "val"
-	TintTagName                        = "tint"
-	TintValAttrName                    = "val"
-	ShadeTagName                       = "shade"
-	ShadeValAttrName                   = "val"
-	CompTagName                        = "comp"
-	InvTagName                         = "inv"
-	GrayTagName                        = "gray"
-	AlphaTagName                       = "alpha"
-	AlphaValAttrName                   = "val"
-	AlphaOffTagName                    = "alphaOff"
-	AlphaOffValAttrName                = "val"
-	AlphaModTagName                    = "alphaMod"
-	AlphaModValAttrName                = "val"
-	HueTagName                         = "hue"
-	HueValAttrName                     = "val"
-	HueOffTagName                      = "hueOff"
-	HueOffValAttrName                  = "val"
-	HueModTagName                      = "hueMod"
-	HueModValAttrName                  = "val"
-	SatTagName                         = "sat"
-	SatValAttrName                     = "val"
-	SatOffTagName                      = "satOff"
-	SatOffValAttrName                  = "val"
-	SatModTagName                      = "satMod"
-	SatModValAttrName                  = "val"
-	LumTagName                         = "lum"
-	LumValAttrName                     = "val"
-	LumOffTagName                      = "lumOff"
-	LumOffValAttrName                  = "val"
-	LumModTagName                      = "lumMod"
-	LumModValAttrName                  = "val"
-	RedTagName                         = "red"
-	RedValAttrName                     = "val"
-	RedOffTagName                      = "redOff"
-	RedOffValAttrName                  = "val"
-	RedModTagName                      = "redMod"
-	RedModValAttrName                  = "val"
-	GreenTagName                       = "green"
-	GreenValAttrName                   = "val"
-	GreenOffTagName                    = "greenOff"
-	GreenOffValAttrName                = "val"
-	GreenModTagName                    = "greenMod"
-	GreenModValAttrName                = "val"
-	BlueTagName                        = "blue"
-	BlueValAttrName                    = "val"
-	BlueOffTagName                     = "blueOff"
-	BlueOffValAttrName                 = "val"
-	BlueModTagName                     = "blueMod"
-	BlueModValAttrName                 = "val"
-	GammaTagName                       = "gamma"
-	InvGammaTagName                    = "invGamma"
-	LatinTagName                       = "latin"
-	LatinTypefaceAttrName              = "typeface"
-	LatinPanoseAttrName                = "panose"
-	LatinPitchFamilyAttrName           = "pitchFamily"
-	LatinCharsetAttrName               = "charset"
-	EaTagName                          = "ea"
-	EaTypefaceAttrName                 = "typeface"
-	EaPanoseAttrName                   = "panose"
-	EaPitchFamilyAttrName              = "pitchFamily"
-	EaCharsetAttrName                  = "charset"
-	CsTagName                          = "cs"
-	CsTypefaceAttrName                 = "typeface"
-	CsPanoseAttrName                   = "panose"
-	CsPitchFamilyAttrName              = "pitchFamily"
-	CsCharsetAttrName                  = "charset"
-	FontTagName                        = "font"
-	FontScriptAttrName                 = "script"
-	FontTypefaceAttrName               = "typeface"
-	ExtLstTagName                      = "extLst"
+	PlainTextTagName                      = "t"
+	RichTextRunTagName                    = "r"
+	RichTextRunRPrTagName                 = "rPr"
+	RichTextRunRPrRFontTagName            = "rFont"
+	RichTextRunRPrRFontValAttrName        = "val"
+	RPhTagName                            = "rPh"
+	RPhSbAttrName                         = "sb"
+	RPhEbAttrName                         = "eb"
+	PhoneticPrTagName                     = "phoneticPr"
+	PhoneticPrFontIdAttrName              = "fontId"
+	PhoneticPrTypeAttrName                = "type"
+	PhoneticPrAlignmentAttrName           = "alignment"
+	NumFmtTagName                         = "numFmt"
+	NumFmtNumFmtIdAttrName                = "numFmtId"
+	NumFmtFormatCodeAttrName              = "formatCode"
+	FontTagName                           = "font"
+	FontFontNameTagName                   = "name"
+	FontFontNameValAttrName               = "val"
+	CharsetTagName                        = "charset"
+	CharsetValAttrName                    = "val"
+	FamilyTagName                         = "family"
+	FamilyValAttrName                     = "val"
+	BTagName                              = "b"
+	BValAttrName                          = "val"
+	ITagName                              = "i"
+	IValAttrName                          = "val"
+	StrikeTagName                         = "strike"
+	StrikeValAttrName                     = "val"
+	OutlineTagName                        = "outline"
+	OutlineValAttrName                    = "val"
+	ShadowTagName                         = "shadow"
+	ShadowValAttrName                     = "val"
+	CondenseTagName                       = "condense"
+	CondenseValAttrName                   = "val"
+	ExtendTagName                         = "extend"
+	ExtendValAttrName                     = "val"
+	ColorTagName                          = "color"
+	ColorAutoAttrName                     = "auto"
+	ColorIndexedAttrName                  = "indexed"
+	ColorRgbAttrName                      = "rgb"
+	ColorThemeAttrName                    = "theme"
+	ColorTintAttrName                     = "tint"
+	SzTagName                             = "sz"
+	SzValAttrName                         = "val"
+	UTagName                              = "u"
+	UValAttrName                          = "val"
+	VertAlignTagName                      = "vertAlign"
+	VertAlignValAttrName                  = "val"
+	SchemeTagName                         = "scheme"
+	SchemeValAttrName                     = "val"
+	XfTagName                             = "xf"
+	XfNumFmtIdAttrName                    = "numFmtId"
+	XfFontIdAttrName                      = "fontId"
+	XfFillIdAttrName                      = "fillId"
+	XfBorderIdAttrName                    = "borderId"
+	XfXfIdAttrName                        = "xfId"
+	XfQuotePrefixAttrName                 = "quotePrefix"
+	XfPivotButtonAttrName                 = "pivotButton"
+	XfApplyNumberFormatAttrName           = "applyNumberFormat"
+	XfApplyFontAttrName                   = "applyFont"
+	XfApplyFillAttrName                   = "applyFill"
+	XfApplyBorderAttrName                 = "applyBorder"
+	XfApplyAlignmentAttrName              = "applyAlignment"
+	XfApplyProtectionAttrName             = "applyProtection"
+	AlignmentTagName                      = "alignment"
+	AlignmentHorizontalAttrName           = "horizontal"
+	AlignmentVerticalAttrName             = "vertical"
+	AlignmentTextRotationAttrName         = "textRotation"
+	AlignmentWrapTextAttrName             = "wrapText"
+	AlignmentIndentAttrName               = "indent"
+	AlignmentRelativeIndentAttrName       = "relativeIndent"
+	AlignmentJustifyLastLineAttrName      = "justifyLastLine"
+	AlignmentShrinkToFitAttrName          = "shrinkToFit"
+	AlignmentReadingOrderAttrName         = "readingOrder"
+	ProtectionTagName                     = "protection"
+	ProtectionLockedAttrName              = "locked"
+	ProtectionHiddenAttrName              = "hidden"
+	FillTagName                           = "fill"
+	FillPatternFillTagName                = "patternFill"
+	FillPatternFillPatternTypeAttrName    = "patternType"
+	FillPatternFillFgColorTagName         = "fgColor"
+	FillPatternFillFgColorAutoAttrName    = "auto"
+	FillPatternFillFgColorIndexedAttrName = "indexed"
+	FillPatternFillFgColorRgbAttrName     = "rgb"
+	FillPatternFillFgColorThemeAttrName   = "theme"
+	FillPatternFillFgColorTintAttrName    = "tint"
+	FillPatternFillBgColorTagName         = "bgColor"
+	FillPatternFillBgColorAutoAttrName    = "auto"
+	FillPatternFillBgColorIndexedAttrName = "indexed"
+	FillPatternFillBgColorRgbAttrName     = "rgb"
+	FillPatternFillBgColorThemeAttrName   = "theme"
+	FillPatternFillBgColorTintAttrName    = "tint"
+	FillGradientFillTagName               = "gradientFill"
+	FillGradientFillTypeAttrName          = "type"
+	FillGradientFillDegreeAttrName        = "degree"
+	FillGradientFillLeftAttrName          = "left"
+	FillGradientFillRightAttrName         = "right"
+	FillGradientFillTopAttrName           = "top"
+	FillGradientFillBottomAttrName        = "bottom"
+	FillGradientFillStopTagName           = "stop"
+	FillGradientFillStopPositionAttrName  = "position"
+	BorderTagName                         = "border"
+	BorderDiagonalUpAttrName              = "diagonalUp"
+	BorderDiagonalDownAttrName            = "diagonalDown"
+	BorderOutlineAttrName                 = "outline"
+	BorderLeftTagName                     = "left"
+	BorderLeftStyleAttrName               = "style"
+	BorderRightTagName                    = "right"
+	BorderRightStyleAttrName              = "style"
+	BorderTopTagName                      = "top"
+	BorderTopStyleAttrName                = "style"
+	BorderBottomTagName                   = "bottom"
+	BorderBottomStyleAttrName             = "style"
+	BorderDiagonalTagName                 = "diagonal"
+	BorderDiagonalStyleAttrName           = "style"
+	BorderVerticalTagName                 = "vertical"
+	BorderVerticalStyleAttrName           = "style"
+	BorderHorizontalTagName               = "horizontal"
+	BorderHorizontalStyleAttrName         = "style"
+	SolidFillTagName                      = "solidFill"
+	GradFillTagName                       = "gradFill"
+	GradFillFlipAttrName                  = "flip"
+	GradFillRotWithShapeAttrName          = "rotWithShape"
+	GradFillGsLstTagName                  = "gsLst"
+	GradFillGsLstGsTagName                = "gs"
+	GradFillGsLstGsPosAttrName            = "pos"
+	GradFillLinTagName                    = "lin"
+	GradFillLinAngAttrName                = "ang"
+	GradFillLinScaledAttrName             = "scaled"
+	GradFillPathTagName                   = "path"
+	GradFillPathPathAttrName              = "path"
+	GradFillPathFillToRectTagName         = "fillToRect"
+	GradFillPathFillToRectLAttrName       = "l"
+	GradFillPathFillToRectTAttrName       = "t"
+	GradFillPathFillToRectRAttrName       = "r"
+	GradFillPathFillToRectBAttrName       = "b"
+	GradFillTileRectTagName               = "tileRect"
+	GradFillTileRectLAttrName             = "l"
+	GradFillTileRectTAttrName             = "t"
+	GradFillTileRectRAttrName             = "r"
+	GradFillTileRectBAttrName             = "b"
+	PattFillTagName                       = "pattFill"
+	PattFillPrstAttrName                  = "prst"
+	PattFillFgClrTagName                  = "fgClr"
+	PattFillBgClrTagName                  = "bgClr"
+	ScrgbClrTagName                       = "scrgbClr"
+	ScrgbClrRAttrName                     = "r"
+	ScrgbClrGAttrName                     = "g"
+	ScrgbClrBAttrName                     = "b"
+	SrgbClrTagName                        = "srgbClr"
+	SrgbClrValAttrName                    = "val"
+	HslClrTagName                         = "hslClr"
+	HslClrHueAttrName                     = "hue"
+	HslClrSatAttrName                     = "sat"
+	HslClrLumAttrName                     = "lum"
+	SysClrTagName                         = "sysClr"
+	SysClrValAttrName                     = "val"
+	SysClrLastClrAttrName                 = "lastClr"
+	SchemeClrTagName                      = "schemeClr"
+	SchemeClrValAttrName                  = "val"
+	PrstClrTagName                        = "prstClr"
+	PrstClrValAttrName                    = "val"
+	TintTagName                           = "tint"
+	TintValAttrName                       = "val"
+	ShadeTagName                          = "shade"
+	ShadeValAttrName                      = "val"
+	CompTagName                           = "comp"
+	InvTagName                            = "inv"
+	GrayTagName                           = "gray"
+	AlphaTagName                          = "alpha"
+	AlphaValAttrName                      = "val"
+	AlphaOffTagName                       = "alphaOff"
+	AlphaOffValAttrName                   = "val"
+	AlphaModTagName                       = "alphaMod"
+	AlphaModValAttrName                   = "val"
+	HueTagName                            = "hue"
+	HueValAttrName                        = "val"
+	HueOffTagName                         = "hueOff"
+	HueOffValAttrName                     = "val"
+	HueModTagName                         = "hueMod"
+	HueModValAttrName                     = "val"
+	SatTagName                            = "sat"
+	SatValAttrName                        = "val"
+	SatOffTagName                         = "satOff"
+	SatOffValAttrName                     = "val"
+	SatModTagName                         = "satMod"
+	SatModValAttrName                     = "val"
+	LumTagName                            = "lum"
+	LumValAttrName                        = "val"
+	LumOffTagName                         = "lumOff"
+	LumOffValAttrName                     = "val"
+	LumModTagName                         = "lumMod"
+	LumModValAttrName                     = "val"
+	RedTagName                            = "red"
+	RedValAttrName                        = "val"
+	RedOffTagName                         = "redOff"
+	RedOffValAttrName                     = "val"
+	RedModTagName                         = "redMod"
+	RedModValAttrName                     = "val"
+	GreenTagName                          = "green"
+	GreenValAttrName                      = "val"
+	GreenOffTagName                       = "greenOff"
+	GreenOffValAttrName                   = "val"
+	GreenModTagName                       = "greenMod"
+	GreenModValAttrName                   = "val"
+	BlueTagName                           = "blue"
+	BlueValAttrName                       = "val"
+	BlueOffTagName                        = "blueOff"
+	BlueOffValAttrName                    = "val"
+	BlueModTagName                        = "blueMod"
+	BlueModValAttrName                    = "val"
+	GammaTagName                          = "gamma"
+	InvGammaTagName                       = "invGamma"
+	LatinTagName                          = "latin"
+	LatinTypefaceAttrName                 = "typeface"
+	LatinPanoseAttrName                   = "panose"
+	LatinPitchFamilyAttrName              = "pitchFamily"
+	LatinCharsetAttrName                  = "charset"
+	EaTagName                             = "ea"
+	EaTypefaceAttrName                    = "typeface"
+	EaPanoseAttrName                      = "panose"
+	EaPitchFamilyAttrName                 = "pitchFamily"
+	EaCharsetAttrName                     = "charset"
+	CsTagName                             = "cs"
+	CsTypefaceAttrName                    = "typeface"
+	CsPanoseAttrName                      = "panose"
+	CsPitchFamilyAttrName                 = "pitchFamily"
+	CsCharsetAttrName                     = "charset"
+	ThemeFontTagName                      = "font"
+	ThemeFontScriptAttrName               = "script"
+	ThemeFontTypefaceAttrName             = "typeface"
+	ExtLstTagName                         = "extLst"
 )
 
 func (xo *PlainText) Name() string {
@@ -1137,7 +1350,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name1 := RichTextRunRPrCharsetTagName
+	name1 := CharsetTagName
 	ch1 := make(chan Element)
 	go func() {
 		defer close(ch1)
@@ -1146,7 +1359,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name2 := RichTextRunRPrFamilyTagName
+	name2 := FamilyTagName
 	ch2 := make(chan Element)
 	go func() {
 		defer close(ch2)
@@ -1155,7 +1368,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name3 := RichTextRunRPrBTagName
+	name3 := BTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
@@ -1164,7 +1377,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name4 := RichTextRunRPrITagName
+	name4 := ITagName
 	ch4 := make(chan Element)
 	go func() {
 		defer close(ch4)
@@ -1173,7 +1386,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name5 := RichTextRunRPrStrikeTagName
+	name5 := StrikeTagName
 	ch5 := make(chan Element)
 	go func() {
 		defer close(ch5)
@@ -1182,7 +1395,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name6 := RichTextRunRPrOutlineTagName
+	name6 := OutlineTagName
 	ch6 := make(chan Element)
 	go func() {
 		defer close(ch6)
@@ -1191,7 +1404,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name7 := RichTextRunRPrShadowTagName
+	name7 := ShadowTagName
 	ch7 := make(chan Element)
 	go func() {
 		defer close(ch7)
@@ -1200,7 +1413,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name8 := RichTextRunRPrCondenseTagName
+	name8 := CondenseTagName
 	ch8 := make(chan Element)
 	go func() {
 		defer close(ch8)
@@ -1209,7 +1422,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name9 := RichTextRunRPrExtendTagName
+	name9 := ExtendTagName
 	ch9 := make(chan Element)
 	go func() {
 		defer close(ch9)
@@ -1218,7 +1431,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name10 := RichTextRunRPrColorTagName
+	name10 := ColorTagName
 	ch10 := make(chan Element)
 	go func() {
 		defer close(ch10)
@@ -1227,7 +1440,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name11 := RichTextRunRPrSzTagName
+	name11 := SzTagName
 	ch11 := make(chan Element)
 	go func() {
 		defer close(ch11)
@@ -1236,7 +1449,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name12 := RichTextRunRPrUTagName
+	name12 := UTagName
 	ch12 := make(chan Element)
 	go func() {
 		defer close(ch12)
@@ -1245,7 +1458,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name13 := RichTextRunRPrVertAlignTagName
+	name13 := VertAlignTagName
 	ch13 := make(chan Element)
 	go func() {
 		defer close(ch13)
@@ -1254,7 +1467,7 @@ func (xo *RichTextRunRPr) ReadNamedChildren() []*NamedChannel {
 		}
 	}()
 
-	name14 := RichTextRunRPrSchemeTagName
+	name14 := SchemeTagName
 	ch14 := make(chan Element)
 	go func() {
 		defer close(ch14)
@@ -1286,33 +1499,33 @@ func (xo *RichTextRunRPr) Child(name string) Element {
 	switch name {
 	case RichTextRunRPrRFontTagName:
 		return xo.rFont
-	case RichTextRunRPrCharsetTagName:
+	case CharsetTagName:
 		return xo.charset
-	case RichTextRunRPrFamilyTagName:
+	case FamilyTagName:
 		return xo.family
-	case RichTextRunRPrBTagName:
+	case BTagName:
 		return xo.b
-	case RichTextRunRPrITagName:
+	case ITagName:
 		return xo.i
-	case RichTextRunRPrStrikeTagName:
+	case StrikeTagName:
 		return xo.strike
-	case RichTextRunRPrOutlineTagName:
+	case OutlineTagName:
 		return xo.outline
-	case RichTextRunRPrShadowTagName:
+	case ShadowTagName:
 		return xo.shadow
-	case RichTextRunRPrCondenseTagName:
+	case CondenseTagName:
 		return xo.condense
-	case RichTextRunRPrExtendTagName:
+	case ExtendTagName:
 		return xo.extend
-	case RichTextRunRPrColorTagName:
+	case ColorTagName:
 		return xo.color
-	case RichTextRunRPrSzTagName:
+	case SzTagName:
 		return xo.sz
-	case RichTextRunRPrUTagName:
+	case UTagName:
 		return xo.u
-	case RichTextRunRPrVertAlignTagName:
+	case VertAlignTagName:
 		return xo.vertAlign
-	case RichTextRunRPrSchemeTagName:
+	case SchemeTagName:
 		return xo.scheme
 	}
 
@@ -1324,47 +1537,47 @@ func (xo *RichTextRunRPr) NewChild(name string) Element {
 	case RichTextRunRPrRFontTagName:
 		xo.rFont = &RichTextRunRPrRFont{}
 		return xo.rFont
-	case RichTextRunRPrCharsetTagName:
-		xo.charset = &RichTextRunRPrCharset{}
+	case CharsetTagName:
+		xo.charset = &Charset{}
 		return xo.charset
-	case RichTextRunRPrFamilyTagName:
-		xo.family = &RichTextRunRPrFamily{}
+	case FamilyTagName:
+		xo.family = &Family{}
 		return xo.family
-	case RichTextRunRPrBTagName:
-		xo.b = &RichTextRunRPrB{}
+	case BTagName:
+		xo.b = &B{}
 		return xo.b
-	case RichTextRunRPrITagName:
-		xo.i = &RichTextRunRPrI{}
+	case ITagName:
+		xo.i = &I{}
 		return xo.i
-	case RichTextRunRPrStrikeTagName:
-		xo.strike = &RichTextRunRPrStrike{}
+	case StrikeTagName:
+		xo.strike = &Strike{}
 		return xo.strike
-	case RichTextRunRPrOutlineTagName:
-		xo.outline = &RichTextRunRPrOutline{}
+	case OutlineTagName:
+		xo.outline = &Outline{}
 		return xo.outline
-	case RichTextRunRPrShadowTagName:
-		xo.shadow = &RichTextRunRPrShadow{}
+	case ShadowTagName:
+		xo.shadow = &Shadow{}
 		return xo.shadow
-	case RichTextRunRPrCondenseTagName:
-		xo.condense = &RichTextRunRPrCondense{}
+	case CondenseTagName:
+		xo.condense = &Condense{}
 		return xo.condense
-	case RichTextRunRPrExtendTagName:
-		xo.extend = &RichTextRunRPrExtend{}
+	case ExtendTagName:
+		xo.extend = &Extend{}
 		return xo.extend
-	case RichTextRunRPrColorTagName:
-		xo.color = &RichTextRunRPrColor{}
+	case ColorTagName:
+		xo.color = &Color{}
 		return xo.color
-	case RichTextRunRPrSzTagName:
-		xo.sz = &RichTextRunRPrSz{}
+	case SzTagName:
+		xo.sz = &Sz{}
 		return xo.sz
-	case RichTextRunRPrUTagName:
-		xo.u = &RichTextRunRPrU{}
+	case UTagName:
+		xo.u = &U{}
 		return xo.u
-	case RichTextRunRPrVertAlignTagName:
-		xo.vertAlign = &RichTextRunRPrVertAlign{}
+	case VertAlignTagName:
+		xo.vertAlign = &VertAlign{}
 		return xo.vertAlign
-	case RichTextRunRPrSchemeTagName:
-		xo.scheme = &RichTextRunRPrScheme{}
+	case SchemeTagName:
+		xo.scheme = &Scheme{}
 		return xo.scheme
 	}
 
@@ -1389,12 +1602,12 @@ func (xo *RichTextRunRPr) DeleteRFont() {
 	xo.rFont = nil
 }
 
-func (xo *RichTextRunRPr) Charset() *RichTextRunRPrCharset {
+func (xo *RichTextRunRPr) Charset() *Charset {
 	return xo.charset
 }
 
-func (xo *RichTextRunRPr) NewCharset() *RichTextRunRPrCharset {
-	cxo := &RichTextRunRPrCharset{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewCharset() *Charset {
+	cxo := &Charset{nameSpace: xo.nameSpace}
 	xo.charset = cxo
 	return cxo
 }
@@ -1403,12 +1616,12 @@ func (xo *RichTextRunRPr) DeleteCharset() {
 	xo.charset = nil
 }
 
-func (xo *RichTextRunRPr) Family() *RichTextRunRPrFamily {
+func (xo *RichTextRunRPr) Family() *Family {
 	return xo.family
 }
 
-func (xo *RichTextRunRPr) NewFamily() *RichTextRunRPrFamily {
-	cxo := &RichTextRunRPrFamily{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewFamily() *Family {
+	cxo := &Family{nameSpace: xo.nameSpace}
 	xo.family = cxo
 	return cxo
 }
@@ -1417,12 +1630,12 @@ func (xo *RichTextRunRPr) DeleteFamily() {
 	xo.family = nil
 }
 
-func (xo *RichTextRunRPr) B() *RichTextRunRPrB {
+func (xo *RichTextRunRPr) B() *B {
 	return xo.b
 }
 
-func (xo *RichTextRunRPr) NewB() *RichTextRunRPrB {
-	cxo := &RichTextRunRPrB{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewB() *B {
+	cxo := &B{nameSpace: xo.nameSpace}
 	xo.b = cxo
 	return cxo
 }
@@ -1431,12 +1644,12 @@ func (xo *RichTextRunRPr) DeleteB() {
 	xo.b = nil
 }
 
-func (xo *RichTextRunRPr) I() *RichTextRunRPrI {
+func (xo *RichTextRunRPr) I() *I {
 	return xo.i
 }
 
-func (xo *RichTextRunRPr) NewI() *RichTextRunRPrI {
-	cxo := &RichTextRunRPrI{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewI() *I {
+	cxo := &I{nameSpace: xo.nameSpace}
 	xo.i = cxo
 	return cxo
 }
@@ -1445,12 +1658,12 @@ func (xo *RichTextRunRPr) DeleteI() {
 	xo.i = nil
 }
 
-func (xo *RichTextRunRPr) Strike() *RichTextRunRPrStrike {
+func (xo *RichTextRunRPr) Strike() *Strike {
 	return xo.strike
 }
 
-func (xo *RichTextRunRPr) NewStrike() *RichTextRunRPrStrike {
-	cxo := &RichTextRunRPrStrike{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewStrike() *Strike {
+	cxo := &Strike{nameSpace: xo.nameSpace}
 	xo.strike = cxo
 	return cxo
 }
@@ -1459,12 +1672,12 @@ func (xo *RichTextRunRPr) DeleteStrike() {
 	xo.strike = nil
 }
 
-func (xo *RichTextRunRPr) Outline() *RichTextRunRPrOutline {
+func (xo *RichTextRunRPr) Outline() *Outline {
 	return xo.outline
 }
 
-func (xo *RichTextRunRPr) NewOutline() *RichTextRunRPrOutline {
-	cxo := &RichTextRunRPrOutline{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewOutline() *Outline {
+	cxo := &Outline{nameSpace: xo.nameSpace}
 	xo.outline = cxo
 	return cxo
 }
@@ -1473,12 +1686,12 @@ func (xo *RichTextRunRPr) DeleteOutline() {
 	xo.outline = nil
 }
 
-func (xo *RichTextRunRPr) Shadow() *RichTextRunRPrShadow {
+func (xo *RichTextRunRPr) Shadow() *Shadow {
 	return xo.shadow
 }
 
-func (xo *RichTextRunRPr) NewShadow() *RichTextRunRPrShadow {
-	cxo := &RichTextRunRPrShadow{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewShadow() *Shadow {
+	cxo := &Shadow{nameSpace: xo.nameSpace}
 	xo.shadow = cxo
 	return cxo
 }
@@ -1487,12 +1700,12 @@ func (xo *RichTextRunRPr) DeleteShadow() {
 	xo.shadow = nil
 }
 
-func (xo *RichTextRunRPr) Condense() *RichTextRunRPrCondense {
+func (xo *RichTextRunRPr) Condense() *Condense {
 	return xo.condense
 }
 
-func (xo *RichTextRunRPr) NewCondense() *RichTextRunRPrCondense {
-	cxo := &RichTextRunRPrCondense{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewCondense() *Condense {
+	cxo := &Condense{nameSpace: xo.nameSpace}
 	xo.condense = cxo
 	return cxo
 }
@@ -1501,12 +1714,12 @@ func (xo *RichTextRunRPr) DeleteCondense() {
 	xo.condense = nil
 }
 
-func (xo *RichTextRunRPr) Extend() *RichTextRunRPrExtend {
+func (xo *RichTextRunRPr) Extend() *Extend {
 	return xo.extend
 }
 
-func (xo *RichTextRunRPr) NewExtend() *RichTextRunRPrExtend {
-	cxo := &RichTextRunRPrExtend{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewExtend() *Extend {
+	cxo := &Extend{nameSpace: xo.nameSpace}
 	xo.extend = cxo
 	return cxo
 }
@@ -1515,12 +1728,12 @@ func (xo *RichTextRunRPr) DeleteExtend() {
 	xo.extend = nil
 }
 
-func (xo *RichTextRunRPr) Color() *RichTextRunRPrColor {
+func (xo *RichTextRunRPr) Color() *Color {
 	return xo.color
 }
 
-func (xo *RichTextRunRPr) NewColor() *RichTextRunRPrColor {
-	cxo := &RichTextRunRPrColor{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
 	xo.color = cxo
 	return cxo
 }
@@ -1529,12 +1742,12 @@ func (xo *RichTextRunRPr) DeleteColor() {
 	xo.color = nil
 }
 
-func (xo *RichTextRunRPr) Sz() *RichTextRunRPrSz {
+func (xo *RichTextRunRPr) Sz() *Sz {
 	return xo.sz
 }
 
-func (xo *RichTextRunRPr) NewSz() *RichTextRunRPrSz {
-	cxo := &RichTextRunRPrSz{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewSz() *Sz {
+	cxo := &Sz{nameSpace: xo.nameSpace}
 	xo.sz = cxo
 	return cxo
 }
@@ -1543,12 +1756,12 @@ func (xo *RichTextRunRPr) DeleteSz() {
 	xo.sz = nil
 }
 
-func (xo *RichTextRunRPr) U() *RichTextRunRPrU {
+func (xo *RichTextRunRPr) U() *U {
 	return xo.u
 }
 
-func (xo *RichTextRunRPr) NewU() *RichTextRunRPrU {
-	cxo := &RichTextRunRPrU{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewU() *U {
+	cxo := &U{nameSpace: xo.nameSpace}
 	xo.u = cxo
 	return cxo
 }
@@ -1557,12 +1770,12 @@ func (xo *RichTextRunRPr) DeleteU() {
 	xo.u = nil
 }
 
-func (xo *RichTextRunRPr) VertAlign() *RichTextRunRPrVertAlign {
+func (xo *RichTextRunRPr) VertAlign() *VertAlign {
 	return xo.vertAlign
 }
 
-func (xo *RichTextRunRPr) NewVertAlign() *RichTextRunRPrVertAlign {
-	cxo := &RichTextRunRPrVertAlign{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewVertAlign() *VertAlign {
+	cxo := &VertAlign{nameSpace: xo.nameSpace}
 	xo.vertAlign = cxo
 	return cxo
 }
@@ -1571,12 +1784,12 @@ func (xo *RichTextRunRPr) DeleteVertAlign() {
 	xo.vertAlign = nil
 }
 
-func (xo *RichTextRunRPr) Scheme() *RichTextRunRPrScheme {
+func (xo *RichTextRunRPr) Scheme() *Scheme {
 	return xo.scheme
 }
 
-func (xo *RichTextRunRPr) NewScheme() *RichTextRunRPrScheme {
-	cxo := &RichTextRunRPrScheme{nameSpace: xo.nameSpace}
+func (xo *RichTextRunRPr) NewScheme() *Scheme {
+	cxo := &Scheme{nameSpace: xo.nameSpace}
 	xo.scheme = cxo
 	return cxo
 }
@@ -1687,1536 +1900,6 @@ func (xo *RichTextRunRPrRFont) NewChild(name string) Element {
 }
 
 func (xo *RichTextRunRPrRFont) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrCharset) Name() string {
-	return RichTextRunRPrCharsetTagName
-}
-
-func (xo *RichTextRunRPrCharset) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrCharset) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrCharset) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrCharset) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrCharset) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrCharset) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrCharset) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrCharset) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrCharset) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrCharsetValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrCharset) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrCharsetValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrCharset) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrCharsetValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrCharset) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrCharset) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrCharset) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrCharset) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrCharset) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrCharset) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrCharset) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrCharset) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrFamily) Name() string {
-	return RichTextRunRPrFamilyTagName
-}
-
-func (xo *RichTextRunRPrFamily) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrFamily) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrFamily) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrFamily) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrFamily) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrFamily) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrFamily) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrFamily) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrFamily) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrFamilyValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrFamily) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrFamilyValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrFamily) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrFamilyValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrFamily) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrFamily) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrFamily) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrFamily) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrFamily) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrFamily) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrFamily) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrFamily) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrB) Name() string {
-	return RichTextRunRPrBTagName
-}
-
-func (xo *RichTextRunRPrB) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrB) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrB) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrB) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrB) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrB) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrB) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrB) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrB) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrBValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrB) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrBValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrB) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrBValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrB) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrB) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrB) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrB) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrB) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrB) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrB) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrB) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrI) Name() string {
-	return RichTextRunRPrITagName
-}
-
-func (xo *RichTextRunRPrI) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrI) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrI) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrI) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrI) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrI) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrI) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrI) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrI) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrIValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrI) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrIValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrI) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrIValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrI) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrI) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrI) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrI) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrI) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrI) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrI) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrI) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrStrike) Name() string {
-	return RichTextRunRPrStrikeTagName
-}
-
-func (xo *RichTextRunRPrStrike) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrStrike) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrStrike) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrStrike) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrStrike) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrStrike) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrStrike) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrStrike) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrStrike) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrStrikeValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrStrike) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrStrikeValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrStrike) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrStrikeValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrStrike) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrStrike) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrStrike) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrStrike) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrStrike) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrStrike) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrStrike) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrStrike) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrOutline) Name() string {
-	return RichTextRunRPrOutlineTagName
-}
-
-func (xo *RichTextRunRPrOutline) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrOutline) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrOutline) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrOutline) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrOutline) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrOutline) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrOutline) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrOutline) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrOutline) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrOutlineValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrOutline) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrOutlineValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrOutline) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrOutlineValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrOutline) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrOutline) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrOutline) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrOutline) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrOutline) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrOutline) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrOutline) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrOutline) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrShadow) Name() string {
-	return RichTextRunRPrShadowTagName
-}
-
-func (xo *RichTextRunRPrShadow) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrShadow) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrShadow) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrShadow) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrShadow) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrShadow) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrShadow) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrShadow) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrShadow) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrShadowValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrShadow) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrShadowValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrShadow) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrShadowValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrShadow) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrShadow) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrShadow) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrShadow) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrShadow) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrShadow) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrShadow) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrShadow) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrCondense) Name() string {
-	return RichTextRunRPrCondenseTagName
-}
-
-func (xo *RichTextRunRPrCondense) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrCondense) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrCondense) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrCondense) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrCondense) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrCondense) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrCondense) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrCondense) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrCondense) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrCondenseValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrCondense) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrCondenseValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrCondense) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrCondenseValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrCondense) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrCondense) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrCondense) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrCondense) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrCondense) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrCondense) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrCondense) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrCondense) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrExtend) Name() string {
-	return RichTextRunRPrExtendTagName
-}
-
-func (xo *RichTextRunRPrExtend) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrExtend) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrExtend) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrExtend) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrExtend) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrExtend) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrExtend) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrExtend) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrExtend) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrExtendValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrExtend) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrExtendValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrExtend) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrExtendValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrExtend) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrExtend) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrExtend) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrExtend) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrExtend) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrExtend) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrExtend) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrExtend) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrColor) Name() string {
-	return RichTextRunRPrColorTagName
-}
-
-func (xo *RichTextRunRPrColor) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrColor) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrColor) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrColor) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrColor) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrColor) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrColor) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrColor) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrColor) GetAuto() string {
-	name := xml.Name{Local: RichTextRunRPrColorAutoAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) SetAuto(value string) {
-	name := xml.Name{Local: RichTextRunRPrColorAutoAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrColor) RemoveAuto() {
-	name := xml.Name{Local: RichTextRunRPrColorAutoAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) GetIndexed() string {
-	name := xml.Name{Local: RichTextRunRPrColorIndexedAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) SetIndexed(value string) {
-	name := xml.Name{Local: RichTextRunRPrColorIndexedAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrColor) RemoveIndexed() {
-	name := xml.Name{Local: RichTextRunRPrColorIndexedAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) GetRgb() string {
-	name := xml.Name{Local: RichTextRunRPrColorRgbAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) SetRgb(value string) {
-	name := xml.Name{Local: RichTextRunRPrColorRgbAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrColor) RemoveRgb() {
-	name := xml.Name{Local: RichTextRunRPrColorRgbAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) GetTheme() string {
-	name := xml.Name{Local: RichTextRunRPrColorThemeAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) SetTheme(value string) {
-	name := xml.Name{Local: RichTextRunRPrColorThemeAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrColor) RemoveTheme() {
-	name := xml.Name{Local: RichTextRunRPrColorThemeAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) GetTint() string {
-	name := xml.Name{Local: RichTextRunRPrColorTintAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) SetTint(value string) {
-	name := xml.Name{Local: RichTextRunRPrColorTintAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrColor) RemoveTint() {
-	name := xml.Name{Local: RichTextRunRPrColorTintAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrColor) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrColor) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrColor) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrColor) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrColor) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrColor) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrColor) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrColor) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrSz) Name() string {
-	return RichTextRunRPrSzTagName
-}
-
-func (xo *RichTextRunRPrSz) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrSz) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrSz) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrSz) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrSz) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrSz) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrSz) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrSz) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrSz) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrSzValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrSz) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrSzValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrSz) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrSzValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrSz) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrSz) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrSz) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrSz) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrSz) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrSz) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrSz) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrSz) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrU) Name() string {
-	return RichTextRunRPrUTagName
-}
-
-func (xo *RichTextRunRPrU) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrU) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrU) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrU) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrU) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrU) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrU) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrU) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrU) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrUValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrU) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrUValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrU) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrUValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrU) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrU) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrU) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrU) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrU) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrU) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrU) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrU) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrVertAlign) Name() string {
-	return RichTextRunRPrVertAlignTagName
-}
-
-func (xo *RichTextRunRPrVertAlign) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrVertAlign) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrVertAlign) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrVertAlign) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrVertAlign) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrVertAlign) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrVertAlign) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrVertAlign) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrVertAlign) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrVertAlignValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrVertAlign) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrVertAlignValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrVertAlign) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrVertAlignValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrVertAlign) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrVertAlign) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrVertAlign) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrVertAlign) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrVertAlign) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrVertAlign) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrVertAlign) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrVertAlign) NewAsyncChild(name string) (Element, func()) {
-	return nil, nil
-}
-
-func (xo *RichTextRunRPrScheme) Name() string {
-	return RichTextRunRPrSchemeTagName
-}
-
-func (xo *RichTextRunRPrScheme) NameSpace() string {
-	return xo.nameSpace
-}
-
-func (xo *RichTextRunRPrScheme) SetNameSpace(nameSpace string, recursive bool) {
-	xo.nameSpace = nameSpace
-}
-
-func (xo *RichTextRunRPrScheme) Attributes() []*xml.Attr {
-	return xo.attrs
-}
-
-func (xo *RichTextRunRPrScheme) GetAttribute(name xml.Name) string {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			return attr.Value
-		}
-	}
-
-	return ""
-}
-
-func (xo *RichTextRunRPrScheme) SetAttribute(name xml.Name, value string) {
-	for _, attr := range xo.attrs {
-		if attr.Name == name {
-			attr.Value = value
-			return
-		}
-	}
-
-	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
-}
-
-func (xo *RichTextRunRPrScheme) RemoveAttribute(name xml.Name) {
-	var length int
-	for i := 0; i < len(xo.attrs); i++ {
-		if xo.attrs[i].Name == name {
-			continue
-		}
-
-		xo.attrs[length] = xo.attrs[i]
-		length += 1
-	}
-
-	xo.attrs = xo.attrs[:length]
-}
-
-func (xo *RichTextRunRPrScheme) SetNameSpaceAttribute(value string) {
-	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
-}
-
-func (xo *RichTextRunRPrScheme) SetNameSpacePrefixAttribute(prefix, value string) {
-	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
-}
-
-func (xo *RichTextRunRPrScheme) GetVal() string {
-	name := xml.Name{Local: RichTextRunRPrSchemeValAttrName}
-	return xo.GetAttribute(name)
-}
-
-func (xo *RichTextRunRPrScheme) SetVal(value string) {
-	name := xml.Name{Local: RichTextRunRPrSchemeValAttrName}
-	xo.SetAttribute(name, value)
-}
-
-func (xo *RichTextRunRPrScheme) RemoveVal() {
-	name := xml.Name{Local: RichTextRunRPrSchemeValAttrName}
-	xo.RemoveAttribute(name)
-}
-
-func (xo *RichTextRunRPrScheme) HasCharData() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrScheme) CharData() string {
-	return ""
-}
-
-func (xo *RichTextRunRPrScheme) SetCharData(charData string) {
-}
-
-func (xo *RichTextRunRPrScheme) HasChildren() bool {
-	return false
-}
-
-func (xo *RichTextRunRPrScheme) ReadNamedChildren() []*NamedChannel {
-	return nil
-}
-
-func (xo *RichTextRunRPrScheme) Child(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrScheme) NewChild(name string) Element {
-	return nil
-}
-
-func (xo *RichTextRunRPrScheme) NewAsyncChild(name string) (Element, func()) {
 	return nil, nil
 }
 
@@ -3516,6 +2199,5558 @@ func (xo *PhoneticPr) NewChild(name string) Element {
 
 func (xo *PhoneticPr) NewAsyncChild(name string) (Element, func()) {
 	return nil, nil
+}
+
+func (xo *NumFmt) Name() string {
+	return NumFmtTagName
+}
+
+func (xo *NumFmt) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *NumFmt) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *NumFmt) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *NumFmt) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *NumFmt) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *NumFmt) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *NumFmt) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *NumFmt) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *NumFmt) GetNumFmtId() string {
+	name := xml.Name{Local: NumFmtNumFmtIdAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *NumFmt) SetNumFmtId(value string) {
+	name := xml.Name{Local: NumFmtNumFmtIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *NumFmt) RemoveNumFmtId() {
+	name := xml.Name{Local: NumFmtNumFmtIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *NumFmt) GetFormatCode() string {
+	name := xml.Name{Local: NumFmtFormatCodeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *NumFmt) SetFormatCode(value string) {
+	name := xml.Name{Local: NumFmtFormatCodeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *NumFmt) RemoveFormatCode() {
+	name := xml.Name{Local: NumFmtFormatCodeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *NumFmt) HasCharData() bool {
+	return false
+}
+
+func (xo *NumFmt) CharData() string {
+	return ""
+}
+
+func (xo *NumFmt) SetCharData(charData string) {
+}
+
+func (xo *NumFmt) HasChildren() bool {
+	return false
+}
+
+func (xo *NumFmt) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *NumFmt) Child(name string) Element {
+	return nil
+}
+
+func (xo *NumFmt) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *NumFmt) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Font) Name() string {
+	return FontTagName
+}
+
+func (xo *Font) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Font) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.fontName; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.charset; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.family; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.b; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.i; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.strike; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.outline; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.shadow; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.condense; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.extend; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.sz; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.u; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.vertAlign; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.scheme; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *Font) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Font) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Font) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Font) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Font) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Font) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Font) HasCharData() bool {
+	return false
+}
+
+func (xo *Font) CharData() string {
+	return ""
+}
+
+func (xo *Font) SetCharData(charData string) {
+}
+
+func (xo *Font) HasChildren() bool {
+	return true
+}
+
+func (xo *Font) ReadNamedChildren() []*NamedChannel {
+	name0 := FontFontNameTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.fontName != nil {
+			ch0 <- xo.fontName
+		}
+	}()
+
+	name1 := CharsetTagName
+	ch1 := make(chan Element)
+	go func() {
+		defer close(ch1)
+		if xo.charset != nil {
+			ch1 <- xo.charset
+		}
+	}()
+
+	name2 := FamilyTagName
+	ch2 := make(chan Element)
+	go func() {
+		defer close(ch2)
+		if xo.family != nil {
+			ch2 <- xo.family
+		}
+	}()
+
+	name3 := BTagName
+	ch3 := make(chan Element)
+	go func() {
+		defer close(ch3)
+		if xo.b != nil {
+			ch3 <- xo.b
+		}
+	}()
+
+	name4 := ITagName
+	ch4 := make(chan Element)
+	go func() {
+		defer close(ch4)
+		if xo.i != nil {
+			ch4 <- xo.i
+		}
+	}()
+
+	name5 := StrikeTagName
+	ch5 := make(chan Element)
+	go func() {
+		defer close(ch5)
+		if xo.strike != nil {
+			ch5 <- xo.strike
+		}
+	}()
+
+	name6 := OutlineTagName
+	ch6 := make(chan Element)
+	go func() {
+		defer close(ch6)
+		if xo.outline != nil {
+			ch6 <- xo.outline
+		}
+	}()
+
+	name7 := ShadowTagName
+	ch7 := make(chan Element)
+	go func() {
+		defer close(ch7)
+		if xo.shadow != nil {
+			ch7 <- xo.shadow
+		}
+	}()
+
+	name8 := CondenseTagName
+	ch8 := make(chan Element)
+	go func() {
+		defer close(ch8)
+		if xo.condense != nil {
+			ch8 <- xo.condense
+		}
+	}()
+
+	name9 := ExtendTagName
+	ch9 := make(chan Element)
+	go func() {
+		defer close(ch9)
+		if xo.extend != nil {
+			ch9 <- xo.extend
+		}
+	}()
+
+	name10 := ColorTagName
+	ch10 := make(chan Element)
+	go func() {
+		defer close(ch10)
+		if xo.color != nil {
+			ch10 <- xo.color
+		}
+	}()
+
+	name11 := SzTagName
+	ch11 := make(chan Element)
+	go func() {
+		defer close(ch11)
+		if xo.sz != nil {
+			ch11 <- xo.sz
+		}
+	}()
+
+	name12 := UTagName
+	ch12 := make(chan Element)
+	go func() {
+		defer close(ch12)
+		if xo.u != nil {
+			ch12 <- xo.u
+		}
+	}()
+
+	name13 := VertAlignTagName
+	ch13 := make(chan Element)
+	go func() {
+		defer close(ch13)
+		if xo.vertAlign != nil {
+			ch13 <- xo.vertAlign
+		}
+	}()
+
+	name14 := SchemeTagName
+	ch14 := make(chan Element)
+	go func() {
+		defer close(ch14)
+		if xo.scheme != nil {
+			ch14 <- xo.scheme
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
+		&NamedChannel{Name: name2, Channel: ch2},
+		&NamedChannel{Name: name3, Channel: ch3},
+		&NamedChannel{Name: name4, Channel: ch4},
+		&NamedChannel{Name: name5, Channel: ch5},
+		&NamedChannel{Name: name6, Channel: ch6},
+		&NamedChannel{Name: name7, Channel: ch7},
+		&NamedChannel{Name: name8, Channel: ch8},
+		&NamedChannel{Name: name9, Channel: ch9},
+		&NamedChannel{Name: name10, Channel: ch10},
+		&NamedChannel{Name: name11, Channel: ch11},
+		&NamedChannel{Name: name12, Channel: ch12},
+		&NamedChannel{Name: name13, Channel: ch13},
+		&NamedChannel{Name: name14, Channel: ch14},
+	}
+}
+
+func (xo *Font) Child(name string) Element {
+	switch name {
+	case FontFontNameTagName:
+		return xo.fontName
+	case CharsetTagName:
+		return xo.charset
+	case FamilyTagName:
+		return xo.family
+	case BTagName:
+		return xo.b
+	case ITagName:
+		return xo.i
+	case StrikeTagName:
+		return xo.strike
+	case OutlineTagName:
+		return xo.outline
+	case ShadowTagName:
+		return xo.shadow
+	case CondenseTagName:
+		return xo.condense
+	case ExtendTagName:
+		return xo.extend
+	case ColorTagName:
+		return xo.color
+	case SzTagName:
+		return xo.sz
+	case UTagName:
+		return xo.u
+	case VertAlignTagName:
+		return xo.vertAlign
+	case SchemeTagName:
+		return xo.scheme
+	}
+
+	return nil
+}
+
+func (xo *Font) NewChild(name string) Element {
+	switch name {
+	case FontFontNameTagName:
+		xo.fontName = &FontFontName{}
+		return xo.fontName
+	case CharsetTagName:
+		xo.charset = &Charset{}
+		return xo.charset
+	case FamilyTagName:
+		xo.family = &Family{}
+		return xo.family
+	case BTagName:
+		xo.b = &B{}
+		return xo.b
+	case ITagName:
+		xo.i = &I{}
+		return xo.i
+	case StrikeTagName:
+		xo.strike = &Strike{}
+		return xo.strike
+	case OutlineTagName:
+		xo.outline = &Outline{}
+		return xo.outline
+	case ShadowTagName:
+		xo.shadow = &Shadow{}
+		return xo.shadow
+	case CondenseTagName:
+		xo.condense = &Condense{}
+		return xo.condense
+	case ExtendTagName:
+		xo.extend = &Extend{}
+		return xo.extend
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	case SzTagName:
+		xo.sz = &Sz{}
+		return xo.sz
+	case UTagName:
+		xo.u = &U{}
+		return xo.u
+	case VertAlignTagName:
+		xo.vertAlign = &VertAlign{}
+		return xo.vertAlign
+	case SchemeTagName:
+		xo.scheme = &Scheme{}
+		return xo.scheme
+	}
+
+	return nil
+}
+
+func (xo *Font) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Font) FontName() *FontFontName {
+	return xo.fontName
+}
+
+func (xo *Font) NewFontName() *FontFontName {
+	cxo := &FontFontName{nameSpace: xo.nameSpace}
+	xo.fontName = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteFontName() {
+	xo.fontName = nil
+}
+
+func (xo *Font) Charset() *Charset {
+	return xo.charset
+}
+
+func (xo *Font) NewCharset() *Charset {
+	cxo := &Charset{nameSpace: xo.nameSpace}
+	xo.charset = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteCharset() {
+	xo.charset = nil
+}
+
+func (xo *Font) Family() *Family {
+	return xo.family
+}
+
+func (xo *Font) NewFamily() *Family {
+	cxo := &Family{nameSpace: xo.nameSpace}
+	xo.family = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteFamily() {
+	xo.family = nil
+}
+
+func (xo *Font) B() *B {
+	return xo.b
+}
+
+func (xo *Font) NewB() *B {
+	cxo := &B{nameSpace: xo.nameSpace}
+	xo.b = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteB() {
+	xo.b = nil
+}
+
+func (xo *Font) I() *I {
+	return xo.i
+}
+
+func (xo *Font) NewI() *I {
+	cxo := &I{nameSpace: xo.nameSpace}
+	xo.i = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteI() {
+	xo.i = nil
+}
+
+func (xo *Font) Strike() *Strike {
+	return xo.strike
+}
+
+func (xo *Font) NewStrike() *Strike {
+	cxo := &Strike{nameSpace: xo.nameSpace}
+	xo.strike = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteStrike() {
+	xo.strike = nil
+}
+
+func (xo *Font) Outline() *Outline {
+	return xo.outline
+}
+
+func (xo *Font) NewOutline() *Outline {
+	cxo := &Outline{nameSpace: xo.nameSpace}
+	xo.outline = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteOutline() {
+	xo.outline = nil
+}
+
+func (xo *Font) Shadow() *Shadow {
+	return xo.shadow
+}
+
+func (xo *Font) NewShadow() *Shadow {
+	cxo := &Shadow{nameSpace: xo.nameSpace}
+	xo.shadow = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteShadow() {
+	xo.shadow = nil
+}
+
+func (xo *Font) Condense() *Condense {
+	return xo.condense
+}
+
+func (xo *Font) NewCondense() *Condense {
+	cxo := &Condense{nameSpace: xo.nameSpace}
+	xo.condense = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteCondense() {
+	xo.condense = nil
+}
+
+func (xo *Font) Extend() *Extend {
+	return xo.extend
+}
+
+func (xo *Font) NewExtend() *Extend {
+	cxo := &Extend{nameSpace: xo.nameSpace}
+	xo.extend = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteExtend() {
+	xo.extend = nil
+}
+
+func (xo *Font) Color() *Color {
+	return xo.color
+}
+
+func (xo *Font) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *Font) Sz() *Sz {
+	return xo.sz
+}
+
+func (xo *Font) NewSz() *Sz {
+	cxo := &Sz{nameSpace: xo.nameSpace}
+	xo.sz = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteSz() {
+	xo.sz = nil
+}
+
+func (xo *Font) U() *U {
+	return xo.u
+}
+
+func (xo *Font) NewU() *U {
+	cxo := &U{nameSpace: xo.nameSpace}
+	xo.u = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteU() {
+	xo.u = nil
+}
+
+func (xo *Font) VertAlign() *VertAlign {
+	return xo.vertAlign
+}
+
+func (xo *Font) NewVertAlign() *VertAlign {
+	cxo := &VertAlign{nameSpace: xo.nameSpace}
+	xo.vertAlign = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteVertAlign() {
+	xo.vertAlign = nil
+}
+
+func (xo *Font) Scheme() *Scheme {
+	return xo.scheme
+}
+
+func (xo *Font) NewScheme() *Scheme {
+	cxo := &Scheme{nameSpace: xo.nameSpace}
+	xo.scheme = cxo
+	return cxo
+}
+
+func (xo *Font) DeleteScheme() {
+	xo.scheme = nil
+}
+
+func (xo *FontFontName) Name() string {
+	return FontFontNameTagName
+}
+
+func (xo *FontFontName) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *FontFontName) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *FontFontName) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *FontFontName) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *FontFontName) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *FontFontName) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *FontFontName) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *FontFontName) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *FontFontName) GetVal() string {
+	name := xml.Name{Local: FontFontNameValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FontFontName) SetVal(value string) {
+	name := xml.Name{Local: FontFontNameValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FontFontName) RemoveVal() {
+	name := xml.Name{Local: FontFontNameValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FontFontName) HasCharData() bool {
+	return false
+}
+
+func (xo *FontFontName) CharData() string {
+	return ""
+}
+
+func (xo *FontFontName) SetCharData(charData string) {
+}
+
+func (xo *FontFontName) HasChildren() bool {
+	return false
+}
+
+func (xo *FontFontName) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *FontFontName) Child(name string) Element {
+	return nil
+}
+
+func (xo *FontFontName) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *FontFontName) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Charset) Name() string {
+	return CharsetTagName
+}
+
+func (xo *Charset) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Charset) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Charset) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Charset) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Charset) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Charset) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Charset) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Charset) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Charset) GetVal() string {
+	name := xml.Name{Local: CharsetValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Charset) SetVal(value string) {
+	name := xml.Name{Local: CharsetValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Charset) RemoveVal() {
+	name := xml.Name{Local: CharsetValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Charset) HasCharData() bool {
+	return false
+}
+
+func (xo *Charset) CharData() string {
+	return ""
+}
+
+func (xo *Charset) SetCharData(charData string) {
+}
+
+func (xo *Charset) HasChildren() bool {
+	return false
+}
+
+func (xo *Charset) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Charset) Child(name string) Element {
+	return nil
+}
+
+func (xo *Charset) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Charset) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Family) Name() string {
+	return FamilyTagName
+}
+
+func (xo *Family) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Family) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Family) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Family) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Family) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Family) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Family) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Family) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Family) GetVal() string {
+	name := xml.Name{Local: FamilyValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Family) SetVal(value string) {
+	name := xml.Name{Local: FamilyValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Family) RemoveVal() {
+	name := xml.Name{Local: FamilyValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Family) HasCharData() bool {
+	return false
+}
+
+func (xo *Family) CharData() string {
+	return ""
+}
+
+func (xo *Family) SetCharData(charData string) {
+}
+
+func (xo *Family) HasChildren() bool {
+	return false
+}
+
+func (xo *Family) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Family) Child(name string) Element {
+	return nil
+}
+
+func (xo *Family) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Family) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *B) Name() string {
+	return BTagName
+}
+
+func (xo *B) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *B) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *B) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *B) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *B) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *B) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *B) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *B) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *B) GetVal() string {
+	name := xml.Name{Local: BValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *B) SetVal(value string) {
+	name := xml.Name{Local: BValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *B) RemoveVal() {
+	name := xml.Name{Local: BValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *B) HasCharData() bool {
+	return false
+}
+
+func (xo *B) CharData() string {
+	return ""
+}
+
+func (xo *B) SetCharData(charData string) {
+}
+
+func (xo *B) HasChildren() bool {
+	return false
+}
+
+func (xo *B) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *B) Child(name string) Element {
+	return nil
+}
+
+func (xo *B) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *B) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *I) Name() string {
+	return ITagName
+}
+
+func (xo *I) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *I) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *I) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *I) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *I) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *I) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *I) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *I) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *I) GetVal() string {
+	name := xml.Name{Local: IValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *I) SetVal(value string) {
+	name := xml.Name{Local: IValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *I) RemoveVal() {
+	name := xml.Name{Local: IValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *I) HasCharData() bool {
+	return false
+}
+
+func (xo *I) CharData() string {
+	return ""
+}
+
+func (xo *I) SetCharData(charData string) {
+}
+
+func (xo *I) HasChildren() bool {
+	return false
+}
+
+func (xo *I) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *I) Child(name string) Element {
+	return nil
+}
+
+func (xo *I) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *I) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Strike) Name() string {
+	return StrikeTagName
+}
+
+func (xo *Strike) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Strike) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Strike) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Strike) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Strike) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Strike) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Strike) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Strike) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Strike) GetVal() string {
+	name := xml.Name{Local: StrikeValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Strike) SetVal(value string) {
+	name := xml.Name{Local: StrikeValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Strike) RemoveVal() {
+	name := xml.Name{Local: StrikeValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Strike) HasCharData() bool {
+	return false
+}
+
+func (xo *Strike) CharData() string {
+	return ""
+}
+
+func (xo *Strike) SetCharData(charData string) {
+}
+
+func (xo *Strike) HasChildren() bool {
+	return false
+}
+
+func (xo *Strike) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Strike) Child(name string) Element {
+	return nil
+}
+
+func (xo *Strike) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Strike) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Outline) Name() string {
+	return OutlineTagName
+}
+
+func (xo *Outline) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Outline) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Outline) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Outline) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Outline) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Outline) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Outline) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Outline) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Outline) GetVal() string {
+	name := xml.Name{Local: OutlineValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Outline) SetVal(value string) {
+	name := xml.Name{Local: OutlineValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Outline) RemoveVal() {
+	name := xml.Name{Local: OutlineValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Outline) HasCharData() bool {
+	return false
+}
+
+func (xo *Outline) CharData() string {
+	return ""
+}
+
+func (xo *Outline) SetCharData(charData string) {
+}
+
+func (xo *Outline) HasChildren() bool {
+	return false
+}
+
+func (xo *Outline) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Outline) Child(name string) Element {
+	return nil
+}
+
+func (xo *Outline) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Outline) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Shadow) Name() string {
+	return ShadowTagName
+}
+
+func (xo *Shadow) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Shadow) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Shadow) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Shadow) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Shadow) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Shadow) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Shadow) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Shadow) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Shadow) GetVal() string {
+	name := xml.Name{Local: ShadowValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Shadow) SetVal(value string) {
+	name := xml.Name{Local: ShadowValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Shadow) RemoveVal() {
+	name := xml.Name{Local: ShadowValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Shadow) HasCharData() bool {
+	return false
+}
+
+func (xo *Shadow) CharData() string {
+	return ""
+}
+
+func (xo *Shadow) SetCharData(charData string) {
+}
+
+func (xo *Shadow) HasChildren() bool {
+	return false
+}
+
+func (xo *Shadow) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Shadow) Child(name string) Element {
+	return nil
+}
+
+func (xo *Shadow) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Shadow) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Condense) Name() string {
+	return CondenseTagName
+}
+
+func (xo *Condense) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Condense) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Condense) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Condense) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Condense) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Condense) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Condense) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Condense) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Condense) GetVal() string {
+	name := xml.Name{Local: CondenseValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Condense) SetVal(value string) {
+	name := xml.Name{Local: CondenseValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Condense) RemoveVal() {
+	name := xml.Name{Local: CondenseValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Condense) HasCharData() bool {
+	return false
+}
+
+func (xo *Condense) CharData() string {
+	return ""
+}
+
+func (xo *Condense) SetCharData(charData string) {
+}
+
+func (xo *Condense) HasChildren() bool {
+	return false
+}
+
+func (xo *Condense) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Condense) Child(name string) Element {
+	return nil
+}
+
+func (xo *Condense) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Condense) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Extend) Name() string {
+	return ExtendTagName
+}
+
+func (xo *Extend) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Extend) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Extend) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Extend) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Extend) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Extend) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Extend) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Extend) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Extend) GetVal() string {
+	name := xml.Name{Local: ExtendValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Extend) SetVal(value string) {
+	name := xml.Name{Local: ExtendValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Extend) RemoveVal() {
+	name := xml.Name{Local: ExtendValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Extend) HasCharData() bool {
+	return false
+}
+
+func (xo *Extend) CharData() string {
+	return ""
+}
+
+func (xo *Extend) SetCharData(charData string) {
+}
+
+func (xo *Extend) HasChildren() bool {
+	return false
+}
+
+func (xo *Extend) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Extend) Child(name string) Element {
+	return nil
+}
+
+func (xo *Extend) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Extend) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Color) Name() string {
+	return ColorTagName
+}
+
+func (xo *Color) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Color) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Color) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Color) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Color) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Color) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Color) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Color) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Color) GetAuto() string {
+	name := xml.Name{Local: ColorAutoAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Color) SetAuto(value string) {
+	name := xml.Name{Local: ColorAutoAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Color) RemoveAuto() {
+	name := xml.Name{Local: ColorAutoAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Color) GetIndexed() string {
+	name := xml.Name{Local: ColorIndexedAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Color) SetIndexed(value string) {
+	name := xml.Name{Local: ColorIndexedAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Color) RemoveIndexed() {
+	name := xml.Name{Local: ColorIndexedAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Color) GetRgb() string {
+	name := xml.Name{Local: ColorRgbAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Color) SetRgb(value string) {
+	name := xml.Name{Local: ColorRgbAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Color) RemoveRgb() {
+	name := xml.Name{Local: ColorRgbAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Color) GetTheme() string {
+	name := xml.Name{Local: ColorThemeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Color) SetTheme(value string) {
+	name := xml.Name{Local: ColorThemeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Color) RemoveTheme() {
+	name := xml.Name{Local: ColorThemeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Color) GetTint() string {
+	name := xml.Name{Local: ColorTintAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Color) SetTint(value string) {
+	name := xml.Name{Local: ColorTintAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Color) RemoveTint() {
+	name := xml.Name{Local: ColorTintAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Color) HasCharData() bool {
+	return false
+}
+
+func (xo *Color) CharData() string {
+	return ""
+}
+
+func (xo *Color) SetCharData(charData string) {
+}
+
+func (xo *Color) HasChildren() bool {
+	return false
+}
+
+func (xo *Color) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Color) Child(name string) Element {
+	return nil
+}
+
+func (xo *Color) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Color) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Sz) Name() string {
+	return SzTagName
+}
+
+func (xo *Sz) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Sz) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Sz) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Sz) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Sz) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Sz) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Sz) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Sz) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Sz) GetVal() string {
+	name := xml.Name{Local: SzValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Sz) SetVal(value string) {
+	name := xml.Name{Local: SzValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Sz) RemoveVal() {
+	name := xml.Name{Local: SzValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Sz) HasCharData() bool {
+	return false
+}
+
+func (xo *Sz) CharData() string {
+	return ""
+}
+
+func (xo *Sz) SetCharData(charData string) {
+}
+
+func (xo *Sz) HasChildren() bool {
+	return false
+}
+
+func (xo *Sz) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Sz) Child(name string) Element {
+	return nil
+}
+
+func (xo *Sz) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Sz) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *U) Name() string {
+	return UTagName
+}
+
+func (xo *U) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *U) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *U) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *U) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *U) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *U) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *U) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *U) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *U) GetVal() string {
+	name := xml.Name{Local: UValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *U) SetVal(value string) {
+	name := xml.Name{Local: UValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *U) RemoveVal() {
+	name := xml.Name{Local: UValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *U) HasCharData() bool {
+	return false
+}
+
+func (xo *U) CharData() string {
+	return ""
+}
+
+func (xo *U) SetCharData(charData string) {
+}
+
+func (xo *U) HasChildren() bool {
+	return false
+}
+
+func (xo *U) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *U) Child(name string) Element {
+	return nil
+}
+
+func (xo *U) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *U) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *VertAlign) Name() string {
+	return VertAlignTagName
+}
+
+func (xo *VertAlign) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *VertAlign) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *VertAlign) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *VertAlign) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *VertAlign) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *VertAlign) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *VertAlign) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *VertAlign) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *VertAlign) GetVal() string {
+	name := xml.Name{Local: VertAlignValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *VertAlign) SetVal(value string) {
+	name := xml.Name{Local: VertAlignValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *VertAlign) RemoveVal() {
+	name := xml.Name{Local: VertAlignValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *VertAlign) HasCharData() bool {
+	return false
+}
+
+func (xo *VertAlign) CharData() string {
+	return ""
+}
+
+func (xo *VertAlign) SetCharData(charData string) {
+}
+
+func (xo *VertAlign) HasChildren() bool {
+	return false
+}
+
+func (xo *VertAlign) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *VertAlign) Child(name string) Element {
+	return nil
+}
+
+func (xo *VertAlign) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *VertAlign) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Scheme) Name() string {
+	return SchemeTagName
+}
+
+func (xo *Scheme) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Scheme) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Scheme) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Scheme) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Scheme) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Scheme) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Scheme) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Scheme) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Scheme) GetVal() string {
+	name := xml.Name{Local: SchemeValAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Scheme) SetVal(value string) {
+	name := xml.Name{Local: SchemeValAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Scheme) RemoveVal() {
+	name := xml.Name{Local: SchemeValAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Scheme) HasCharData() bool {
+	return false
+}
+
+func (xo *Scheme) CharData() string {
+	return ""
+}
+
+func (xo *Scheme) SetCharData(charData string) {
+}
+
+func (xo *Scheme) HasChildren() bool {
+	return false
+}
+
+func (xo *Scheme) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Scheme) Child(name string) Element {
+	return nil
+}
+
+func (xo *Scheme) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Scheme) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Xf) Name() string {
+	return XfTagName
+}
+
+func (xo *Xf) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Xf) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.alignment; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.protection; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.extLst; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *Xf) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Xf) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Xf) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Xf) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Xf) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Xf) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Xf) GetNumFmtId() string {
+	name := xml.Name{Local: XfNumFmtIdAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetNumFmtId(value string) {
+	name := xml.Name{Local: XfNumFmtIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveNumFmtId() {
+	name := xml.Name{Local: XfNumFmtIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetFontId() string {
+	name := xml.Name{Local: XfFontIdAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetFontId(value string) {
+	name := xml.Name{Local: XfFontIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveFontId() {
+	name := xml.Name{Local: XfFontIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetFillId() string {
+	name := xml.Name{Local: XfFillIdAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetFillId(value string) {
+	name := xml.Name{Local: XfFillIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveFillId() {
+	name := xml.Name{Local: XfFillIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetBorderId() string {
+	name := xml.Name{Local: XfBorderIdAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetBorderId(value string) {
+	name := xml.Name{Local: XfBorderIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveBorderId() {
+	name := xml.Name{Local: XfBorderIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetXfId() string {
+	name := xml.Name{Local: XfXfIdAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetXfId(value string) {
+	name := xml.Name{Local: XfXfIdAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveXfId() {
+	name := xml.Name{Local: XfXfIdAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetQuotePrefix() string {
+	name := xml.Name{Local: XfQuotePrefixAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetQuotePrefix(value string) {
+	name := xml.Name{Local: XfQuotePrefixAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveQuotePrefix() {
+	name := xml.Name{Local: XfQuotePrefixAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetPivotButton() string {
+	name := xml.Name{Local: XfPivotButtonAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetPivotButton(value string) {
+	name := xml.Name{Local: XfPivotButtonAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemovePivotButton() {
+	name := xml.Name{Local: XfPivotButtonAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetApplyNumberFormat() string {
+	name := xml.Name{Local: XfApplyNumberFormatAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetApplyNumberFormat(value string) {
+	name := xml.Name{Local: XfApplyNumberFormatAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveApplyNumberFormat() {
+	name := xml.Name{Local: XfApplyNumberFormatAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetApplyFont() string {
+	name := xml.Name{Local: XfApplyFontAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetApplyFont(value string) {
+	name := xml.Name{Local: XfApplyFontAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveApplyFont() {
+	name := xml.Name{Local: XfApplyFontAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetApplyFill() string {
+	name := xml.Name{Local: XfApplyFillAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetApplyFill(value string) {
+	name := xml.Name{Local: XfApplyFillAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveApplyFill() {
+	name := xml.Name{Local: XfApplyFillAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetApplyBorder() string {
+	name := xml.Name{Local: XfApplyBorderAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetApplyBorder(value string) {
+	name := xml.Name{Local: XfApplyBorderAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveApplyBorder() {
+	name := xml.Name{Local: XfApplyBorderAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetApplyAlignment() string {
+	name := xml.Name{Local: XfApplyAlignmentAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetApplyAlignment(value string) {
+	name := xml.Name{Local: XfApplyAlignmentAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveApplyAlignment() {
+	name := xml.Name{Local: XfApplyAlignmentAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) GetApplyProtection() string {
+	name := xml.Name{Local: XfApplyProtectionAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Xf) SetApplyProtection(value string) {
+	name := xml.Name{Local: XfApplyProtectionAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Xf) RemoveApplyProtection() {
+	name := xml.Name{Local: XfApplyProtectionAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Xf) HasCharData() bool {
+	return false
+}
+
+func (xo *Xf) CharData() string {
+	return ""
+}
+
+func (xo *Xf) SetCharData(charData string) {
+}
+
+func (xo *Xf) HasChildren() bool {
+	return true
+}
+
+func (xo *Xf) ReadNamedChildren() []*NamedChannel {
+	name0 := AlignmentTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.alignment != nil {
+			ch0 <- xo.alignment
+		}
+	}()
+
+	name1 := ProtectionTagName
+	ch1 := make(chan Element)
+	go func() {
+		defer close(ch1)
+		if xo.protection != nil {
+			ch1 <- xo.protection
+		}
+	}()
+
+	name2 := ExtLstTagName
+	ch2 := make(chan Element)
+	go func() {
+		defer close(ch2)
+		if xo.extLst != nil {
+			ch2 <- xo.extLst
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
+		&NamedChannel{Name: name2, Channel: ch2},
+	}
+}
+
+func (xo *Xf) Child(name string) Element {
+	switch name {
+	case AlignmentTagName:
+		return xo.alignment
+	case ProtectionTagName:
+		return xo.protection
+	case ExtLstTagName:
+		return xo.extLst
+	}
+
+	return nil
+}
+
+func (xo *Xf) NewChild(name string) Element {
+	switch name {
+	case AlignmentTagName:
+		xo.alignment = &Alignment{}
+		return xo.alignment
+	case ProtectionTagName:
+		xo.protection = &Protection{}
+		return xo.protection
+	case ExtLstTagName:
+		xo.extLst = &ExtLst{}
+		return xo.extLst
+	}
+
+	return nil
+}
+
+func (xo *Xf) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Xf) Alignment() *Alignment {
+	return xo.alignment
+}
+
+func (xo *Xf) NewAlignment() *Alignment {
+	cxo := &Alignment{nameSpace: xo.nameSpace}
+	xo.alignment = cxo
+	return cxo
+}
+
+func (xo *Xf) DeleteAlignment() {
+	xo.alignment = nil
+}
+
+func (xo *Xf) Protection() *Protection {
+	return xo.protection
+}
+
+func (xo *Xf) NewProtection() *Protection {
+	cxo := &Protection{nameSpace: xo.nameSpace}
+	xo.protection = cxo
+	return cxo
+}
+
+func (xo *Xf) DeleteProtection() {
+	xo.protection = nil
+}
+
+func (xo *Xf) ExtLst() *ExtLst {
+	return xo.extLst
+}
+
+func (xo *Xf) NewExtLst() *ExtLst {
+	cxo := &ExtLst{nameSpace: xo.nameSpace}
+	xo.extLst = cxo
+	return cxo
+}
+
+func (xo *Xf) DeleteExtLst() {
+	xo.extLst = nil
+}
+
+func (xo *Alignment) Name() string {
+	return AlignmentTagName
+}
+
+func (xo *Alignment) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Alignment) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Alignment) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Alignment) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Alignment) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Alignment) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Alignment) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Alignment) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Alignment) GetHorizontal() string {
+	name := xml.Name{Local: AlignmentHorizontalAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetHorizontal(value string) {
+	name := xml.Name{Local: AlignmentHorizontalAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveHorizontal() {
+	name := xml.Name{Local: AlignmentHorizontalAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetVertical() string {
+	name := xml.Name{Local: AlignmentVerticalAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetVertical(value string) {
+	name := xml.Name{Local: AlignmentVerticalAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveVertical() {
+	name := xml.Name{Local: AlignmentVerticalAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetTextRotation() string {
+	name := xml.Name{Local: AlignmentTextRotationAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetTextRotation(value string) {
+	name := xml.Name{Local: AlignmentTextRotationAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveTextRotation() {
+	name := xml.Name{Local: AlignmentTextRotationAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetWrapText() string {
+	name := xml.Name{Local: AlignmentWrapTextAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetWrapText(value string) {
+	name := xml.Name{Local: AlignmentWrapTextAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveWrapText() {
+	name := xml.Name{Local: AlignmentWrapTextAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetIndent() string {
+	name := xml.Name{Local: AlignmentIndentAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetIndent(value string) {
+	name := xml.Name{Local: AlignmentIndentAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveIndent() {
+	name := xml.Name{Local: AlignmentIndentAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetRelativeIndent() string {
+	name := xml.Name{Local: AlignmentRelativeIndentAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetRelativeIndent(value string) {
+	name := xml.Name{Local: AlignmentRelativeIndentAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveRelativeIndent() {
+	name := xml.Name{Local: AlignmentRelativeIndentAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetJustifyLastLine() string {
+	name := xml.Name{Local: AlignmentJustifyLastLineAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetJustifyLastLine(value string) {
+	name := xml.Name{Local: AlignmentJustifyLastLineAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveJustifyLastLine() {
+	name := xml.Name{Local: AlignmentJustifyLastLineAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetShrinkToFit() string {
+	name := xml.Name{Local: AlignmentShrinkToFitAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetShrinkToFit(value string) {
+	name := xml.Name{Local: AlignmentShrinkToFitAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveShrinkToFit() {
+	name := xml.Name{Local: AlignmentShrinkToFitAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) GetReadingOrder() string {
+	name := xml.Name{Local: AlignmentReadingOrderAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Alignment) SetReadingOrder(value string) {
+	name := xml.Name{Local: AlignmentReadingOrderAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Alignment) RemoveReadingOrder() {
+	name := xml.Name{Local: AlignmentReadingOrderAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Alignment) HasCharData() bool {
+	return false
+}
+
+func (xo *Alignment) CharData() string {
+	return ""
+}
+
+func (xo *Alignment) SetCharData(charData string) {
+}
+
+func (xo *Alignment) HasChildren() bool {
+	return false
+}
+
+func (xo *Alignment) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Alignment) Child(name string) Element {
+	return nil
+}
+
+func (xo *Alignment) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Alignment) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Protection) Name() string {
+	return ProtectionTagName
+}
+
+func (xo *Protection) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Protection) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *Protection) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Protection) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Protection) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Protection) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Protection) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Protection) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Protection) GetLocked() string {
+	name := xml.Name{Local: ProtectionLockedAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Protection) SetLocked(value string) {
+	name := xml.Name{Local: ProtectionLockedAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Protection) RemoveLocked() {
+	name := xml.Name{Local: ProtectionLockedAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Protection) GetHidden() string {
+	name := xml.Name{Local: ProtectionHiddenAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Protection) SetHidden(value string) {
+	name := xml.Name{Local: ProtectionHiddenAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Protection) RemoveHidden() {
+	name := xml.Name{Local: ProtectionHiddenAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Protection) HasCharData() bool {
+	return false
+}
+
+func (xo *Protection) CharData() string {
+	return ""
+}
+
+func (xo *Protection) SetCharData(charData string) {
+}
+
+func (xo *Protection) HasChildren() bool {
+	return false
+}
+
+func (xo *Protection) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *Protection) Child(name string) Element {
+	return nil
+}
+
+func (xo *Protection) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *Protection) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Fill) Name() string {
+	return FillTagName
+}
+
+func (xo *Fill) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Fill) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.patternFill; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.gradientFill; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *Fill) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Fill) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Fill) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Fill) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Fill) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Fill) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Fill) HasCharData() bool {
+	return false
+}
+
+func (xo *Fill) CharData() string {
+	return ""
+}
+
+func (xo *Fill) SetCharData(charData string) {
+}
+
+func (xo *Fill) HasChildren() bool {
+	return true
+}
+
+func (xo *Fill) ReadNamedChildren() []*NamedChannel {
+	name0 := FillPatternFillTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.patternFill != nil {
+			ch0 <- xo.patternFill
+		}
+	}()
+
+	name1 := FillGradientFillTagName
+	ch1 := make(chan Element)
+	go func() {
+		defer close(ch1)
+		if xo.gradientFill != nil {
+			ch1 <- xo.gradientFill
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
+	}
+}
+
+func (xo *Fill) Child(name string) Element {
+	switch name {
+	case FillPatternFillTagName:
+		return xo.patternFill
+	case FillGradientFillTagName:
+		return xo.gradientFill
+	}
+
+	return nil
+}
+
+func (xo *Fill) NewChild(name string) Element {
+	switch name {
+	case FillPatternFillTagName:
+		xo.patternFill = &FillPatternFill{}
+		return xo.patternFill
+	case FillGradientFillTagName:
+		xo.gradientFill = &FillGradientFill{}
+		return xo.gradientFill
+	}
+
+	return nil
+}
+
+func (xo *Fill) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Fill) PatternFill() *FillPatternFill {
+	return xo.patternFill
+}
+
+func (xo *Fill) NewPatternFill() *FillPatternFill {
+	cxo := &FillPatternFill{nameSpace: xo.nameSpace}
+	xo.patternFill = cxo
+	return cxo
+}
+
+func (xo *Fill) DeletePatternFill() {
+	xo.patternFill = nil
+}
+
+func (xo *Fill) GradientFill() *FillGradientFill {
+	return xo.gradientFill
+}
+
+func (xo *Fill) NewGradientFill() *FillGradientFill {
+	cxo := &FillGradientFill{nameSpace: xo.nameSpace}
+	xo.gradientFill = cxo
+	return cxo
+}
+
+func (xo *Fill) DeleteGradientFill() {
+	xo.gradientFill = nil
+}
+
+func (xo *FillPatternFill) Name() string {
+	return FillPatternFillTagName
+}
+
+func (xo *FillPatternFill) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *FillPatternFill) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.fgColor; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.bgColor; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *FillPatternFill) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *FillPatternFill) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *FillPatternFill) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *FillPatternFill) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *FillPatternFill) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *FillPatternFill) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *FillPatternFill) GetPatternType() string {
+	name := xml.Name{Local: FillPatternFillPatternTypeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFill) SetPatternType(value string) {
+	name := xml.Name{Local: FillPatternFillPatternTypeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFill) RemovePatternType() {
+	name := xml.Name{Local: FillPatternFillPatternTypeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFill) HasCharData() bool {
+	return false
+}
+
+func (xo *FillPatternFill) CharData() string {
+	return ""
+}
+
+func (xo *FillPatternFill) SetCharData(charData string) {
+}
+
+func (xo *FillPatternFill) HasChildren() bool {
+	return true
+}
+
+func (xo *FillPatternFill) ReadNamedChildren() []*NamedChannel {
+	name0 := FillPatternFillFgColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.fgColor != nil {
+			ch0 <- xo.fgColor
+		}
+	}()
+
+	name1 := FillPatternFillBgColorTagName
+	ch1 := make(chan Element)
+	go func() {
+		defer close(ch1)
+		if xo.bgColor != nil {
+			ch1 <- xo.bgColor
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
+	}
+}
+
+func (xo *FillPatternFill) Child(name string) Element {
+	switch name {
+	case FillPatternFillFgColorTagName:
+		return xo.fgColor
+	case FillPatternFillBgColorTagName:
+		return xo.bgColor
+	}
+
+	return nil
+}
+
+func (xo *FillPatternFill) NewChild(name string) Element {
+	switch name {
+	case FillPatternFillFgColorTagName:
+		xo.fgColor = &FillPatternFillFgColor{}
+		return xo.fgColor
+	case FillPatternFillBgColorTagName:
+		xo.bgColor = &FillPatternFillBgColor{}
+		return xo.bgColor
+	}
+
+	return nil
+}
+
+func (xo *FillPatternFill) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *FillPatternFill) FgColor() *FillPatternFillFgColor {
+	return xo.fgColor
+}
+
+func (xo *FillPatternFill) NewFgColor() *FillPatternFillFgColor {
+	cxo := &FillPatternFillFgColor{nameSpace: xo.nameSpace}
+	xo.fgColor = cxo
+	return cxo
+}
+
+func (xo *FillPatternFill) DeleteFgColor() {
+	xo.fgColor = nil
+}
+
+func (xo *FillPatternFill) BgColor() *FillPatternFillBgColor {
+	return xo.bgColor
+}
+
+func (xo *FillPatternFill) NewBgColor() *FillPatternFillBgColor {
+	cxo := &FillPatternFillBgColor{nameSpace: xo.nameSpace}
+	xo.bgColor = cxo
+	return cxo
+}
+
+func (xo *FillPatternFill) DeleteBgColor() {
+	xo.bgColor = nil
+}
+
+func (xo *FillPatternFillFgColor) Name() string {
+	return FillPatternFillFgColorTagName
+}
+
+func (xo *FillPatternFillFgColor) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *FillPatternFillFgColor) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *FillPatternFillFgColor) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *FillPatternFillFgColor) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *FillPatternFillFgColor) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *FillPatternFillFgColor) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *FillPatternFillFgColor) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *FillPatternFillFgColor) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *FillPatternFillFgColor) GetAuto() string {
+	name := xml.Name{Local: FillPatternFillFgColorAutoAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) SetAuto(value string) {
+	name := xml.Name{Local: FillPatternFillFgColorAutoAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillFgColor) RemoveAuto() {
+	name := xml.Name{Local: FillPatternFillFgColorAutoAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) GetIndexed() string {
+	name := xml.Name{Local: FillPatternFillFgColorIndexedAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) SetIndexed(value string) {
+	name := xml.Name{Local: FillPatternFillFgColorIndexedAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillFgColor) RemoveIndexed() {
+	name := xml.Name{Local: FillPatternFillFgColorIndexedAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) GetRgb() string {
+	name := xml.Name{Local: FillPatternFillFgColorRgbAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) SetRgb(value string) {
+	name := xml.Name{Local: FillPatternFillFgColorRgbAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillFgColor) RemoveRgb() {
+	name := xml.Name{Local: FillPatternFillFgColorRgbAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) GetTheme() string {
+	name := xml.Name{Local: FillPatternFillFgColorThemeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) SetTheme(value string) {
+	name := xml.Name{Local: FillPatternFillFgColorThemeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillFgColor) RemoveTheme() {
+	name := xml.Name{Local: FillPatternFillFgColorThemeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) GetTint() string {
+	name := xml.Name{Local: FillPatternFillFgColorTintAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) SetTint(value string) {
+	name := xml.Name{Local: FillPatternFillFgColorTintAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillFgColor) RemoveTint() {
+	name := xml.Name{Local: FillPatternFillFgColorTintAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillFgColor) HasCharData() bool {
+	return false
+}
+
+func (xo *FillPatternFillFgColor) CharData() string {
+	return ""
+}
+
+func (xo *FillPatternFillFgColor) SetCharData(charData string) {
+}
+
+func (xo *FillPatternFillFgColor) HasChildren() bool {
+	return false
+}
+
+func (xo *FillPatternFillFgColor) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *FillPatternFillFgColor) Child(name string) Element {
+	return nil
+}
+
+func (xo *FillPatternFillFgColor) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *FillPatternFillFgColor) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *FillPatternFillBgColor) Name() string {
+	return FillPatternFillBgColorTagName
+}
+
+func (xo *FillPatternFillBgColor) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *FillPatternFillBgColor) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+}
+
+func (xo *FillPatternFillBgColor) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *FillPatternFillBgColor) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *FillPatternFillBgColor) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *FillPatternFillBgColor) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *FillPatternFillBgColor) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *FillPatternFillBgColor) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *FillPatternFillBgColor) GetAuto() string {
+	name := xml.Name{Local: FillPatternFillBgColorAutoAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) SetAuto(value string) {
+	name := xml.Name{Local: FillPatternFillBgColorAutoAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillBgColor) RemoveAuto() {
+	name := xml.Name{Local: FillPatternFillBgColorAutoAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) GetIndexed() string {
+	name := xml.Name{Local: FillPatternFillBgColorIndexedAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) SetIndexed(value string) {
+	name := xml.Name{Local: FillPatternFillBgColorIndexedAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillBgColor) RemoveIndexed() {
+	name := xml.Name{Local: FillPatternFillBgColorIndexedAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) GetRgb() string {
+	name := xml.Name{Local: FillPatternFillBgColorRgbAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) SetRgb(value string) {
+	name := xml.Name{Local: FillPatternFillBgColorRgbAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillBgColor) RemoveRgb() {
+	name := xml.Name{Local: FillPatternFillBgColorRgbAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) GetTheme() string {
+	name := xml.Name{Local: FillPatternFillBgColorThemeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) SetTheme(value string) {
+	name := xml.Name{Local: FillPatternFillBgColorThemeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillBgColor) RemoveTheme() {
+	name := xml.Name{Local: FillPatternFillBgColorThemeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) GetTint() string {
+	name := xml.Name{Local: FillPatternFillBgColorTintAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) SetTint(value string) {
+	name := xml.Name{Local: FillPatternFillBgColorTintAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillPatternFillBgColor) RemoveTint() {
+	name := xml.Name{Local: FillPatternFillBgColorTintAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillPatternFillBgColor) HasCharData() bool {
+	return false
+}
+
+func (xo *FillPatternFillBgColor) CharData() string {
+	return ""
+}
+
+func (xo *FillPatternFillBgColor) SetCharData(charData string) {
+}
+
+func (xo *FillPatternFillBgColor) HasChildren() bool {
+	return false
+}
+
+func (xo *FillPatternFillBgColor) ReadNamedChildren() []*NamedChannel {
+	return nil
+}
+
+func (xo *FillPatternFillBgColor) Child(name string) Element {
+	return nil
+}
+
+func (xo *FillPatternFillBgColor) NewChild(name string) Element {
+	return nil
+}
+
+func (xo *FillPatternFillBgColor) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *FillGradientFill) Name() string {
+	return FillGradientFillTagName
+}
+
+func (xo *FillGradientFill) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *FillGradientFill) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	for _, cxo := range xo.stops {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *FillGradientFill) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *FillGradientFill) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *FillGradientFill) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *FillGradientFill) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *FillGradientFill) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *FillGradientFill) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *FillGradientFill) GetType() string {
+	name := xml.Name{Local: FillGradientFillTypeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFill) SetType(value string) {
+	name := xml.Name{Local: FillGradientFillTypeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFill) RemoveType() {
+	name := xml.Name{Local: FillGradientFillTypeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFill) GetDegree() string {
+	name := xml.Name{Local: FillGradientFillDegreeAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFill) SetDegree(value string) {
+	name := xml.Name{Local: FillGradientFillDegreeAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFill) RemoveDegree() {
+	name := xml.Name{Local: FillGradientFillDegreeAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFill) GetLeft() string {
+	name := xml.Name{Local: FillGradientFillLeftAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFill) SetLeft(value string) {
+	name := xml.Name{Local: FillGradientFillLeftAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFill) RemoveLeft() {
+	name := xml.Name{Local: FillGradientFillLeftAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFill) GetRight() string {
+	name := xml.Name{Local: FillGradientFillRightAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFill) SetRight(value string) {
+	name := xml.Name{Local: FillGradientFillRightAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFill) RemoveRight() {
+	name := xml.Name{Local: FillGradientFillRightAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFill) GetTop() string {
+	name := xml.Name{Local: FillGradientFillTopAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFill) SetTop(value string) {
+	name := xml.Name{Local: FillGradientFillTopAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFill) RemoveTop() {
+	name := xml.Name{Local: FillGradientFillTopAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFill) GetBottom() string {
+	name := xml.Name{Local: FillGradientFillBottomAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFill) SetBottom(value string) {
+	name := xml.Name{Local: FillGradientFillBottomAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFill) RemoveBottom() {
+	name := xml.Name{Local: FillGradientFillBottomAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFill) HasCharData() bool {
+	return false
+}
+
+func (xo *FillGradientFill) CharData() string {
+	return ""
+}
+
+func (xo *FillGradientFill) SetCharData(charData string) {
+}
+
+func (xo *FillGradientFill) HasChildren() bool {
+	return true
+}
+
+func (xo *FillGradientFill) ReadNamedChildren() []*NamedChannel {
+	name0 := FillGradientFillStopTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		for _, cxo := range xo.stops {
+			ch0 <- cxo
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *FillGradientFill) Child(name string) Element {
+	switch name {
+	case FillGradientFillStopTagName:
+		if len(xo.stops) > 0 {
+			return xo.stops[0]
+		}
+	}
+
+	return nil
+}
+
+func (xo *FillGradientFill) NewChild(name string) Element {
+	switch name {
+	case FillGradientFillStopTagName:
+		cxo := &FillGradientFillStop{}
+		xo.stops = append(xo.stops, cxo)
+		return cxo
+	}
+
+	return nil
+}
+
+func (xo *FillGradientFill) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *FillGradientFill) Stops() []*FillGradientFillStop {
+	return xo.stops
+}
+
+func (xo *FillGradientFill) NewStop() *FillGradientFillStop {
+	cxo := &FillGradientFillStop{nameSpace: xo.nameSpace}
+	xo.stops = append(xo.stops, cxo)
+	return cxo
+}
+
+func (xo *FillGradientFill) UpdateStops(cxos []*FillGradientFillStop) {
+	xo.stops = cxos
+}
+
+func (xo *FillGradientFillStop) Name() string {
+	return FillGradientFillStopTagName
+}
+
+func (xo *FillGradientFillStop) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *FillGradientFillStop) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *FillGradientFillStop) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *FillGradientFillStop) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *FillGradientFillStop) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *FillGradientFillStop) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *FillGradientFillStop) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *FillGradientFillStop) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *FillGradientFillStop) GetPosition() string {
+	name := xml.Name{Local: FillGradientFillStopPositionAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *FillGradientFillStop) SetPosition(value string) {
+	name := xml.Name{Local: FillGradientFillStopPositionAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *FillGradientFillStop) RemovePosition() {
+	name := xml.Name{Local: FillGradientFillStopPositionAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *FillGradientFillStop) HasCharData() bool {
+	return false
+}
+
+func (xo *FillGradientFillStop) CharData() string {
+	return ""
+}
+
+func (xo *FillGradientFillStop) SetCharData(charData string) {
+}
+
+func (xo *FillGradientFillStop) HasChildren() bool {
+	return true
+}
+
+func (xo *FillGradientFillStop) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *FillGradientFillStop) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *FillGradientFillStop) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *FillGradientFillStop) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *FillGradientFillStop) Color() *Color {
+	return xo.color
+}
+
+func (xo *FillGradientFillStop) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *FillGradientFillStop) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *Border) Name() string {
+	return BorderTagName
+}
+
+func (xo *Border) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *Border) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.left; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.right; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.top; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.bottom; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.diagonal; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.vertical; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+
+	if cxo := xo.horizontal; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *Border) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *Border) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *Border) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *Border) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *Border) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *Border) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *Border) GetDiagonalUp() string {
+	name := xml.Name{Local: BorderDiagonalUpAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Border) SetDiagonalUp(value string) {
+	name := xml.Name{Local: BorderDiagonalUpAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Border) RemoveDiagonalUp() {
+	name := xml.Name{Local: BorderDiagonalUpAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Border) GetDiagonalDown() string {
+	name := xml.Name{Local: BorderDiagonalDownAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Border) SetDiagonalDown(value string) {
+	name := xml.Name{Local: BorderDiagonalDownAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Border) RemoveDiagonalDown() {
+	name := xml.Name{Local: BorderDiagonalDownAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Border) GetOutline() string {
+	name := xml.Name{Local: BorderOutlineAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *Border) SetOutline(value string) {
+	name := xml.Name{Local: BorderOutlineAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *Border) RemoveOutline() {
+	name := xml.Name{Local: BorderOutlineAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *Border) HasCharData() bool {
+	return false
+}
+
+func (xo *Border) CharData() string {
+	return ""
+}
+
+func (xo *Border) SetCharData(charData string) {
+}
+
+func (xo *Border) HasChildren() bool {
+	return true
+}
+
+func (xo *Border) ReadNamedChildren() []*NamedChannel {
+	name0 := BorderLeftTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.left != nil {
+			ch0 <- xo.left
+		}
+	}()
+
+	name1 := BorderRightTagName
+	ch1 := make(chan Element)
+	go func() {
+		defer close(ch1)
+		if xo.right != nil {
+			ch1 <- xo.right
+		}
+	}()
+
+	name2 := BorderTopTagName
+	ch2 := make(chan Element)
+	go func() {
+		defer close(ch2)
+		if xo.top != nil {
+			ch2 <- xo.top
+		}
+	}()
+
+	name3 := BorderBottomTagName
+	ch3 := make(chan Element)
+	go func() {
+		defer close(ch3)
+		if xo.bottom != nil {
+			ch3 <- xo.bottom
+		}
+	}()
+
+	name4 := BorderDiagonalTagName
+	ch4 := make(chan Element)
+	go func() {
+		defer close(ch4)
+		if xo.diagonal != nil {
+			ch4 <- xo.diagonal
+		}
+	}()
+
+	name5 := BorderVerticalTagName
+	ch5 := make(chan Element)
+	go func() {
+		defer close(ch5)
+		if xo.vertical != nil {
+			ch5 <- xo.vertical
+		}
+	}()
+
+	name6 := BorderHorizontalTagName
+	ch6 := make(chan Element)
+	go func() {
+		defer close(ch6)
+		if xo.horizontal != nil {
+			ch6 <- xo.horizontal
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+		&NamedChannel{Name: name1, Channel: ch1},
+		&NamedChannel{Name: name2, Channel: ch2},
+		&NamedChannel{Name: name3, Channel: ch3},
+		&NamedChannel{Name: name4, Channel: ch4},
+		&NamedChannel{Name: name5, Channel: ch5},
+		&NamedChannel{Name: name6, Channel: ch6},
+	}
+}
+
+func (xo *Border) Child(name string) Element {
+	switch name {
+	case BorderLeftTagName:
+		return xo.left
+	case BorderRightTagName:
+		return xo.right
+	case BorderTopTagName:
+		return xo.top
+	case BorderBottomTagName:
+		return xo.bottom
+	case BorderDiagonalTagName:
+		return xo.diagonal
+	case BorderVerticalTagName:
+		return xo.vertical
+	case BorderHorizontalTagName:
+		return xo.horizontal
+	}
+
+	return nil
+}
+
+func (xo *Border) NewChild(name string) Element {
+	switch name {
+	case BorderLeftTagName:
+		xo.left = &BorderLeft{}
+		return xo.left
+	case BorderRightTagName:
+		xo.right = &BorderRight{}
+		return xo.right
+	case BorderTopTagName:
+		xo.top = &BorderTop{}
+		return xo.top
+	case BorderBottomTagName:
+		xo.bottom = &BorderBottom{}
+		return xo.bottom
+	case BorderDiagonalTagName:
+		xo.diagonal = &BorderDiagonal{}
+		return xo.diagonal
+	case BorderVerticalTagName:
+		xo.vertical = &BorderVertical{}
+		return xo.vertical
+	case BorderHorizontalTagName:
+		xo.horizontal = &BorderHorizontal{}
+		return xo.horizontal
+	}
+
+	return nil
+}
+
+func (xo *Border) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *Border) Left() *BorderLeft {
+	return xo.left
+}
+
+func (xo *Border) NewLeft() *BorderLeft {
+	cxo := &BorderLeft{nameSpace: xo.nameSpace}
+	xo.left = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteLeft() {
+	xo.left = nil
+}
+
+func (xo *Border) Right() *BorderRight {
+	return xo.right
+}
+
+func (xo *Border) NewRight() *BorderRight {
+	cxo := &BorderRight{nameSpace: xo.nameSpace}
+	xo.right = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteRight() {
+	xo.right = nil
+}
+
+func (xo *Border) Top() *BorderTop {
+	return xo.top
+}
+
+func (xo *Border) NewTop() *BorderTop {
+	cxo := &BorderTop{nameSpace: xo.nameSpace}
+	xo.top = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteTop() {
+	xo.top = nil
+}
+
+func (xo *Border) Bottom() *BorderBottom {
+	return xo.bottom
+}
+
+func (xo *Border) NewBottom() *BorderBottom {
+	cxo := &BorderBottom{nameSpace: xo.nameSpace}
+	xo.bottom = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteBottom() {
+	xo.bottom = nil
+}
+
+func (xo *Border) Diagonal() *BorderDiagonal {
+	return xo.diagonal
+}
+
+func (xo *Border) NewDiagonal() *BorderDiagonal {
+	cxo := &BorderDiagonal{nameSpace: xo.nameSpace}
+	xo.diagonal = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteDiagonal() {
+	xo.diagonal = nil
+}
+
+func (xo *Border) Vertical() *BorderVertical {
+	return xo.vertical
+}
+
+func (xo *Border) NewVertical() *BorderVertical {
+	cxo := &BorderVertical{nameSpace: xo.nameSpace}
+	xo.vertical = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteVertical() {
+	xo.vertical = nil
+}
+
+func (xo *Border) Horizontal() *BorderHorizontal {
+	return xo.horizontal
+}
+
+func (xo *Border) NewHorizontal() *BorderHorizontal {
+	cxo := &BorderHorizontal{nameSpace: xo.nameSpace}
+	xo.horizontal = cxo
+	return cxo
+}
+
+func (xo *Border) DeleteHorizontal() {
+	xo.horizontal = nil
+}
+
+func (xo *BorderLeft) Name() string {
+	return BorderLeftTagName
+}
+
+func (xo *BorderLeft) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderLeft) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderLeft) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderLeft) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderLeft) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderLeft) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderLeft) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderLeft) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderLeft) GetStyle() string {
+	name := xml.Name{Local: BorderLeftStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderLeft) SetStyle(value string) {
+	name := xml.Name{Local: BorderLeftStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderLeft) RemoveStyle() {
+	name := xml.Name{Local: BorderLeftStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderLeft) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderLeft) CharData() string {
+	return ""
+}
+
+func (xo *BorderLeft) SetCharData(charData string) {
+}
+
+func (xo *BorderLeft) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderLeft) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderLeft) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderLeft) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderLeft) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderLeft) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderLeft) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderLeft) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *BorderRight) Name() string {
+	return BorderRightTagName
+}
+
+func (xo *BorderRight) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderRight) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderRight) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderRight) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderRight) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderRight) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderRight) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderRight) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderRight) GetStyle() string {
+	name := xml.Name{Local: BorderRightStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderRight) SetStyle(value string) {
+	name := xml.Name{Local: BorderRightStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderRight) RemoveStyle() {
+	name := xml.Name{Local: BorderRightStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderRight) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderRight) CharData() string {
+	return ""
+}
+
+func (xo *BorderRight) SetCharData(charData string) {
+}
+
+func (xo *BorderRight) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderRight) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderRight) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderRight) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderRight) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderRight) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderRight) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderRight) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *BorderTop) Name() string {
+	return BorderTopTagName
+}
+
+func (xo *BorderTop) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderTop) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderTop) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderTop) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderTop) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderTop) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderTop) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderTop) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderTop) GetStyle() string {
+	name := xml.Name{Local: BorderTopStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderTop) SetStyle(value string) {
+	name := xml.Name{Local: BorderTopStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderTop) RemoveStyle() {
+	name := xml.Name{Local: BorderTopStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderTop) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderTop) CharData() string {
+	return ""
+}
+
+func (xo *BorderTop) SetCharData(charData string) {
+}
+
+func (xo *BorderTop) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderTop) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderTop) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderTop) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderTop) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderTop) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderTop) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderTop) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *BorderBottom) Name() string {
+	return BorderBottomTagName
+}
+
+func (xo *BorderBottom) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderBottom) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderBottom) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderBottom) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderBottom) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderBottom) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderBottom) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderBottom) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderBottom) GetStyle() string {
+	name := xml.Name{Local: BorderBottomStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderBottom) SetStyle(value string) {
+	name := xml.Name{Local: BorderBottomStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderBottom) RemoveStyle() {
+	name := xml.Name{Local: BorderBottomStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderBottom) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderBottom) CharData() string {
+	return ""
+}
+
+func (xo *BorderBottom) SetCharData(charData string) {
+}
+
+func (xo *BorderBottom) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderBottom) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderBottom) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderBottom) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderBottom) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderBottom) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderBottom) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderBottom) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *BorderDiagonal) Name() string {
+	return BorderDiagonalTagName
+}
+
+func (xo *BorderDiagonal) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderDiagonal) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderDiagonal) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderDiagonal) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderDiagonal) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderDiagonal) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderDiagonal) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderDiagonal) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderDiagonal) GetStyle() string {
+	name := xml.Name{Local: BorderDiagonalStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderDiagonal) SetStyle(value string) {
+	name := xml.Name{Local: BorderDiagonalStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderDiagonal) RemoveStyle() {
+	name := xml.Name{Local: BorderDiagonalStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderDiagonal) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderDiagonal) CharData() string {
+	return ""
+}
+
+func (xo *BorderDiagonal) SetCharData(charData string) {
+}
+
+func (xo *BorderDiagonal) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderDiagonal) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderDiagonal) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderDiagonal) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderDiagonal) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderDiagonal) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderDiagonal) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderDiagonal) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *BorderVertical) Name() string {
+	return BorderVerticalTagName
+}
+
+func (xo *BorderVertical) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderVertical) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderVertical) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderVertical) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderVertical) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderVertical) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderVertical) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderVertical) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderVertical) GetStyle() string {
+	name := xml.Name{Local: BorderVerticalStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderVertical) SetStyle(value string) {
+	name := xml.Name{Local: BorderVerticalStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderVertical) RemoveStyle() {
+	name := xml.Name{Local: BorderVerticalStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderVertical) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderVertical) CharData() string {
+	return ""
+}
+
+func (xo *BorderVertical) SetCharData(charData string) {
+}
+
+func (xo *BorderVertical) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderVertical) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderVertical) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderVertical) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderVertical) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderVertical) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderVertical) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderVertical) DeleteColor() {
+	xo.color = nil
+}
+
+func (xo *BorderHorizontal) Name() string {
+	return BorderHorizontalTagName
+}
+
+func (xo *BorderHorizontal) NameSpace() string {
+	return xo.nameSpace
+}
+
+func (xo *BorderHorizontal) SetNameSpace(nameSpace string, recursive bool) {
+	xo.nameSpace = nameSpace
+	if !recursive {
+		return
+	}
+
+	if cxo := xo.color; cxo != nil {
+		cxo.SetNameSpace(nameSpace, recursive)
+	}
+}
+
+func (xo *BorderHorizontal) Attributes() []*xml.Attr {
+	return xo.attrs
+}
+
+func (xo *BorderHorizontal) GetAttribute(name xml.Name) string {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			return attr.Value
+		}
+	}
+
+	return ""
+}
+
+func (xo *BorderHorizontal) SetAttribute(name xml.Name, value string) {
+	for _, attr := range xo.attrs {
+		if attr.Name == name {
+			attr.Value = value
+			return
+		}
+	}
+
+	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
+}
+
+func (xo *BorderHorizontal) RemoveAttribute(name xml.Name) {
+	var length int
+	for i := 0; i < len(xo.attrs); i++ {
+		if xo.attrs[i].Name == name {
+			continue
+		}
+
+		xo.attrs[length] = xo.attrs[i]
+		length += 1
+	}
+
+	xo.attrs = xo.attrs[:length]
+}
+
+func (xo *BorderHorizontal) SetNameSpaceAttribute(value string) {
+	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
+}
+
+func (xo *BorderHorizontal) SetNameSpacePrefixAttribute(prefix, value string) {
+	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
+}
+
+func (xo *BorderHorizontal) GetStyle() string {
+	name := xml.Name{Local: BorderHorizontalStyleAttrName}
+	return xo.GetAttribute(name)
+}
+
+func (xo *BorderHorizontal) SetStyle(value string) {
+	name := xml.Name{Local: BorderHorizontalStyleAttrName}
+	xo.SetAttribute(name, value)
+}
+
+func (xo *BorderHorizontal) RemoveStyle() {
+	name := xml.Name{Local: BorderHorizontalStyleAttrName}
+	xo.RemoveAttribute(name)
+}
+
+func (xo *BorderHorizontal) HasCharData() bool {
+	return false
+}
+
+func (xo *BorderHorizontal) CharData() string {
+	return ""
+}
+
+func (xo *BorderHorizontal) SetCharData(charData string) {
+}
+
+func (xo *BorderHorizontal) HasChildren() bool {
+	return true
+}
+
+func (xo *BorderHorizontal) ReadNamedChildren() []*NamedChannel {
+	name0 := ColorTagName
+	ch0 := make(chan Element)
+	go func() {
+		defer close(ch0)
+		if xo.color != nil {
+			ch0 <- xo.color
+		}
+	}()
+
+	return []*NamedChannel{
+		&NamedChannel{Name: name0, Channel: ch0},
+	}
+}
+
+func (xo *BorderHorizontal) Child(name string) Element {
+	switch name {
+	case ColorTagName:
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderHorizontal) NewChild(name string) Element {
+	switch name {
+	case ColorTagName:
+		xo.color = &Color{}
+		return xo.color
+	}
+
+	return nil
+}
+
+func (xo *BorderHorizontal) NewAsyncChild(name string) (Element, func()) {
+	return nil, nil
+}
+
+func (xo *BorderHorizontal) Color() *Color {
+	return xo.color
+}
+
+func (xo *BorderHorizontal) NewColor() *Color {
+	cxo := &Color{nameSpace: xo.nameSpace}
+	xo.color = cxo
+	return cxo
+}
+
+func (xo *BorderHorizontal) DeleteColor() {
+	xo.color = nil
 }
 
 func (xo *SolidFill) Name() string {
@@ -15496,23 +19731,23 @@ func (xo *Cs) NewAsyncChild(name string) (Element, func()) {
 	return nil, nil
 }
 
-func (xo *Font) Name() string {
-	return FontTagName
+func (xo *ThemeFont) Name() string {
+	return ThemeFontTagName
 }
 
-func (xo *Font) NameSpace() string {
+func (xo *ThemeFont) NameSpace() string {
 	return xo.nameSpace
 }
 
-func (xo *Font) SetNameSpace(nameSpace string, recursive bool) {
+func (xo *ThemeFont) SetNameSpace(nameSpace string, recursive bool) {
 	xo.nameSpace = nameSpace
 }
 
-func (xo *Font) Attributes() []*xml.Attr {
+func (xo *ThemeFont) Attributes() []*xml.Attr {
 	return xo.attrs
 }
 
-func (xo *Font) GetAttribute(name xml.Name) string {
+func (xo *ThemeFont) GetAttribute(name xml.Name) string {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			return attr.Value
@@ -15522,7 +19757,7 @@ func (xo *Font) GetAttribute(name xml.Name) string {
 	return ""
 }
 
-func (xo *Font) SetAttribute(name xml.Name, value string) {
+func (xo *ThemeFont) SetAttribute(name xml.Name, value string) {
 	for _, attr := range xo.attrs {
 		if attr.Name == name {
 			attr.Value = value
@@ -15533,7 +19768,7 @@ func (xo *Font) SetAttribute(name xml.Name, value string) {
 	xo.attrs = append(xo.attrs, &xml.Attr{Name: name, Value: value})
 }
 
-func (xo *Font) RemoveAttribute(name xml.Name) {
+func (xo *ThemeFont) RemoveAttribute(name xml.Name) {
 	var length int
 	for i := 0; i < len(xo.attrs); i++ {
 		if xo.attrs[i].Name == name {
@@ -15547,72 +19782,72 @@ func (xo *Font) RemoveAttribute(name xml.Name) {
 	xo.attrs = xo.attrs[:length]
 }
 
-func (xo *Font) SetNameSpaceAttribute(value string) {
+func (xo *ThemeFont) SetNameSpaceAttribute(value string) {
 	xo.SetAttribute(xml.Name{Local: XMLNSAttrName}, value)
 }
 
-func (xo *Font) SetNameSpacePrefixAttribute(prefix, value string) {
+func (xo *ThemeFont) SetNameSpacePrefixAttribute(prefix, value string) {
 	xo.SetAttribute(xml.Name{Space: XMLNSAttrName, Local: prefix}, value)
 }
 
-func (xo *Font) GetScript() string {
-	name := xml.Name{Local: FontScriptAttrName}
+func (xo *ThemeFont) GetScript() string {
+	name := xml.Name{Local: ThemeFontScriptAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *Font) SetScript(value string) {
-	name := xml.Name{Local: FontScriptAttrName}
+func (xo *ThemeFont) SetScript(value string) {
+	name := xml.Name{Local: ThemeFontScriptAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *Font) RemoveScript() {
-	name := xml.Name{Local: FontScriptAttrName}
+func (xo *ThemeFont) RemoveScript() {
+	name := xml.Name{Local: ThemeFontScriptAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *Font) GetTypeface() string {
-	name := xml.Name{Local: FontTypefaceAttrName}
+func (xo *ThemeFont) GetTypeface() string {
+	name := xml.Name{Local: ThemeFontTypefaceAttrName}
 	return xo.GetAttribute(name)
 }
 
-func (xo *Font) SetTypeface(value string) {
-	name := xml.Name{Local: FontTypefaceAttrName}
+func (xo *ThemeFont) SetTypeface(value string) {
+	name := xml.Name{Local: ThemeFontTypefaceAttrName}
 	xo.SetAttribute(name, value)
 }
 
-func (xo *Font) RemoveTypeface() {
-	name := xml.Name{Local: FontTypefaceAttrName}
+func (xo *ThemeFont) RemoveTypeface() {
+	name := xml.Name{Local: ThemeFontTypefaceAttrName}
 	xo.RemoveAttribute(name)
 }
 
-func (xo *Font) HasCharData() bool {
+func (xo *ThemeFont) HasCharData() bool {
 	return false
 }
 
-func (xo *Font) CharData() string {
+func (xo *ThemeFont) CharData() string {
 	return ""
 }
 
-func (xo *Font) SetCharData(charData string) {
+func (xo *ThemeFont) SetCharData(charData string) {
 }
 
-func (xo *Font) HasChildren() bool {
+func (xo *ThemeFont) HasChildren() bool {
 	return false
 }
 
-func (xo *Font) ReadNamedChildren() []*NamedChannel {
+func (xo *ThemeFont) ReadNamedChildren() []*NamedChannel {
 	return nil
 }
 
-func (xo *Font) Child(name string) Element {
+func (xo *ThemeFont) Child(name string) Element {
 	return nil
 }
 
-func (xo *Font) NewChild(name string) Element {
+func (xo *ThemeFont) NewChild(name string) Element {
 	return nil
 }
 
-func (xo *Font) NewAsyncChild(name string) (Element, func()) {
+func (xo *ThemeFont) NewAsyncChild(name string) (Element, func()) {
 	return nil, nil
 }
 

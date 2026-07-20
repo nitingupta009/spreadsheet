@@ -182,23 +182,23 @@ type ThemeThemeElementsFontScheme struct {
 }
 
 type ThemeThemeElementsFontSchemeMajorFont struct {
-	nameSpace string
-	attrs     []*xml.Attr
-	latin     *Latin
-	ea        *Ea
-	cs        *Cs
-	fonts     []*Font
-	extLst    *ExtLst
+	nameSpace  string
+	attrs      []*xml.Attr
+	latin      *Latin
+	ea         *Ea
+	cs         *Cs
+	themeFonts []*ThemeFont
+	extLst     *ExtLst
 }
 
 type ThemeThemeElementsFontSchemeMinorFont struct {
-	nameSpace string
-	attrs     []*xml.Attr
-	latin     *Latin
-	ea        *Ea
-	cs        *Cs
-	fonts     []*Font
-	extLst    *ExtLst
+	nameSpace  string
+	attrs      []*xml.Attr
+	latin      *Latin
+	ea         *Ea
+	cs         *Cs
+	themeFonts []*ThemeFont
+	extLst     *ExtLst
 }
 
 type ThemeThemeElementsFmtScheme struct {
@@ -5883,7 +5883,7 @@ func (xo *ThemeThemeElementsFontSchemeMajorFont) SetNameSpace(nameSpace string, 
 		cxo.SetNameSpace(nameSpace, recursive)
 	}
 
-	for _, cxo := range xo.fonts {
+	for _, cxo := range xo.themeFonts {
 		cxo.SetNameSpace(nameSpace, recursive)
 	}
 
@@ -5982,11 +5982,11 @@ func (xo *ThemeThemeElementsFontSchemeMajorFont) ReadNamedChildren() []*NamedCha
 		}
 	}()
 
-	name3 := FontTagName
+	name3 := ThemeFontTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
-		for _, cxo := range xo.fonts {
+		for _, cxo := range xo.themeFonts {
 			ch3 <- cxo
 		}
 	}()
@@ -6017,9 +6017,9 @@ func (xo *ThemeThemeElementsFontSchemeMajorFont) Child(name string) Element {
 		return xo.ea
 	case CsTagName:
 		return xo.cs
-	case FontTagName:
-		if len(xo.fonts) > 0 {
-			return xo.fonts[0]
+	case ThemeFontTagName:
+		if len(xo.themeFonts) > 0 {
+			return xo.themeFonts[0]
 		}
 	case ExtLstTagName:
 		return xo.extLst
@@ -6039,9 +6039,9 @@ func (xo *ThemeThemeElementsFontSchemeMajorFont) NewChild(name string) Element {
 	case CsTagName:
 		xo.cs = &Cs{}
 		return xo.cs
-	case FontTagName:
-		cxo := &Font{}
-		xo.fonts = append(xo.fonts, cxo)
+	case ThemeFontTagName:
+		cxo := &ThemeFont{}
+		xo.themeFonts = append(xo.themeFonts, cxo)
 		return cxo
 	case ExtLstTagName:
 		xo.extLst = &ExtLst{}
@@ -6097,18 +6097,18 @@ func (xo *ThemeThemeElementsFontSchemeMajorFont) DeleteCs() {
 	xo.cs = nil
 }
 
-func (xo *ThemeThemeElementsFontSchemeMajorFont) Fonts() []*Font {
-	return xo.fonts
+func (xo *ThemeThemeElementsFontSchemeMajorFont) ThemeFonts() []*ThemeFont {
+	return xo.themeFonts
 }
 
-func (xo *ThemeThemeElementsFontSchemeMajorFont) NewFont() *Font {
-	cxo := &Font{nameSpace: xo.nameSpace}
-	xo.fonts = append(xo.fonts, cxo)
+func (xo *ThemeThemeElementsFontSchemeMajorFont) NewThemeFont() *ThemeFont {
+	cxo := &ThemeFont{nameSpace: xo.nameSpace}
+	xo.themeFonts = append(xo.themeFonts, cxo)
 	return cxo
 }
 
-func (xo *ThemeThemeElementsFontSchemeMajorFont) UpdateFonts(cxos []*Font) {
-	xo.fonts = cxos
+func (xo *ThemeThemeElementsFontSchemeMajorFont) UpdateThemeFonts(cxos []*ThemeFont) {
+	xo.themeFonts = cxos
 }
 
 func (xo *ThemeThemeElementsFontSchemeMajorFont) ExtLst() *ExtLst {
@@ -6151,7 +6151,7 @@ func (xo *ThemeThemeElementsFontSchemeMinorFont) SetNameSpace(nameSpace string, 
 		cxo.SetNameSpace(nameSpace, recursive)
 	}
 
-	for _, cxo := range xo.fonts {
+	for _, cxo := range xo.themeFonts {
 		cxo.SetNameSpace(nameSpace, recursive)
 	}
 
@@ -6250,11 +6250,11 @@ func (xo *ThemeThemeElementsFontSchemeMinorFont) ReadNamedChildren() []*NamedCha
 		}
 	}()
 
-	name3 := FontTagName
+	name3 := ThemeFontTagName
 	ch3 := make(chan Element)
 	go func() {
 		defer close(ch3)
-		for _, cxo := range xo.fonts {
+		for _, cxo := range xo.themeFonts {
 			ch3 <- cxo
 		}
 	}()
@@ -6285,9 +6285,9 @@ func (xo *ThemeThemeElementsFontSchemeMinorFont) Child(name string) Element {
 		return xo.ea
 	case CsTagName:
 		return xo.cs
-	case FontTagName:
-		if len(xo.fonts) > 0 {
-			return xo.fonts[0]
+	case ThemeFontTagName:
+		if len(xo.themeFonts) > 0 {
+			return xo.themeFonts[0]
 		}
 	case ExtLstTagName:
 		return xo.extLst
@@ -6307,9 +6307,9 @@ func (xo *ThemeThemeElementsFontSchemeMinorFont) NewChild(name string) Element {
 	case CsTagName:
 		xo.cs = &Cs{}
 		return xo.cs
-	case FontTagName:
-		cxo := &Font{}
-		xo.fonts = append(xo.fonts, cxo)
+	case ThemeFontTagName:
+		cxo := &ThemeFont{}
+		xo.themeFonts = append(xo.themeFonts, cxo)
 		return cxo
 	case ExtLstTagName:
 		xo.extLst = &ExtLst{}
@@ -6365,18 +6365,18 @@ func (xo *ThemeThemeElementsFontSchemeMinorFont) DeleteCs() {
 	xo.cs = nil
 }
 
-func (xo *ThemeThemeElementsFontSchemeMinorFont) Fonts() []*Font {
-	return xo.fonts
+func (xo *ThemeThemeElementsFontSchemeMinorFont) ThemeFonts() []*ThemeFont {
+	return xo.themeFonts
 }
 
-func (xo *ThemeThemeElementsFontSchemeMinorFont) NewFont() *Font {
-	cxo := &Font{nameSpace: xo.nameSpace}
-	xo.fonts = append(xo.fonts, cxo)
+func (xo *ThemeThemeElementsFontSchemeMinorFont) NewThemeFont() *ThemeFont {
+	cxo := &ThemeFont{nameSpace: xo.nameSpace}
+	xo.themeFonts = append(xo.themeFonts, cxo)
 	return cxo
 }
 
-func (xo *ThemeThemeElementsFontSchemeMinorFont) UpdateFonts(cxos []*Font) {
-	xo.fonts = cxos
+func (xo *ThemeThemeElementsFontSchemeMinorFont) UpdateThemeFonts(cxos []*ThemeFont) {
+	xo.themeFonts = cxos
 }
 
 func (xo *ThemeThemeElementsFontSchemeMinorFont) ExtLst() *ExtLst {

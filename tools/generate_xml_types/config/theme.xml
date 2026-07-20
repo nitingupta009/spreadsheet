@@ -108,14 +108,14 @@
           <element name="Latin" shared="1"/>
           <element name="Ea" shared="1"/>
           <element name="Cs" shared="1"/>
-          <element name="Font" shared="1" multiple="1"/>
+          <element name="ThemeFont" shared="1" multiple="1"/>
           <element name="ExtLst" shared="1"/>
         </element>
         <element tag="minorFont">
           <element name="Latin" shared="1"/>
           <element name="Ea" shared="1"/>
           <element name="Cs" shared="1"/>
-          <element name="Font" shared="1" multiple="1"/>
+          <element name="ThemeFont" shared="1" multiple="1"/>
           <element name="ExtLst" shared="1"/>
         </element>
         <element name="ExtLst" shared="1"/>

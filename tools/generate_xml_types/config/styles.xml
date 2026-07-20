@@ -1,0 +1,79 @@
+<elements>
+  <element tag="styleSheet">
+    <element tag="numFmts">
+      <attribute name="count"/>
+      <element name="NumFmt" shared="1" multiple="1"/>
+    </element>
+    <element tag="fonts">
+      <attribute name="count"/>
+      <element name="Font" shared="1" multiple="1"/>
+    </element>
+    <element tag="fills">
+      <attribute name="count"/>
+      <element name="Fill" shared="1" multiple="1"/>
+    </element>
+    <element tag="borders">
+      <attribute name="count"/>
+      <element name="Border" shared="1" multiple="1"/>
+    </element>
+    <element tag="cellStyleXfs">
+      <attribute name="count"/>
+      <element name="Xf" shared="1" multiple="1"/>
+    </element>
+    <element tag="cellXfs">
+      <attribute name="count"/>
+      <element name="Xf" shared="1" multiple="1"/>
+    </element>
+    <element tag="cellStyles">
+      <attribute name="count"/>
+      <element tag="cellStyle" multiple="1">
+        <attribute name="name"/>
+        <attribute name="xfId"/>
+        <attribute name="builtinId"/>
+        <attribute name="iLevel"/>
+        <attribute name="hidden"/>
+        <attribute name="customBuiltin"/>
+        <element name="ExtLst" shared="1"/>
+      </element>
+    </element>
+    <element tag="dxfs">
+      <attribute name="count"/>
+      <element tag="dxf" multiple="1">
+        <element name="Font" shared="1"/>
+        <element name="NumFmt" shared="1"/>
+        <element name="Fill" shared="1"/>
+        <element name="Alignment" shared="1"/>
+        <element name="Border" shared="1"/>
+        <element name="Protection" shared="1"/>
+        <element name="ExtLst" shared="1"/>
+      </element>
+    </element>
+    <element tag="tableStyles">
+      <attribute name="count"/>
+      <attribute name="defaultTableStyle"/>
+      <attribute name="defaultPivotStyle"/>
+      <element tag="tableStyle" multiple="1">
+        <attribute name="name"/>
+        <attribute name="pivot"/>
+        <attribute name="table"/>
+        <attribute name="count"/>
+        <element tag="tableStyleElement" multiple="1">
+          <attribute name="type"/>
+          <attribute name="size"/>
+          <attribute name="dxfId"/>
+        </element>
+      </element>
+    </element>
+    <element tag="colors">
+      <element tag="indexedColors">
+        <element tag="rgbColor" multiple="1">
+          <attribute name="rgb"/>
+        </element>
+      </element>
+      <element tag="mruColors">
+        <element name="Color" shared="1" multiple="1"/>
+      </element>
+    </element>
+    <element name="ExtLst" shared="1"/>
+  </element>
+</elements>

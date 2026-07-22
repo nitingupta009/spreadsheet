@@ -39,6 +39,7 @@ func (wb *Workbook) newWorksheet(name string) {
 	ws.xo.SetNameSpaceAttribute(wb.xo.NameSpace())
 	ws.xo.NewDimension().SetRef("A1")
 	ws.xo.NewSheetData()
+
 	wb.wsSlice = append(wb.wsSlice, ws)
 	wb.wsMap[name] = ws
 

@@ -1,7 +1,158 @@
 <elements>
   <element tag="worksheet">
+    <element tag="sheetPr">
+      <attribute name="syncHorizontal"/>
+      <attribute name="syncVertical"/>
+      <attribute name="syncRef"/>
+      <attribute name="transitionEvaluation"/>
+      <attribute name="transitionEntry"/>
+      <attribute name="published"/>
+      <attribute name="codeName"/>
+      <attribute name="filterMode"/>
+      <attribute name="enableFormatConditionsCalculation"/>
+      <element tag="tabColor">
+        <attribute name="auto"/>
+        <attribute name="indexed"/>
+        <attribute name="rgb"/>
+        <attribute name="theme"/>
+        <attribute name="tint"/>
+      </element>
+      <element tag="outlinePr">
+        <attribute name="applyStyles"/>
+        <attribute name="summaryBelow"/>
+        <attribute name="summaryRight"/>
+        <attribute name="showOutlineSymbols"/>
+      </element>
+      <element tag="pageSetUpPr">
+        <attribute name="autoPageBreaks"/>
+        <attribute name="fitToPage"/>
+      </element>
+    </element>
     <element tag="dimension">
       <attribute name="ref"/>
+    </element>
+    <element tag="sheetViews">
+      <element tag="sheetView" multiple="1">
+        <attribute name="windowProtection"/>
+        <attribute name="showFormulas"/>
+        <attribute name="showGridLines"/>
+        <attribute name="showRowColHeaders"/>
+        <attribute name="showZeros"/>
+        <attribute name="rightToLeft"/>
+        <attribute name="tabSelected"/>
+        <attribute name="showRuler"/>
+        <attribute name="showOutlineSymbols"/>
+        <attribute name="defaultGridColor"/>
+        <attribute name="showWhiteSpace"/>
+        <attribute name="view"/>
+        <attribute name="topLeftCell"/>
+        <attribute name="colorId"/>
+        <attribute name="zoomScale"/>
+        <attribute name="zoomScaleNormal"/>
+        <attribute name="zoomScaleSheetLayoutView"/>
+        <attribute name="zoomScalePageLayoutView"/>
+        <attribute name="workbookViewId"/>
+        <element tag="pane">
+          <attribute name="xSplit"/>
+          <attribute name="ySplit"/>
+          <attribute name="topLeftCell"/>
+          <attribute name="activePane"/>
+          <attribute name="state"/>
+        </element>
+        <element tag="selection" multiple="1">
+          <attribute name="pane"/>
+          <attribute name="activeCell"/>
+          <attribute name="activeCellId"/>
+          <attribute name="sqref"/>
+        </element>
+        <element tag="pivotSelection" multiple="1">
+          <attribute name="pane"/>
+          <attribute name="showHeader"/>
+          <attribute name="label"/>
+          <attribute name="data"/>
+          <attribute name="extendable"/>
+          <attribute name="count"/>
+          <attribute name="axis"/>
+          <attribute name="dimension"/>
+          <attribute name="start"/>
+          <attribute name="min"/>
+          <attribute name="max"/>
+          <attribute name="activeRow"/>
+          <attribute name="activeCol"/>
+          <attribute name="previousRow"/>
+          <attribute name="previousCol"/>
+          <attribute name="click"/>
+          <attribute name="id" namespace="1"/>
+          <element tag="pivotArea">
+            <attribute name="field"/>
+            <attribute name="type"/>
+            <attribute name="dataOnly"/>
+            <attribute name="labelOnly"/>
+            <attribute name="grandRow"/>
+            <attribute name="grandCol"/>
+            <attribute name="cacheIndex"/>
+            <attribute name="outline"/>
+            <attribute name="offset"/>
+            <attribute name="collapsedLevelsAreSubtotals"/>
+            <attribute name="axis"/>
+            <attribute name="fieldPosition"/>
+            <element tag="references">
+              <attribute name="count"/>
+              <element tag="reference" multiple="1">
+                <attribute name="field"/>
+                <attribute name="count"/>
+                <attribute name="selected"/>
+                <attribute name="byPosition"/>
+                <attribute name="relative"/>
+                <attribute name="defaultSubtotal"/>
+                <attribute name="sumSubtotal"/>
+                <attribute name="countASubtotal"/>
+                <attribute name="avgSubtotal"/>
+                <attribute name="maxSubtotal"/>
+                <attribute name="minSubtotal"/>
+                <attribute name="productSubtotal"/>
+                <attribute name="countSubtotal"/>
+                <attribute name="stdDevSubtotal"/>
+                <attribute name="stdDevPSubtotal"/>
+                <attribute name="varSubtotal"/>
+                <attribute name="varPSubtotal"/>
+                <element tag="x" multiple="1">
+                  <attribute name="v"/>
+                </element>
+                <element name="ExtLst" shared="1"/>
+              </element>
+            </element>
+            <element name="ExtLst" shared="1"/>
+          </element>
+        </element>
+        <element name="ExtLst" shared="1"/>
+      </element>
+      <element name="ExtLst" shared="1"/>
+    </element>
+    <element tag="sheetFormatPr">
+      <attribute name="baseColWidth"/>
+      <attribute name="defaultColWidth"/>
+      <attribute name="defaultRowHeight"/>
+      <attribute name="customHeight"/>
+      <attribute name="zeroHeight"/>
+      <attribute name="thickTop"/>
+      <attribute name="thickBottom"/>
+      <attribute name="outlineLevelRow"/>
+      <attribute name="outlineLevelCol"/>
+    </element>
+    <element tag="cols" multiple="1">
+      <element tag="col" multiple="1">
+        <attribute name="min"/>
+        <attribute name="max"/>
+        <attribute name="width"/>
+        <attribute name="style"/>
+        <attribute name="hidden"/>
+        <attribute name="bestFit"/>
+        <attribute name="customWidth"/>
+        <attribute name="phonetic"/>
+        <attribute name="outlineLevel"/>
+        <attribute name="collapsed"/>
+      </element>
     </element>
     <element tag="sheetData">
       <element tag="row" multiple="1" async="1">

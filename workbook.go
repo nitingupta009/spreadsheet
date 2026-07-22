@@ -30,9 +30,9 @@ func (spr *Spreadsheet) newWorkbook() {
 	wb := &Workbook{spr: spr, xo: &types.Workbook{}, wsMap: map[string]*Worksheet{}}
 	wb.xo.SetNameSpace(wbNameSpace, false)
 	wb.xo.SetNameSpaceAttribute(wbNameSpace)
-	wb.xo.SetNameSpacePrefixAttribute(relsNameSpacePrefix, spr.rels.xo.NameSpace())
-	wb.xo.NewWorkbookPr()
+	wb.xo.SetNameSpacePrefixAttribute(relsSrcNameSpacePrefix, relsSrcNameSpace)
 	wb.xo.NewSheets()
+
 	spr.wb = wb
 	spr.rels.add(wbRelType, wbPath, false)
 	spr.cTypes.setOverride(wbPath, wbContentType, false)
@@ -89,7 +89,7 @@ func (wb *Workbook) readWorksheets() error {
 	sheets := wb.xo.Sheets().Sheets()
 	validSheets := make([]*types.WorkbookSheetsSheet, 0, len(sheets))
 	for _, sheet := range sheets {
-		rId := sheet.GetId(wb.rels.xo.NameSpace())
+		rId := sheet.GetId(relsSrcNameSpace)
 		wsPath := wb.rels.getTargetForId(rId)
 		if wsPath == "" {
 			continue

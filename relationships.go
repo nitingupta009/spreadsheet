@@ -21,7 +21,8 @@ const (
 	relsExt                = ".rels"
 	relsContentType        = "application/vnd.openxmlformats-package.relationships+xml"
 	relsNameSpace          = "http://schemas.openxmlformats.org/package/2006/relationships"
-	relsNameSpacePrefix    = "r"
+	relsSrcNameSpace       = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+	relsSrcNameSpacePrefix = "r"
 	relsIdFormat           = "rId%d"
 	relsTargetModeExternal = "External"
 )

@@ -37,7 +37,7 @@ func TestWorkbook(t *testing.T) {
 	assert.Equal(t, wbNameSpace, wb.xo.NameSpace())
 	assert.Len(t, wb.xo.Attributes(), 2)
 	assert.Equal(t, wbNameSpace, wb.xo.Attributes()[0].Value)
-	assert.Equal(t, relsNameSpace, wb.xo.Attributes()[1].Value)
+	assert.Equal(t, relsSrcNameSpace, wb.xo.Attributes()[1].Value)
 
 	ws, err := wb.NewWorksheet("sheet1")
 	assert.Nil(t, err)

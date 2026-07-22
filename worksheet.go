@@ -52,7 +52,7 @@ func (wb *Workbook) newWorksheet(name string) {
 	ws.sheet = wb.xo.Sheets().NewSheet()
 	ws.sheet.SetName(name)
 	ws.sheet.SetSheetId(fmt.Sprintf("%d", wb.nextSheetId()))
-	ws.sheet.SetId(wb.rels.xo.NameSpace(), rId)
+	ws.sheet.SetId(relsSrcNameSpace, rId)
 
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {

@@ -7,6 +7,8 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// Workbook represents the spreadsheet workbook. It provides methods to manage
+// the worksheets of the spreadsheet.
 type Workbook struct {
 	spr               *Spreadsheet
 	xo                *types.Workbook
@@ -119,6 +121,8 @@ func (wb *Workbook) readWorksheets() error {
 	return nil
 }
 
+// NewWorksheet adds a new worksheet of the given name to workbook and returns
+// it.
 func (wb *Workbook) NewWorksheet(name string) (*Worksheet, error) {
 	if wb == nil || wb.xo == nil {
 		return nil, fmt.Errorf("malformed workbook")
@@ -132,6 +136,7 @@ func (wb *Workbook) NewWorksheet(name string) (*Worksheet, error) {
 	return wb.wsMap[name], nil
 }
 
+// Worksheet returns the worksheet of the given name.
 func (wb *Workbook) Worksheet(name string) *Worksheet {
 	if wb == nil {
 		return nil
@@ -140,6 +145,7 @@ func (wb *Workbook) Worksheet(name string) *Worksheet {
 	return wb.wsMap[name]
 }
 
+// WorksheetNames returns a slice of names for all worksheets in the workbook.
 func (wb *Workbook) WorksheetNames() []string {
 	if wb == nil || wb.xo == nil {
 		return nil

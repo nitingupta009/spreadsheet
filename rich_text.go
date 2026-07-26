@@ -8,6 +8,7 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// RichText represents the styled text in a cell.
 type RichText struct {
 	xo richTextType
 }
@@ -27,28 +28,43 @@ type richTextType interface {
 	DeletePhoneticPr()
 }
 
+// RichTextRun represents a portion of text sharing the same style in rich text.
 type RichTextRun struct {
 	xo *types.RichTextRun
 }
 
+// PhoneticRun represents the alphabetical hints displayed on top of complex
+// symbols to aid reading especially in east asian languages.
 type PhoneticRun struct {
 	xo *types.RPh
 }
 
+// PhoneticPr represents the shared properties of phonetic runs in a rich text.
 type PhoneticPr struct {
 	xo *types.PhoneticPr
 }
 
+// Color represents the text color properties of a text run.
 type Color struct {
 	xo *types.Color
 }
 
+// Underline represents the underline properties of a text run.
 type Underline string
+
+// VericalAlign represents the vertical alignment properties of a text run.
 type VerticalAlign string
+
+// FontScheme represents the font schemes of a text run.
 type FontScheme string
+
+// CharType represents the character types in Japanese text.
 type CharType string
+
+// Alignment represents the text alignment properties of a text run.
 type Alignment string
 
+// Underline can be one of these values.
 const (
 	UnderlineSingle           Underline = "single"
 	UnderlineDouble           Underline = "double"
@@ -57,18 +73,21 @@ const (
 	UnderlineNone             Underline = "none"
 )
 
+// VerticalAlign can be one of these values.
 const (
 	VerticalAlignBaseline    VerticalAlign = "baseline"
 	VerticalAlignSuperScript VerticalAlign = "superscript"
 	VerticalAlignSubScript   VerticalAlign = "subscript"
 )
 
+// FontScheme can be one of these values.
 const (
 	FontSchemeNone  FontScheme = "none"
 	FontSchemeMajor FontScheme = "major"
 	FontSchemeMinor FontScheme = "minor"
 )
 
+// CharType can be one of these values.
 const (
 	CharTypeHalfWidthKatakana CharType = "halfwidthKatakana"
 	CharTypeFullWidthKatakana CharType = "fullwidthKatakana"
@@ -76,6 +95,7 @@ const (
 	CharTypeNoConversion      CharType = "noConversion"
 )
 
+// Alignment can be one of these values.
 const (
 	AlignmentNoControl   Alignment = "noControl"
 	AlignmentLeft        Alignment = "left"
@@ -91,6 +111,7 @@ var (
 	alignmentValues     = [4]Alignment{AlignmentNoControl, AlignmentLeft, AlignmentCenter, AlignmentDistributed}
 )
 
+// Text returns the plain text value of the rich text.
 func (rt *RichText) Text() string {
 	if rt == nil || rt.xo == nil {
 		return ""
@@ -114,6 +135,7 @@ func (rt *RichText) Text() string {
 	return ""
 }
 
+// SetPlainText sets the given string to the rich text and strips all styles.
 func (rt *RichText) SetPlainText(str string) {
 	if rt == nil || rt.xo == nil {
 		return
@@ -128,6 +150,7 @@ func (rt *RichText) SetPlainText(str string) {
 	pt.SetCharData(str)
 }
 
+// RichTextRuns returns the text runs with unique styles for the rich text.
 func (rt *RichText) RichTextRuns() []*RichTextRun {
 	if rt == nil || rt.xo == nil {
 		return nil
@@ -142,6 +165,7 @@ func (rt *RichText) RichTextRuns() []*RichTextRun {
 	return rtrs
 }
 
+// NewRichTextRun appends a new text run to the rich text and returns it.
 func (rt *RichText) NewRichTextRun() *RichTextRun {
 	if rt == nil || rt.xo == nil {
 		return nil
@@ -151,10 +175,12 @@ func (rt *RichText) NewRichTextRun() *RichTextRun {
 	return &RichTextRun{xo: rt.xo.NewRichTextRun()}
 }
 
+// RemoveRichTextRuns removes all text runs and sets the rich text to blank.
 func (rt *RichText) RemoveRichTextRuns() {
 	rt.SetPlainText("")
 }
 
+// PhoneticRuns returns the phonetic runs in the rich text.
 func (rt *RichText) PhoneticRuns() []*PhoneticRun {
 	if rt == nil || rt.xo == nil {
 		return nil
@@ -169,6 +195,7 @@ func (rt *RichText) PhoneticRuns() []*PhoneticRun {
 	return phrs
 }
 
+// NewPhoneticRun appends a new phonetic run to the rich text and returns it.
 func (rt *RichText) NewPhoneticRun(start, end uint, str string) *PhoneticRun {
 	if rt == nil || rt.xo == nil {
 		return nil
@@ -204,6 +231,7 @@ func (rt *RichText) NewPhoneticRun(start, end uint, str string) *PhoneticRun {
 	return phr
 }
 
+// RemovePhoneticRuns removes all phonetic runs from the rich text.
 func (rt *RichText) RemovePhoneticRuns() {
 	if rt == nil || rt.xo == nil {
 		return
@@ -212,6 +240,7 @@ func (rt *RichText) RemovePhoneticRuns() {
 	rt.xo.UpdateRPhs(nil)
 }
 
+// PhoneticPr returns the phonetic properties of the rich text.
 func (rt *RichText) PhoneticPr() *PhoneticPr {
 	if rt == nil || rt.xo == nil {
 		return nil
@@ -224,6 +253,7 @@ func (rt *RichText) PhoneticPr() *PhoneticPr {
 	return nil
 }
 
+// NewPhoneticPr sets the phonetic properties to a new value and returns it.
 func (rt *RichText) NewPhoneticPr() *PhoneticPr {
 	if rt == nil || rt.xo == nil {
 		return nil
@@ -234,6 +264,7 @@ func (rt *RichText) NewPhoneticPr() *PhoneticPr {
 	return phpr
 }
 
+// RemovePhoneticPr removes the phonetic properties from the rich text.
 func (rt *RichText) RemovePhoneticPr() {
 	if rt == nil || rt.xo == nil {
 		return
@@ -288,6 +319,7 @@ func (rt *RichText) hash() string {
 	return string(h.Sum(nil))
 }
 
+// Text returns the text value of the text run.
 func (rtr *RichTextRun) Text() string {
 	if rtr == nil || rtr.xo == nil {
 		return ""
@@ -300,6 +332,7 @@ func (rtr *RichTextRun) Text() string {
 	return ""
 }
 
+// SetText sets the text value of the text run.
 func (rtr *RichTextRun) SetText(str string) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -313,6 +346,7 @@ func (rtr *RichTextRun) SetText(str string) {
 	t.SetCharData(str)
 }
 
+// FontName returns the name of the text run font.
 func (rtr *RichTextRun) FontName() string {
 	if rtr == nil || rtr.xo == nil {
 		return ""
@@ -327,6 +361,7 @@ func (rtr *RichTextRun) FontName() string {
 	return ""
 }
 
+// SetFontName sets the text run font.
 func (rtr *RichTextRun) SetFontName(fontName string) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -354,6 +389,7 @@ func (rtr *RichTextRun) SetFontName(fontName string) {
 	rFont.SetVal(fontName)
 }
 
+// Charset returns the character set index of the text run, if set.
 func (rtr *RichTextRun) Charset() (uint8, bool) {
 	if rtr == nil || rtr.xo == nil {
 		return 0, false
@@ -373,6 +409,7 @@ func (rtr *RichTextRun) Charset() (uint8, bool) {
 	return 0, false
 }
 
+// SetCharset sets or removes the character set of the text run.
 func (rtr *RichTextRun) SetCharset(value uint8, remove bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -400,6 +437,7 @@ func (rtr *RichTextRun) SetCharset(value uint8, remove bool) {
 	charset.SetVal(fmt.Sprintf("%d", value))
 }
 
+// FontFamily returns the font family of the text run, if set.
 func (rtr *RichTextRun) FontFamily() (uint8, bool) {
 	if rtr == nil || rtr.xo == nil {
 		return 0, false
@@ -419,6 +457,7 @@ func (rtr *RichTextRun) FontFamily() (uint8, bool) {
 	return 0, false
 }
 
+// SetFontFamily sets or removes the font family of the text run.
 func (rtr *RichTextRun) SetFontFamily(value uint8, remove bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -446,6 +485,7 @@ func (rtr *RichTextRun) SetFontFamily(value uint8, remove bool) {
 	family.SetVal(fmt.Sprintf("%d", value))
 }
 
+// Bold returns whether bold is applied on the text run.
 func (rtr *RichTextRun) Bold() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -468,6 +508,7 @@ func (rtr *RichTextRun) Bold() bool {
 	return true
 }
 
+// SetBold sets the bold property of the text run.
 func (rtr *RichTextRun) SetBold(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -495,6 +536,7 @@ func (rtr *RichTextRun) SetBold(value bool) {
 	b.RemoveVal()
 }
 
+// Italic returns whether italic is applied on the text run.
 func (rtr *RichTextRun) Italic() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -517,6 +559,7 @@ func (rtr *RichTextRun) Italic() bool {
 	return true
 }
 
+// SetItalic set the italic property of the text run.
 func (rtr *RichTextRun) SetItalic(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -544,6 +587,7 @@ func (rtr *RichTextRun) SetItalic(value bool) {
 	i.RemoveVal()
 }
 
+// Strike returns whether strike is applied to the text run.
 func (rtr *RichTextRun) Strike() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -566,6 +610,7 @@ func (rtr *RichTextRun) Strike() bool {
 	return true
 }
 
+// SetStrike sets the strike property of the text run.
 func (rtr *RichTextRun) SetStrike(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -593,6 +638,7 @@ func (rtr *RichTextRun) SetStrike(value bool) {
 	strike.RemoveVal()
 }
 
+// Outline returns whether outline is applies to the text run.
 func (rtr *RichTextRun) Outline() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -615,6 +661,7 @@ func (rtr *RichTextRun) Outline() bool {
 	return true
 }
 
+// Outline sets the outline property of the text run.
 func (rtr *RichTextRun) SetOutline(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -642,6 +689,7 @@ func (rtr *RichTextRun) SetOutline(value bool) {
 	outline.RemoveVal()
 }
 
+// Shadow returns whether shadow is applied to the text run.
 func (rtr *RichTextRun) Shadow() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -664,6 +712,7 @@ func (rtr *RichTextRun) Shadow() bool {
 	return true
 }
 
+// SetShadow sets the shadow property of the text run.
 func (rtr *RichTextRun) SetShadow(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -691,6 +740,7 @@ func (rtr *RichTextRun) SetShadow(value bool) {
 	shadow.RemoveVal()
 }
 
+// Condense returns whether condense is applied to the text run.
 func (rtr *RichTextRun) Condense() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -713,6 +763,7 @@ func (rtr *RichTextRun) Condense() bool {
 	return true
 }
 
+// SetCondense sets the condense property of the text run.
 func (rtr *RichTextRun) SetCondense(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -740,6 +791,7 @@ func (rtr *RichTextRun) SetCondense(value bool) {
 	condense.RemoveVal()
 }
 
+// Extend returns whether extend is applied to the text run.
 func (rtr *RichTextRun) Extend() bool {
 	if rtr == nil || rtr.xo == nil {
 		return false
@@ -762,6 +814,7 @@ func (rtr *RichTextRun) Extend() bool {
 	return true
 }
 
+// SetExtend sets the extend property of the text run.
 func (rtr *RichTextRun) SetExtend(value bool) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -789,6 +842,7 @@ func (rtr *RichTextRun) SetExtend(value bool) {
 	extend.RemoveVal()
 }
 
+// Color returns the color applied to the text run.
 func (rtr *RichTextRun) Color() *Color {
 	if rtr == nil || rtr.xo == nil {
 		return nil
@@ -803,6 +857,7 @@ func (rtr *RichTextRun) Color() *Color {
 	return nil
 }
 
+// NewColor sets a new color to the text run and returns it.
 func (rtr *RichTextRun) NewColor() *Color {
 	if rtr == nil || rtr.xo == nil {
 		return nil
@@ -816,6 +871,7 @@ func (rtr *RichTextRun) NewColor() *Color {
 	return &Color{xo: rPr.NewColor()}
 }
 
+// RemoveColor removes the color of the text run.
 func (rtr *RichTextRun) RemoveColor() {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -826,6 +882,7 @@ func (rtr *RichTextRun) RemoveColor() {
 	}
 }
 
+// FontSize returns the font size of the text run.
 func (rtr *RichTextRun) FontSize() float64 {
 	if rtr == nil || rtr.xo == nil {
 		return 0.0
@@ -845,6 +902,7 @@ func (rtr *RichTextRun) FontSize() float64 {
 	return 0.0
 }
 
+// SetFontSize sets the font size of the text run.
 func (rtr *RichTextRun) SetFontSize(value float64) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -872,6 +930,7 @@ func (rtr *RichTextRun) SetFontSize(value float64) {
 	sz.SetVal(fmt.Sprintf("%g", value))
 }
 
+// Underline returns the underline applied to the text run.
 func (rtr *RichTextRun) Underline() Underline {
 	if rtr == nil || rtr.xo == nil {
 		return UnderlineNone
@@ -890,6 +949,7 @@ func (rtr *RichTextRun) Underline() Underline {
 	return Underline(u.GetVal()).clean()
 }
 
+// SetUnderline sets the underline property of the text run.
 func (rtr *RichTextRun) SetUnderline(value Underline) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -926,6 +986,7 @@ func (rtr *RichTextRun) SetUnderline(value Underline) {
 	u.SetVal(string(value))
 }
 
+// VerticalAlign returns the vertical alignment applied to the text run.
 func (rtr *RichTextRun) VerticalAlign() VerticalAlign {
 	if rtr == nil || rtr.xo == nil {
 		return VerticalAlignBaseline
@@ -940,6 +1001,7 @@ func (rtr *RichTextRun) VerticalAlign() VerticalAlign {
 	return VerticalAlignBaseline
 }
 
+// SetVerticalAlign sets the vertical alignment property of the text run.
 func (rtr *RichTextRun) SetVerticalAlign(value VerticalAlign) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -971,6 +1033,7 @@ func (rtr *RichTextRun) SetVerticalAlign(value VerticalAlign) {
 	vertAlign.SetVal(string(value))
 }
 
+// FontScheme returns the font scheme of the text run.
 func (rtr *RichTextRun) FontScheme() FontScheme {
 	if rtr == nil || rtr.xo == nil {
 		return FontSchemeNone
@@ -985,6 +1048,7 @@ func (rtr *RichTextRun) FontScheme() FontScheme {
 	return FontSchemeNone
 }
 
+// SetFontScheme sets the font scheme of text run.
 func (rtr *RichTextRun) SetFontScheme(value FontScheme) {
 	if rtr == nil || rtr.xo == nil {
 		return
@@ -1134,6 +1198,7 @@ func (rtr *RichTextRun) hash() string {
 	return string(h.Sum(nil))
 }
 
+// Start returns the index of the byte at which the phonetic run starts.
 func (phr *PhoneticRun) Start() uint {
 	if phr == nil || phr.xo == nil {
 		return 0
@@ -1149,6 +1214,7 @@ func (phr *PhoneticRun) Start() uint {
 	return 0
 }
 
+// End returns the index of the byte at which the phonetic run ends.
 func (phr *PhoneticRun) End() uint {
 	if phr == nil || phr.xo == nil {
 		return 0
@@ -1164,6 +1230,7 @@ func (phr *PhoneticRun) End() uint {
 	return 0
 }
 
+// Text returns the plain text value of the phonetic run.
 func (phr *PhoneticRun) Text() string {
 	if phr == nil || phr.xo == nil {
 		return ""
@@ -1184,6 +1251,7 @@ func (phr *PhoneticRun) hash() string {
 	return string(h.Sum(nil))
 }
 
+// FontId returns the font id applied to the phonetic properties.
 func (phpr *PhoneticPr) FontId() uint {
 	if phpr == nil || phpr.xo == nil {
 		return 0
@@ -1199,6 +1267,7 @@ func (phpr *PhoneticPr) FontId() uint {
 	return 0
 }
 
+// SetFontId sets the font id to the phonetic properties.
 func (phpr *PhoneticPr) SetFontId(value uint) {
 	if phpr == nil || phpr.xo == nil {
 		return
@@ -1207,6 +1276,7 @@ func (phpr *PhoneticPr) SetFontId(value uint) {
 	phpr.xo.SetFontId(fmt.Sprintf("%d", value))
 }
 
+// CharType returns the character type applied to the phonetic properties.
 func (phpr *PhoneticPr) CharType() CharType {
 	if phpr == nil || phpr.xo == nil {
 		return CharTypeFullWidthKatakana
@@ -1215,6 +1285,7 @@ func (phpr *PhoneticPr) CharType() CharType {
 	return CharType(phpr.xo.GetType()).clean()
 }
 
+// SetCharType sets the given character type to the phonetic properties.
 func (phpr *PhoneticPr) SetCharType(value CharType) {
 	if phpr == nil || phpr.xo == nil {
 		return
@@ -1232,6 +1303,7 @@ func (phpr *PhoneticPr) SetCharType(value CharType) {
 	phpr.xo.SetType(string(value))
 }
 
+// Alignment returns the alignment applied to the phonetic properties.
 func (phpr *PhoneticPr) Alignment() Alignment {
 	if phpr == nil || phpr.xo == nil {
 		return AlignmentLeft
@@ -1240,6 +1312,7 @@ func (phpr *PhoneticPr) Alignment() Alignment {
 	return Alignment(phpr.xo.GetAlignment()).clean()
 }
 
+// SetAlignment sets the given alignment property to phonetic properties.
 func (phpr *PhoneticPr) SetAlignment(value Alignment) {
 	if phpr == nil || phpr.xo == nil {
 		return
@@ -1277,6 +1350,7 @@ func (phpr *PhoneticPr) hash() string {
 	return string(h.Sum(nil))
 }
 
+// Auto returns whether the color is set to auto, if set.
 func (color *Color) Auto() (bool, bool) {
 	if color == nil || color.xo == nil {
 		return false, false
@@ -1294,6 +1368,7 @@ func (color *Color) Auto() (bool, bool) {
 	return false, false
 }
 
+// SetAuto sets or removes the auto property of the color.
 func (color *Color) SetAuto(auto, remove bool) {
 	if color == nil || color.xo == nil {
 		return
@@ -1312,6 +1387,7 @@ func (color *Color) SetAuto(auto, remove bool) {
 	color.xo.SetAuto("0")
 }
 
+// Index returns the index of the color, if set.
 func (color *Color) Index() (uint, bool) {
 	if color == nil || color.xo == nil {
 		return 0, false
@@ -1327,6 +1403,7 @@ func (color *Color) Index() (uint, bool) {
 	return 0, false
 }
 
+// SetIndex sets or removes the color index.
 func (color *Color) SetIndex(index uint, remove bool) {
 	if color == nil || color.xo == nil {
 		return
@@ -1340,6 +1417,7 @@ func (color *Color) SetIndex(index uint, remove bool) {
 	color.xo.SetIndexed(fmt.Sprintf("%d", index))
 }
 
+// RGB returns the rgb property of the color, if set.
 func (color *Color) RGB() (uint16, bool) {
 	if color == nil || color.xo == nil {
 		return 0, false
@@ -1355,6 +1433,7 @@ func (color *Color) RGB() (uint16, bool) {
 	return 0, false
 }
 
+// Set RGB sets or removes the rgb property of the color.
 func (color *Color) SetRGB(value uint16, remove bool) {
 	if color == nil || color.xo == nil {
 		return
@@ -1368,6 +1447,7 @@ func (color *Color) SetRGB(value uint16, remove bool) {
 	color.xo.SetRgb(fmt.Sprintf("%04x", value))
 }
 
+// Theme returns the color theme, if set.
 func (color *Color) Theme() (uint, bool) {
 	if color == nil || color.xo == nil {
 		return 0, false
@@ -1383,6 +1463,7 @@ func (color *Color) Theme() (uint, bool) {
 	return 0, false
 }
 
+// SetTheme sets or removes the color theme.
 func (color *Color) SetTheme(value uint, remove bool) {
 	if color == nil || color.xo == nil {
 		return
@@ -1396,6 +1477,7 @@ func (color *Color) SetTheme(value uint, remove bool) {
 	color.xo.SetTheme(fmt.Sprintf("%d", value))
 }
 
+// Tint returns the color tint.
 func (color *Color) Tint() float64 {
 	if color == nil || color.xo == nil {
 		return 0.0
@@ -1413,6 +1495,7 @@ func (color *Color) Tint() float64 {
 	return 0.0
 }
 
+// SetTint sets the color tint.
 func (color *Color) SetTint(value float64) {
 	if color == nil || color.xo == nil {
 		return

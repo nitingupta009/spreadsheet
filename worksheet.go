@@ -6,6 +6,7 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// Worksheet represents a single worksheet in the workbook.
 type Worksheet struct {
 	wb        *Workbook
 	zi        *zipItem
@@ -15,6 +16,7 @@ type Worksheet struct {
 	cellRange *CellRange
 }
 
+// WorksheetState represents the visibility state of the worksheet.
 type WorksheetState string
 
 const (
@@ -25,6 +27,7 @@ const (
 	wsRelTypeSuffix     = "/relationships/worksheet"
 )
 
+// WorksheetState can be one these values.
 const (
 	WorksheetStateVisible    WorksheetState = "visible"
 	WorksheetStateHidden     WorksheetState = "hidden"
@@ -110,6 +113,7 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 	return nil
 }
 
+// Name returns the name of the worksheet.
 func (ws *Worksheet) Name() string {
 	if ws == nil || ws.sheet == nil {
 		return ""
@@ -118,7 +122,8 @@ func (ws *Worksheet) Name() string {
 	return ws.sheet.GetName()
 }
 
-func (ws *Worksheet) GetState() WorksheetState {
+// State returns the state of the worksheet.
+func (ws *Worksheet) State() WorksheetState {
 	if ws == nil || ws.sheet == nil {
 		return WorksheetStateVisible
 	}
@@ -126,6 +131,7 @@ func (ws *Worksheet) GetState() WorksheetState {
 	return WorksheetState(ws.sheet.GetState()).clean()
 }
 
+// SetState sets the worksheet to the given state.
 func (ws *Worksheet) SetState(state WorksheetState) {
 	if ws == nil || ws.sheet == nil {
 		return

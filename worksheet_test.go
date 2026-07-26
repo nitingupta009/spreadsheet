@@ -40,7 +40,7 @@ func TestWorksheet(t *testing.T) {
 	assert.NotNil(t, ws.sheet)
 	assert.Equal(t, "1", ws.sheet.GetSheetId())
 	assert.Equal(t, "test sheet", ws.Name())
-	assert.Equal(t, "visible", string(ws.GetState()))
+	assert.Equal(t, "visible", string(ws.State()))
 
 	ws.SetState("hidden")
 	wb.wsSlice = nil
@@ -60,5 +60,5 @@ func TestWorksheet(t *testing.T) {
 	assert.NotNil(t, ws.sheet)
 	assert.Equal(t, "1", ws.sheet.GetSheetId())
 	assert.Equal(t, "test sheet", ws.Name())
-	assert.Equal(t, "hidden", string(ws.GetState()))
+	assert.Equal(t, "hidden", string(ws.State()))
 }

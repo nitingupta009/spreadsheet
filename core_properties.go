@@ -8,6 +8,7 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// CoreProperties represents the core properties of the spreadsheet.
 type CoreProperties struct {
 	xo *types.CoreProperties
 }
@@ -79,6 +80,7 @@ func (spr *Spreadsheet) readCoreProperties() error {
 	return nil
 }
 
+// Creator returns the creator of the spreadsheet.
 func (cp *CoreProperties) Creator() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -91,6 +93,7 @@ func (cp *CoreProperties) Creator() string {
 	return ""
 }
 
+// SetCreator sets the creator of the spreadsheet.
 func (cp *CoreProperties) SetCreator(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -110,6 +113,7 @@ func (cp *CoreProperties) SetCreator(str string) {
 	creator.SetCharData(str)
 }
 
+// CreatedAt returns the timestamp at which the spreadsheet was created, if set.
 func (cp *CoreProperties) CreatedAt() (int64, bool) {
 	if cp == nil || cp.xo == nil {
 		return 0, false
@@ -124,6 +128,8 @@ func (cp *CoreProperties) CreatedAt() (int64, bool) {
 	return 0, false
 }
 
+// SetCreatedAt sets or removes the timestamp at which the spreadsheet was
+// created.
 func (cp *CoreProperties) SetCreatedAt(sec int64, remove bool) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -144,6 +150,7 @@ func (cp *CoreProperties) SetCreatedAt(sec int64, remove bool) {
 	created.SetCharData(time.Unix(sec, 0).Format("2006-01-02T15:04:05Z"))
 }
 
+// ContentType returns the content type of the spreadsheet.
 func (cp *CoreProperties) ContentType() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -156,6 +163,7 @@ func (cp *CoreProperties) ContentType() string {
 	return ""
 }
 
+// SetContentType sets the content type of the spreadsheet.
 func (cp *CoreProperties) SetContentType(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -174,6 +182,7 @@ func (cp *CoreProperties) SetContentType(str string) {
 	contentType.SetCharData(str)
 }
 
+// Title returns the spreadsheet title.
 func (cp *CoreProperties) Title() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -186,6 +195,7 @@ func (cp *CoreProperties) Title() string {
 	return ""
 }
 
+// SetTitle sets the spreadsheet title.
 func (cp *CoreProperties) SetTitle(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -205,6 +215,7 @@ func (cp *CoreProperties) SetTitle(str string) {
 	title.SetCharData(str)
 }
 
+// Subject returns the spreadsheet subject.
 func (cp *CoreProperties) Subject() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -217,6 +228,7 @@ func (cp *CoreProperties) Subject() string {
 	return ""
 }
 
+// SetSubject sets the spreadsheet subject.
 func (cp *CoreProperties) SetSubject(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -236,6 +248,7 @@ func (cp *CoreProperties) SetSubject(str string) {
 	subject.SetCharData(str)
 }
 
+// Description returns the spreadsheet description.
 func (cp *CoreProperties) Description() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -248,6 +261,7 @@ func (cp *CoreProperties) Description() string {
 	return ""
 }
 
+// SetDescription sets the spreadsheet description.
 func (cp *CoreProperties) SetDescription(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -267,6 +281,7 @@ func (cp *CoreProperties) SetDescription(str string) {
 	description.SetCharData(str)
 }
 
+// Identifier returns the spreadsheet identifier.
 func (cp *CoreProperties) Identifier() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -279,6 +294,7 @@ func (cp *CoreProperties) Identifier() string {
 	return ""
 }
 
+// SetIndentifier sets the spreadsheet identifier.
 func (cp *CoreProperties) SetIdentifier(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -298,6 +314,7 @@ func (cp *CoreProperties) SetIdentifier(str string) {
 	identifier.SetCharData(str)
 }
 
+// Language returns the spreadsheet language.
 func (cp *CoreProperties) Language() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -310,6 +327,7 @@ func (cp *CoreProperties) Language() string {
 	return ""
 }
 
+// SetLanguage sets the spreadsheet language.
 func (cp *CoreProperties) SetLanguage(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -329,6 +347,7 @@ func (cp *CoreProperties) SetLanguage(str string) {
 	language.SetCharData(str)
 }
 
+// Version returns the spreadsheet version.
 func (cp *CoreProperties) Version() float64 {
 	if cp == nil || cp.xo == nil {
 		return 0.0
@@ -344,6 +363,7 @@ func (cp *CoreProperties) Version() float64 {
 	return 0.0
 }
 
+// SetVersion sets the spreadsheet version.
 func (cp *CoreProperties) SetVersion(value float64) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -362,6 +382,7 @@ func (cp *CoreProperties) SetVersion(value float64) {
 	version.SetCharData(fmt.Sprintf("%f", value))
 }
 
+// Revision returns the spreadsheet revision.
 func (cp *CoreProperties) Revision() int {
 	if cp == nil || cp.xo == nil {
 		return 0
@@ -377,6 +398,7 @@ func (cp *CoreProperties) Revision() int {
 	return 0
 }
 
+// SetRevision sets the spreadsheet revision.
 func (cp *CoreProperties) SetRevision(value int) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -395,6 +417,7 @@ func (cp *CoreProperties) SetRevision(value int) {
 	revision.SetCharData(fmt.Sprintf("%d", value))
 }
 
+// LastModifiedBy returns the user who last modified the spreadsheet.
 func (cp *CoreProperties) LastModifiedBy() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -407,6 +430,7 @@ func (cp *CoreProperties) LastModifiedBy() string {
 	return ""
 }
 
+// SetLastModifiedBy sets the user who last modified the spreadsheet.
 func (cp *CoreProperties) SetLastModifiedBy(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -425,6 +449,8 @@ func (cp *CoreProperties) SetLastModifiedBy(str string) {
 	lastModifiedBy.SetCharData(str)
 }
 
+// ModifiedAt returns the timestamp at which the spreadsheet was last modified,
+// if set.
 func (cp *CoreProperties) ModifiedAt() (int64, bool) {
 	if cp == nil || cp.xo == nil {
 		return 0, false
@@ -439,6 +465,8 @@ func (cp *CoreProperties) ModifiedAt() (int64, bool) {
 	return 0, false
 }
 
+// SetModifiedAt sets or removes the timestamp at which the spreadsheet was last
+// modified.
 func (cp *CoreProperties) SetModifiedAt(sec int64, remove bool) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -459,6 +487,7 @@ func (cp *CoreProperties) SetModifiedAt(sec int64, remove bool) {
 	modified.SetCharData(time.Unix(sec, 0).Format("2006-01-02T15:04:05Z"))
 }
 
+// ContentStatus returns the content status of the spreadsheet.
 func (cp *CoreProperties) ContentStatus() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -471,6 +500,7 @@ func (cp *CoreProperties) ContentStatus() string {
 	return ""
 }
 
+// SetContentStatus sets the content status of the spreadsheet.
 func (cp *CoreProperties) SetContentStatus(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -489,6 +519,7 @@ func (cp *CoreProperties) SetContentStatus(str string) {
 	contentStatus.SetCharData(str)
 }
 
+// Category returns the spreadsheet category.
 func (cp *CoreProperties) Category() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -501,6 +532,7 @@ func (cp *CoreProperties) Category() string {
 	return ""
 }
 
+// SetCategory sets the spreadsheet category.
 func (cp *CoreProperties) SetCategory(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -519,6 +551,7 @@ func (cp *CoreProperties) SetCategory(str string) {
 	category.SetCharData(str)
 }
 
+// Keywords returns the spreadsheet keywords usually separated by comma.
 func (cp *CoreProperties) Keywords() string {
 	if cp == nil || cp.xo == nil {
 		return ""
@@ -531,6 +564,7 @@ func (cp *CoreProperties) Keywords() string {
 	return ""
 }
 
+// SetKeywords sets the spreadsheet keywords usually separated by comma.
 func (cp *CoreProperties) SetKeywords(str string) {
 	if cp == nil || cp.xo == nil {
 		return
@@ -549,6 +583,8 @@ func (cp *CoreProperties) SetKeywords(str string) {
 	keywords.SetCharData(str)
 }
 
+// LastPrintedAt returns the timestamp at which the spreadsheet was last
+// printed, if set.
 func (cp *CoreProperties) LastPrintedAt() (int64, bool) {
 	if cp == nil || cp.xo == nil {
 		return 0, false
@@ -563,6 +599,8 @@ func (cp *CoreProperties) LastPrintedAt() (int64, bool) {
 	return 0, false
 }
 
+// SetLastPrintedAt sets or removes the timestamp at which the spreadsheet was
+// last printed.
 func (cp *CoreProperties) SetLastPrintedAt(sec int64, remove bool) {
 	if cp == nil || cp.xo == nil {
 		return

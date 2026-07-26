@@ -7,12 +7,14 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// Row represents a single row in a worksheet.
 type Row struct {
 	sst   *sharedStrings
 	xo    *types.WorksheetSheetDataRow
 	cells []*Cell
 }
 
+// RowReader provides ReadRow method to read the worksheet rows one by one.
 type RowReader struct {
 	ws          *Worksheet
 	rowCh       chan *types.WorksheetSheetDataRow
@@ -23,6 +25,8 @@ type RowReader struct {
 	err         error
 }
 
+// RowWriter provides WriteRow method to write the worksheet rows one by one.
+// Any existing rows in the worksheet are removed.
 type RowWriter struct {
 	ws         *Worksheet
 	rowCh      chan types.Element
@@ -38,6 +42,9 @@ func (ws *Worksheet) newRow(rowNum int) *Row {
 	return row
 }
 
+// NewRowReader opens the worksheet for reading and returns a row reader to
+// read the rows. The worksheet should be closed by calling Close method after
+// use.
 func (ws *Worksheet) NewRowReader() *RowReader {
 	if ws == nil || ws.xo == nil {
 		return nil
@@ -61,6 +68,9 @@ func (ws *Worksheet) NewRowReader() *RowReader {
 	return rr
 }
 
+// NewRowWriter opens the worksheet for writing and returns a row writer to
+// write rows. Close method muse be called after use to finish the writing
+// process and close the worksheet.
 func (ws *Worksheet) NewRowWriter() *RowWriter {
 	if ws == nil || ws.xo == nil {
 		return nil
@@ -71,6 +81,7 @@ func (ws *Worksheet) NewRowWriter() *RowWriter {
 	return rw
 }
 
+// Number returns the row number in the worksheet.
 func (row *Row) Number() int {
 	if row == nil || row.xo == nil {
 		return 0
@@ -84,6 +95,7 @@ func (row *Row) Number() int {
 	return n
 }
 
+// Cells return the cells of the row.
 func (row *Row) Cells() []*Cell {
 	return row.cells
 }
@@ -131,6 +143,9 @@ func (row *Row) newCell(rowNum, colNum int) *Cell {
 	return cell
 }
 
+// ReadRow reads a single row from the worksheet. First call returns the first
+// row of the worksheet and any subsequent calls return the following rows in
+// order.
 func (rr *RowReader) ReadRow() (*Row, error) {
 	if rr == nil || rr.ws == nil {
 		return nil, fmt.Errorf("malformed row reader")
@@ -172,6 +187,7 @@ func (rr *RowReader) ReadRow() (*Row, error) {
 	return nil, io.EOF
 }
 
+// Close closes the worksheet that was opened for reading.
 func (rr *RowReader) Close() error {
 	if rr == nil || rr.ws == nil {
 		return nil
@@ -196,6 +212,7 @@ func (rr *RowReader) read() {
 	rr.resultCh <- rr.ws.zi.readAsync(xo, names)
 }
 
+// NewRow returns an empty row that can be modified before writing by WriteRow.
 func (rw *RowWriter) NewRow() *Row {
 	if rw == nil || rw.ws == nil {
 		return nil
@@ -204,6 +221,9 @@ func (rw *RowWriter) NewRow() *Row {
 	return rw.ws.newRow(rw.prevRowNum + 1)
 }
 
+// WriteRow writes the given row to the worksheet. First call writes the first
+// row of the worksheet and any subsequent calls write the following rows in
+// order.
 func (rw *RowWriter) WriteRow(row *Row) error {
 	if rw == nil || rw.ws == nil {
 		return fmt.Errorf("malformed row writer")
@@ -269,6 +289,7 @@ func (rw *RowWriter) WriteRow(row *Row) error {
 	}
 }
 
+// Close finishes the writing process and closes the worksheet.
 func (rw *RowWriter) Close() error {
 	if rw == nil || rw.ws == nil {
 		return nil

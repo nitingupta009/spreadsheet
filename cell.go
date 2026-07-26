@@ -8,17 +8,20 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// Cell represents a single cell in a worksheet.
 type Cell struct {
 	row *Row
 	xo  *types.WorksheetSheetDataRowC
 	r   *CellRef
 }
 
+// CellRange represents a range of cells in a worksheet.
 type CellRange struct {
 	first *CellRef
 	last  *CellRef
 }
 
+// CellRef represents the reference or address of a cell.
 type CellRef struct {
 	rowNum   int
 	colNum   int
@@ -26,8 +29,10 @@ type CellRef struct {
 	isAbsCol bool
 }
 
+// CellType represents the underlying type of a cell.
 type CellType string
 
+// Type of a cell can be one of these values.
 const (
 	CellTypeBool       CellType = "b"
 	CellTypeNumber     CellType = "n"
@@ -44,6 +49,7 @@ const (
 
 var cellTypeValues = [6]CellType{CellTypeBool, CellTypeNumber, CellTypeError, CellTypeSharedStr, CellTypeFormulaStr, CellTypeInlineStr}
 
+// NewCell appends a new cell to the row and returns it.
 func (row *Row) NewCell() *Cell {
 	if row == nil || row.xo == nil {
 		return nil
@@ -54,6 +60,7 @@ func (row *Row) NewCell() *Cell {
 	return cell
 }
 
+// Ref returns the cell reference.
 func (cell *Cell) Ref() *CellRef {
 	if cell == nil {
 		return nil
@@ -62,6 +69,7 @@ func (cell *Cell) Ref() *CellRef {
 	return cell.r
 }
 
+// Type returns the underlying type of the cell.
 func (cell *Cell) Type() CellType {
 	if cell == nil || cell.xo == nil {
 		return CellTypeNumber
@@ -74,6 +82,7 @@ func (cell *Cell) Type() CellType {
 	return CellTypeNumber
 }
 
+// String returns the cell value in plain text.
 func (cell *Cell) String() string {
 	if cell == nil || cell.xo == nil {
 		return ""
@@ -113,6 +122,7 @@ func (cell *Cell) String() string {
 	return str
 }
 
+// GetBoolValue returns the cell value if it's a bool.
 func (cell *Cell) GetBoolValue() (bool, bool) {
 	if cell == nil || cell.xo == nil {
 		return false, false
@@ -137,6 +147,7 @@ func (cell *Cell) GetBoolValue() (bool, bool) {
 	}
 }
 
+// SetBoolValue sets the cell to the given bool value.
 func (cell *Cell) SetBoolValue(value bool) {
 	if cell == nil || cell.xo == nil {
 		return
@@ -158,6 +169,7 @@ func (cell *Cell) SetBoolValue(value bool) {
 	}
 }
 
+// GetIntValue returns the cell value if it's an integer.
 func (cell *Cell) GetIntValue() (int, bool) {
 	if cell == nil || cell.xo == nil {
 		return 0, false
@@ -180,6 +192,7 @@ func (cell *Cell) GetIntValue() (int, bool) {
 	return 0, false
 }
 
+// SetIntValue sets the cell to the given int value.
 func (cell *Cell) SetIntValue(value int) {
 	if cell == nil || cell.xo == nil {
 		return
@@ -196,6 +209,7 @@ func (cell *Cell) SetIntValue(value int) {
 	v.SetCharData(fmt.Sprintf("%d", value))
 }
 
+// GetFloatValue returns the cell value if it's a float.
 func (cell *Cell) GetFloatValue() (float64, bool) {
 	if cell == nil || cell.xo == nil {
 		return 0.0, false
@@ -218,6 +232,7 @@ func (cell *Cell) GetFloatValue() (float64, bool) {
 	return 0.0, false
 }
 
+// SetFloatValue sets the cell to the given float64 value.
 func (cell *Cell) SetFloatValue(value float64) {
 	if cell == nil || cell.xo == nil {
 		return
@@ -234,6 +249,7 @@ func (cell *Cell) SetFloatValue(value float64) {
 	v.SetCharData(fmt.Sprintf("%g", value))
 }
 
+// GetTextValue returns the cell value if it's a string.
 func (cell *Cell) GetTextValue() (string, bool) {
 	if cell == nil || cell.xo == nil {
 		return "", false
@@ -246,10 +262,12 @@ func (cell *Cell) GetTextValue() (string, bool) {
 	return cell.RichText().Text(), true
 }
 
+// SetPlainText sets the cell to the given string value.
 func (cell *Cell) SetPlainText(str string) {
 	cell.NewRichText().SetPlainText(str)
 }
 
+// RichText returns the styled cell text.
 func (cell *Cell) RichText() *RichText {
 	if cell == nil || cell.xo == nil {
 		return nil
@@ -265,6 +283,7 @@ func (cell *Cell) RichText() *RichText {
 	return nil
 }
 
+// NewRichText sets the cell contents to a new styled text and returns it.
 func (cell *Cell) NewRichText() *RichText {
 	if cell == nil || cell.xo == nil {
 		return nil
@@ -300,6 +319,8 @@ func (cell *Cell) copySharedString() {
 	}
 }
 
+// NewCellRange builds a cell range marked by the given first and last cell
+// references.
 func NewCellRange(first, last *CellRef) *CellRange {
 	if first == nil || first.rowNum < 1 || first.colNum < 1 {
 		return nil
@@ -320,6 +341,7 @@ func NewCellRange(first, last *CellRef) *CellRange {
 	return &CellRange{first, last}
 }
 
+// NewCellRangeFromString parses the given string and returns the cell range.
 func NewCellRangeFromString(str string) *CellRange {
 	subStrs := strings.Split(str, cellRangeDelimiter)
 	switch len(subStrs) {
@@ -332,6 +354,7 @@ func NewCellRangeFromString(str string) *CellRange {
 	}
 }
 
+// FirstRef returns the reference of the first cell in the range.
 func (cellRange *CellRange) FirstRef() *CellRef {
 	if cellRange == nil {
 		return nil
@@ -340,6 +363,7 @@ func (cellRange *CellRange) FirstRef() *CellRef {
 	return cellRange.first
 }
 
+// LastRef returns the reference of the last cell in the range.
 func (cellRange *CellRange) LastRef() *CellRef {
 	if cellRange == nil {
 		return nil
@@ -348,6 +372,7 @@ func (cellRange *CellRange) LastRef() *CellRef {
 	return cellRange.last
 }
 
+// String returns the text representation of the cell range.
 func (cellRange *CellRange) String() string {
 	if cellRange == nil || cellRange.first == nil {
 		return ""
@@ -364,6 +389,7 @@ func (cellRange *CellRange) String() string {
 	return fmt.Sprintf("%s%s%s", cellRange.first.String(), cellRangeDelimiter, cellRange.last.String())
 }
 
+// NewCellRef builds the cell reference for the given row and column values.
 func NewCellRef(rowNum, colNum int, isAbsRow, isAbsCol bool) *CellRef {
 	if rowNum < 1 || colNum < 1 {
 		return nil
@@ -372,6 +398,7 @@ func NewCellRef(rowNum, colNum int, isAbsRow, isAbsCol bool) *CellRef {
 	return &CellRef{rowNum, colNum, isAbsRow, isAbsCol}
 }
 
+// NewCellRefFromString parses the given string and returns the cell reference.
 func NewCellRefFromString(str string) *CellRef {
 	if str == "" {
 		return nil
@@ -421,6 +448,7 @@ func NewCellRefFromString(str string) *CellRef {
 	return &CellRef{rowNum, colNum, isAbsRow, isAbsCol}
 }
 
+// RowNum returns the row number of the cell reference.
 func (cellRef *CellRef) RowNum() int {
 	if cellRef == nil {
 		return 0
@@ -429,6 +457,7 @@ func (cellRef *CellRef) RowNum() int {
 	return cellRef.rowNum
 }
 
+// ColNum returns the column number of the cell reference.
 func (cellRef *CellRef) ColNum() int {
 	if cellRef == nil {
 		return 0
@@ -437,6 +466,7 @@ func (cellRef *CellRef) ColNum() int {
 	return cellRef.colNum
 }
 
+// IsAbsRow returns whether the row number of the cell reference is absolute.
 func (cellRef *CellRef) IsAbsRow() bool {
 	if cellRef == nil {
 		return false
@@ -445,6 +475,7 @@ func (cellRef *CellRef) IsAbsRow() bool {
 	return cellRef.isAbsRow
 }
 
+// IsAbsCol returns whether the column number of the cell reference is absolute.
 func (cellRef *CellRef) IsAbsCol() bool {
 	if cellRef == nil {
 		return false
@@ -453,6 +484,7 @@ func (cellRef *CellRef) IsAbsCol() bool {
 	return cellRef.isAbsCol
 }
 
+// String returns the text representation of the cell reference.
 func (cellRef *CellRef) String() string {
 	if cellRef == nil || cellRef.rowNum < 1 || cellRef.colNum < 1 {
 		return ""

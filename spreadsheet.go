@@ -1,3 +1,5 @@
+// Package spreadsheet provides functions to read, create and edit spreadsheets
+// including excel files.
 package spreadsheet
 
 import (
@@ -11,6 +13,8 @@ import (
 	"github.com/nitingupta009/spreadsheet/internal/xml/types"
 )
 
+// Spreadsheet represents an opened spreadsheet file. It provides methods to
+// manage the workbook and core properties of the spreadsheet.
 type Spreadsheet struct {
 	path       string
 	zr         *zip.ReadCloser
@@ -23,6 +27,14 @@ type Spreadsheet struct {
 	tmpManager *tmpfile.Manager
 }
 
+// New opens a new spreadsheet file and returns it. The file should be closed
+// after use to clean up any temporary data generated to manage modifications.
+//
+// The file can be saved to disk and closed by calling the SaveAndClose method.
+// The path to which the file is saved must be set by calling SetSavePath method
+// before SaveAndClose is called.
+//
+// The file can be closed without saving to disk by calling Close method.
 func New() *Spreadsheet {
 	spr := &Spreadsheet{zipItemMap: map[string]*zipItem{}, tmpManager: tmpfile.NewManager()}
 	spr.newContentTypes()
@@ -31,6 +43,15 @@ func New() *Spreadsheet {
 	return spr
 }
 
+// Open opens an existing spreadsheet at the given path and returns it. The file
+// should be closed after use to clean up any temporary data generated to manage
+// modifications.
+//
+// The file can be saved to disk and closed by calling SaveAndClose method. By
+// default, the file is saved its current path but the path can be changed by
+// calling SetSavePath method before SaveAndClose is called.
+//
+// The file can be closed without saving to disk by Close method.
 func Open(filePath string) (*Spreadsheet, error) {
 	zr, err := zip.OpenReader(filePath)
 	if err != nil {
@@ -61,6 +82,7 @@ func Open(filePath string) (*Spreadsheet, error) {
 	return spr, nil
 }
 
+// Workbook returns the workbook of the spreadsheet.
 func (spr *Spreadsheet) Workbook() *Workbook {
 	if spr == nil {
 		return nil
@@ -69,6 +91,7 @@ func (spr *Spreadsheet) Workbook() *Workbook {
 	return spr.wb
 }
 
+// CoreProperties returns the core properties of the spreadsheet.
 func (spr *Spreadsheet) CoreProperties() *CoreProperties {
 	if spr == nil || spr.wb == nil {
 		return nil
@@ -85,6 +108,8 @@ func (spr *Spreadsheet) CoreProperties() *CoreProperties {
 	return spr.cp
 }
 
+// SavePath returns the path of the spreadsheet file where it is expected to be
+// saved by the SaveAndClose method.
 func (spr *Spreadsheet) SavePath() string {
 	if spr == nil {
 		return ""
@@ -93,6 +118,8 @@ func (spr *Spreadsheet) SavePath() string {
 	return spr.path
 }
 
+// SetSavePath sets or modifies the path to which a spreadsheet file is saved by
+// SaveAndClose method.
 func (spr *Spreadsheet) SetSavePath(savePath string) {
 	if spr == nil {
 		return
@@ -101,6 +128,8 @@ func (spr *Spreadsheet) SetSavePath(savePath string) {
 	spr.path = savePath
 }
 
+// SaveAndClose saves the spreadsheet file to disk and closes it. It also
+// cleans up any temporary data generated to manage modifications.
 func (spr *Spreadsheet) SaveAndClose() error {
 	if spr == nil || spr.wb == nil {
 		return nil
@@ -148,6 +177,8 @@ func (spr *Spreadsheet) SaveAndClose() error {
 	return sprF.Close()
 }
 
+// WriteTo provides a way to write spreadsheet file to a given writer without
+// closing the spreadsheet file.
 func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 	if spr == nil || spr.wb == nil {
 		return fmt.Errorf("malformed spreadsheet")
@@ -175,6 +206,8 @@ func (spr *Spreadsheet) WriteTo(w io.Writer) error {
 	return zw.Close()
 }
 
+// Close closes the spreadsheet file and cleans up any temporary data generated
+// to manage modifications. Any unsaved modifications are permanently lost.
 func (spr *Spreadsheet) Close() error {
 	if spr == nil {
 		return nil

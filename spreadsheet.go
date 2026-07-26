@@ -1,3 +1,7 @@
+// Copyright 2024 Nitin Gupta. All rights reserved.
+// Use of this source code is governed by a MIT style
+// license that can be found in the LICENSE file.
+
 // Package spreadsheet provides functions to read, create and edit spreadsheets
 // including excel files.
 package spreadsheet

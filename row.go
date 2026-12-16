@@ -201,7 +201,7 @@ func (rr *RowReader) Close() error {
 		select {
 		case <-rr.rowCh:
 			continue
-		case <-rr.resultCh:
+		case <-rr.resultCh: //nolint:errcheck
 			rr.err = io.EOF
 			return nil
 		}

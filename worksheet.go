@@ -47,9 +47,6 @@ func (wb *Workbook) newWorksheet(name string) {
 	ws.xo.NewDimension().SetRef("A1")
 	ws.xo.NewSheetData()
 
-	wb.wsSlice = append(wb.wsSlice, ws)
-	wb.wsMap[name] = ws
-
 	relType := wb.rels.getTypeWithSuffix(wsRelTypeSuffix)
 	if relType == "" {
 		relType = wsRelType
@@ -61,6 +58,9 @@ func (wb *Workbook) newWorksheet(name string) {
 	ws.sheet.SetName(name)
 	ws.sheet.SetSheetId(fmt.Sprintf("%d", wb.nextSheetId()))
 	ws.sheet.SetId(relsSrcNameSpace, rId)
+
+	wb.wsSlice = append(wb.wsSlice, ws)
+	wb.wsMap[name] = ws
 
 	cType := wb.spr.cTypes.getContentTypeWithSuffix(wsContentTypeSuffix)
 	if cType == "" {
@@ -115,6 +115,32 @@ func (wb *Workbook) readWorksheet(sheet *types.WorkbookSheetsSheet, wsPath strin
 
 	wb.spr.cTypes.setOverride(wsPath, cType, false)
 	return nil
+}
+
+func (ws *Worksheet) delete() {
+	ws.wb.spr.deleteZipItem(ws.zi)
+
+	sheets := ws.wb.xo.Sheets().Sheets()
+	for i := 0; i < len(sheets); i++ {
+		if sheets[i] == ws.sheet {
+			sheets = append(sheets[:i], sheets[i+1:]...)
+			ws.wb.xo.Sheets().UpdateSheets(sheets)
+			break
+		}
+	}
+
+	ws.wb.rels.remove(ws.sheet.GetId(relsSrcNameSpace))
+	delete(ws.wb.wsMap, ws.sheet.GetName())
+	for i := 0; i < len(ws.wb.wsSlice); i++ {
+		if ws.wb.wsSlice[i] == ws {
+			ws.wb.wsSlice = append(ws.wb.wsSlice[:i], ws.wb.wsSlice[i+1:]...)
+			break
+		}
+	}
+
+	if ws.rels != nil {
+		ws.rels.delete()
+	}
 }
 
 // Name returns the name of the worksheet.

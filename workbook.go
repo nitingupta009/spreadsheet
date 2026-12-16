@@ -149,6 +149,17 @@ func (wb *Workbook) Worksheet(name string) *Worksheet {
 	return wb.wsMap[name]
 }
 
+// DeleteWorksheet deletes the worksheet of the given name if it exists.
+func (wb *Workbook) DeleteWorksheet(name string) {
+	if wb == nil || wb.xo == nil {
+		return
+	}
+
+	if ws, ok := wb.wsMap[name]; ok {
+		ws.delete()
+	}
+}
+
 // WorksheetNames returns a slice of names for all worksheets in the workbook.
 func (wb *Workbook) WorksheetNames() []string {
 	if wb == nil || wb.xo == nil {

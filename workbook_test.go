@@ -70,6 +70,12 @@ func TestWorkbook(t *testing.T) {
 	assert.NotNil(t, wb.Worksheet("sheet1"))
 	assert.NotNil(t, wb.Worksheet("sheet2"))
 	assert.Equal(t, []string{"sheet1", "sheet2"}, wb.WorksheetNames())
+
+	wb.DeleteWorksheet("sheet1")
+	assert.Len(t, wb.rels.xo.Relationships(), 3)
+	assert.Len(t, wb.xo.Sheets().Sheets(), 1)
+	assert.Nil(t, wb.Worksheet("sheet1"))
+	assert.Equal(t, []string{"sheet2"}, wb.WorksheetNames())
 }
 
 func TestWorkbookRebuildSharedParts(t *testing.T) {

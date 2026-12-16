@@ -235,3 +235,17 @@ func (spr *Spreadsheet) addZipItem(filePath string, xo types.Element) *zipItem {
 func (spr *Spreadsheet) getZipItem(filePath string) *zipItem {
 	return spr.zipItemMap[filePath]
 }
+
+func (spr *Spreadsheet) deleteZipItem(zi *zipItem) {
+	if _, ok := spr.zipItemMap[zi.path]; !ok {
+		return
+	}
+
+	delete(spr.zipItemMap, zi.path)
+	for i := 0; i < len(spr.zipItems); i++ {
+		if spr.zipItems[i] == zi {
+			spr.zipItems = append(spr.zipItems[:i], spr.zipItems[i+1:]...)
+			return
+		}
+	}
+}

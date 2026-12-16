@@ -14,6 +14,8 @@ import (
 )
 
 type relationships struct {
+	spr     *Spreadsheet
+	zi      *zipItem
 	xo      *types.Relationships
 	maxId   int
 	dirPath string
@@ -32,20 +34,20 @@ const (
 )
 
 func (spr *Spreadsheet) newPkgRels() {
-	rels := &relationships{xo: &types.Relationships{}}
+	rels := &relationships{spr: spr, xo: &types.Relationships{}}
 	rels.xo.SetNameSpace(relsNameSpace, false)
 	rels.xo.SetNameSpaceAttribute(relsNameSpace)
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
-	spr.addZipItem(pkgRelsPath, rels.xo)
+	rels.zi = spr.addZipItem(pkgRelsPath, rels.xo)
 }
 
 func (spr *Spreadsheet) newRels(filePath string) *relationships {
 	dirPath, relsPath := buildRelsPath(filePath)
-	rels := &relationships{xo: &types.Relationships{}, dirPath: dirPath}
+	rels := &relationships{spr: spr, xo: &types.Relationships{}, dirPath: dirPath}
 	rels.xo.SetNameSpace(spr.rels.xo.NameSpace(), false)
 	rels.xo.SetNameSpaceAttribute(spr.rels.xo.NameSpace())
-	spr.addZipItem(relsPath, rels.xo)
+	rels.zi = spr.addZipItem(relsPath, rels.xo)
 	return rels
 }
 
@@ -62,7 +64,7 @@ func (spr *Spreadsheet) readPkgRels() error {
 		return err
 	}
 
-	rels := &relationships{xo: xo, dirPath: ""}
+	rels := &relationships{spr: spr, zi: zi, xo: xo, dirPath: ""}
 	rels.setMaxId()
 	spr.rels = rels
 	spr.cTypes.setDefault(relsExt, relsContentType, false)
@@ -83,9 +85,13 @@ func (spr *Spreadsheet) readRels(filePath string) (*relationships, error) {
 		return nil, err
 	}
 
-	rels := &relationships{xo: xo, dirPath: dirPath}
+	rels := &relationships{spr: spr, zi: zi, xo: xo, dirPath: dirPath}
 	rels.setMaxId()
 	return rels, nil
+}
+
+func (rels *relationships) delete() {
+	rels.spr.deleteZipItem(rels.zi)
 }
 
 func (rels *relationships) setMaxId() {
@@ -112,6 +118,17 @@ func (rels *relationships) add(rType, target string, targetMode bool) string {
 	}
 
 	return id
+}
+
+func (rels *relationships) remove(id string) {
+	records := rels.xo.Relationships()
+	for i := 0; i < len(records); i++ {
+		if records[i].GetId() == id {
+			records = append(records[:i], records[i+1:]...)
+			rels.xo.UpdateRelationships(records)
+			return
+		}
+	}
 }
 
 func (rels *relationships) getTypeWithSuffix(suffix string) string {

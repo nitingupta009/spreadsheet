@@ -65,4 +65,11 @@ func TestWorksheet(t *testing.T) {
 	assert.Equal(t, "1", ws.sheet.GetSheetId())
 	assert.Equal(t, "test sheet", ws.Name())
 	assert.Equal(t, "hidden", string(ws.State()))
+
+	ws.delete()
+	assert.Nil(t, spr.zipItemMap["xl/worksheets/sheet1.xml"])
+	assert.Len(t, wb.wsSlice, 0)
+	assert.Nil(t, wb.wsMap["test sheet"])
+	assert.Len(t, wb.xo.Sheets().Sheets(), 0)
+	assert.Len(t, wb.rels.xo.Relationships(), 0)
 }

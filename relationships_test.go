@@ -60,4 +60,10 @@ func TestRelationships(t *testing.T) {
 	assert.NotNil(t, rels)
 	assert.Equal(t, 5, rels.maxId)
 	assert.Len(t, rels.xo.Relationships(), 3)
+	rels.remove("rId4")
+	assert.Empty(t, rels.getTargetForId("rId4"))
+	assert.Len(t, rels.xo.Relationships(), 2)
+
+	rels.delete()
+	assert.Nil(t, spr.zipItemMap["xl/worksheets/_rels/sheet1.xml.rels"])
 }

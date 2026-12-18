@@ -17,6 +17,7 @@ type Workbook struct {
 	spr               *Spreadsheet
 	xo                *types.Workbook
 	rels              *relationships
+	cc                *calcChain
 	sst               *sharedStrings
 	wsSlice           []*Worksheet
 	wsMap             map[string]*Worksheet
@@ -182,6 +183,18 @@ func (wb *Workbook) nextSheetId() int {
 func (wb *Workbook) nextSheetPath() string {
 	wb.maxSheetPathIndex += 1
 	return fmt.Sprintf(wsPathFormat, wb.maxSheetPathIndex)
+}
+
+func (wb *Workbook) getCc() *calcChain {
+	if wb.cc != nil {
+		return wb.cc
+	}
+
+	if err := wb.readCalcChain(); err != nil {
+		wb.newCalcChain()
+	}
+
+	return wb.cc
 }
 
 func (wb *Workbook) getSst() *sharedStrings {

@@ -25,15 +25,17 @@ func TestWorksheet(t *testing.T) {
 	wb.xo.SetNameSpace("namespace/workbook", false)
 	wb.xo.NewSheets()
 	wb.rels = &relationships{xo: &types.Relationships{}}
+	wb.getCc()
+	wb.getSst()
 
 	wb.newWorksheet("test sheet")
 	assert.Len(t, wb.wsSlice, 1)
 	assert.NotNil(t, wb.wsSlice[0])
 	assert.NotNil(t, wb.wsMap["test sheet"])
 	assert.Len(t, wb.xo.Sheets().Sheets(), 1)
-	assert.Len(t, wb.rels.xo.Relationships(), 1)
+	assert.Len(t, wb.rels.xo.Relationships(), 3)
 	assert.NotNil(t, spr.zipItemMap["xl/worksheets/sheet1.xml"])
-	assert.Len(t, spr.cTypes.xo.Overrides(), 1)
+	assert.Len(t, spr.cTypes.xo.Overrides(), 3)
 
 	ws := wb.wsSlice[0]
 	assert.NotNil(t, ws.zi)
@@ -71,5 +73,5 @@ func TestWorksheet(t *testing.T) {
 	assert.Len(t, wb.wsSlice, 0)
 	assert.Nil(t, wb.wsMap["test sheet"])
 	assert.Len(t, wb.xo.Sheets().Sheets(), 0)
-	assert.Len(t, wb.rels.xo.Relationships(), 0)
+	assert.Len(t, wb.rels.xo.Relationships(), 2)
 }

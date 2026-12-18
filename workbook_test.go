@@ -29,13 +29,17 @@ func TestWorkbook(t *testing.T) {
 	spr.newWorkbook()
 	assert.NotNil(t, spr.wb)
 	assert.NotNil(t, spr.wb.rels)
+	assert.NotNil(t, spr.wb.getCc())
+	assert.NotNil(t, spr.wb.getSst())
 	assert.NotNil(t, spr.zipItemMap[wbPath])
 	assert.NotNil(t, spr.zipItemMap[wbRelsPath])
 	assert.NotNil(t, spr.zipItemMap[themePath])
 	assert.NotNil(t, spr.zipItemMap[stylesPath])
-	assert.Len(t, spr.cTypes.xo.Overrides(), 3)
+	assert.NotNil(t, spr.zipItemMap[ccPath])
+	assert.NotNil(t, spr.zipItemMap[sstPath])
+	assert.Len(t, spr.cTypes.xo.Overrides(), 5)
 	assert.Len(t, spr.rels.xo.Relationships(), 1)
-	assert.Len(t, spr.wb.rels.xo.Relationships(), 2)
+	assert.Len(t, spr.wb.rels.xo.Relationships(), 4)
 
 	wb := spr.wb
 	assert.Equal(t, wbNameSpace, wb.xo.NameSpace())
@@ -52,7 +56,7 @@ func TestWorkbook(t *testing.T) {
 	assert.NotNil(t, ws2)
 
 	assert.Len(t, wb.xo.Sheets().Sheets(), 2)
-	assert.Len(t, wb.rels.xo.Relationships(), 4)
+	assert.Len(t, wb.rels.xo.Relationships(), 6)
 	assert.Equal(t, ws, wb.Worksheet("sheet1"))
 	assert.Equal(t, ws2, wb.Worksheet("sheet2"))
 	assert.Equal(t, []string{"sheet1", "sheet2"}, wb.WorksheetNames())
@@ -65,14 +69,14 @@ func TestWorkbook(t *testing.T) {
 
 	wb = spr.wb
 	assert.NotNil(t, wb.rels)
-	assert.Len(t, wb.rels.xo.Relationships(), 4)
+	assert.Len(t, wb.rels.xo.Relationships(), 6)
 	assert.Len(t, wb.xo.Sheets().Sheets(), 2)
 	assert.NotNil(t, wb.Worksheet("sheet1"))
 	assert.NotNil(t, wb.Worksheet("sheet2"))
 	assert.Equal(t, []string{"sheet1", "sheet2"}, wb.WorksheetNames())
 
 	wb.DeleteWorksheet("sheet1")
-	assert.Len(t, wb.rels.xo.Relationships(), 3)
+	assert.Len(t, wb.rels.xo.Relationships(), 5)
 	assert.Len(t, wb.xo.Sheets().Sheets(), 1)
 	assert.Nil(t, wb.Worksheet("sheet1"))
 	assert.Equal(t, []string{"sheet2"}, wb.WorksheetNames())

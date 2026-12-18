@@ -1,0 +1,13 @@
+<elements>
+  <element tag="calcChain">
+    <element tag="c" multiple="1">
+      <attribute name="r"/>
+      <attribute name="i"/>
+      <attribute name="s"/>
+      <attribute name="l"/>
+      <attribute name="t"/>
+      <attribute name="a"/>
+    </element>
+    <element name="ExtLst" shared="1"/>
+  </element>
+</elements>

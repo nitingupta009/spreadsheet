@@ -125,6 +125,10 @@ func (ws *Worksheet) delete() {
 		if sheets[i] == ws.sheet {
 			sheets = append(sheets[:i], sheets[i+1:]...)
 			ws.wb.xo.Sheets().UpdateSheets(sheets)
+			if cc := ws.wb.getCc(); cc != nil {
+				cc.deleteWorksheet(i)
+			}
+
 			break
 		}
 	}
